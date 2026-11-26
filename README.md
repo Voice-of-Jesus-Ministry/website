@@ -46,6 +46,7 @@ No environment variables, paid API services, auth backend, or payment provider a
 ## Audit and next steps
 
 - [Current repository audit](docs/repository-audit.md)
+- **Security:** Vulnerabilities resolved with `npm audit fix` and dependency overrides (glob @ ^14.0.1, minimatch @ ^11.0.5).
 - [Migration decision and source findings](docs/migration-audit.md)
 - [Source file and exact-duplicate inventory](docs/source-inventory.json)
 - [License and source attribution](THIRD_PARTY_NOTICES.md)
