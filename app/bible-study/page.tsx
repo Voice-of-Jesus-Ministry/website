@@ -15,6 +15,16 @@ export default function BibleStudy() {
       <p className="lede">Free, Scripture-centered lessons for personal devotion or group discussion. Read the Bible passage, explore the context, reflect on practical questions, and close in prayer.</p>
       <p>Join our online Bible study on Thursdays at 8 pm Eastern. You can also study at your own pace; no account or payment is required.</p>
 
+      <section aria-labelledby="study-video-title" className="feature-card">
+        <span className="tag">BIBLE STUDY VIDEO</span>
+        <h2 id="study-video-title">Living According to God&apos;s Word</h2>
+        <video controls playsInline preload="none" poster="/media/Bible%20Study/Living%20According%20to%20God%27s%20Word.png" aria-labelledby="study-video-title" style={{ width: "100%", height: "auto", marginTop: "1rem" }}>
+          <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm" />
+          Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
+        </video>
+        <Link className="text-link" href="/bible-study/living-according-to-gods-word">Open the lesson →</Link>
+      </section>
+
       <Link className="feature-card" href="/bible-study/responsibility">
         <span className="tag">NEW STUDY · CHRISTIAN LIVING · 15–20 MINUTES</span>
         <h2>Responsibility: Faithfulness in Action</h2>
