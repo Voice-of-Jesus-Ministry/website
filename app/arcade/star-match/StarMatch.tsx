@@ -6,6 +6,7 @@ import { gridFocusIndex } from "../../../lib/games/grid-navigation";
 import styles from "./star-match.module.css";
 
 const ROUND_MOVES = 12;
+type Mode = "round" | "practice";
 const location = (index: number) => `row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}`;
 
 export default function StarMatch() {
@@ -14,12 +15,15 @@ export default function StarMatch() {
   const [activeCell, setActiveCell] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [hint, setHint] = useState<[number, number] | null>(null);
+  const [mode, setMode] = useState<Mode>("round");
   const [moves, setMoves] = useState(ROUND_MOVES);
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState("");
 
+  const roundOver = mode === "round" && moves === 0;
+
   function choose(index: number) {
-    if (moves === 0) return;
+    if (roundOver) return;
     setHint(null);
     if (selected === index) {
       setSelected(null);
@@ -39,12 +43,13 @@ export default function StarMatch() {
     const nextScore = score + result.points;
     setSelected(null);
     setBoard(result.board);
-    setMoves(moves - 1);
+    if (mode === "round") setMoves(moves - 1);
     setScore(nextScore);
-    if (moves === 1) {
+    if (mode === "round" && moves === 1) {
       setMessage(`Round complete. You cleared ${nextScore} tiles.`);
     } else {
-      setMessage(`Cleared ${result.points} tiles. ${moves - 1} moves left.${result.refreshed ? " Board refreshed." : ""}`);
+      const remaining = mode === "round" ? ` ${moves - 1} moves left.` : "";
+      setMessage(`Cleared ${result.points} tiles.${remaining}${result.refreshed ? " Board refreshed." : ""}`);
     }
   }
 
@@ -56,19 +61,24 @@ export default function StarMatch() {
     setMessage(`Try swapping ${location(move[0])} with ${location(move[1])}.`);
   }
 
-  function restart() {
+  function restart(nextMode = mode) {
+    setMode(nextMode);
     setBoard(openingBoard(Math.floor(Math.random() * TILES.length)));
     setSelected(null);
     setHint(null);
     setActiveCell(0);
     setMoves(ROUND_MOVES);
     setScore(0);
-    setMessage("New round started.");
+    setMessage(nextMode === "practice" ? "New practice board. No move limit." : "New 12-move round started.");
   }
 
   return (
     <section className="game-panel" aria-label="Star Match game">
-      <p><strong>{score}</strong> tiles cleared · <strong>{moves}</strong> moves left</p>
+      <div className="actions" role="group" aria-label="Star Match mode">
+        <button className="button secondary" type="button" aria-pressed={mode === "round"} onClick={() => { if (mode !== "round") restart("round"); }}>12-move round</button>
+        <button className="button secondary" type="button" aria-pressed={mode === "practice"} onClick={() => { if (mode !== "practice") restart("practice"); }}>Open practice</button>
+      </div>
+      <p><strong>{score}</strong> tiles cleared · {mode === "round" ? <><strong>{moves}</strong> moves left</> : "No move limit"}</p>
       <p id="star-match-keyboard">Use arrow keys to move between tiles; Enter or Space selects. Home and End move to the row edges. Tab leaves the board.</p>
       <div aria-describedby="star-match-keyboard" className={styles.board} role="group" aria-label="Six by six tile board">
         {board.map((tile, index) => (
@@ -88,7 +98,7 @@ export default function StarMatch() {
             aria-label={`${TILES[tile].name}, ${location(index)}`}
             aria-pressed={selected === index}
             data-hint={hint?.includes(index) || undefined}
-            aria-disabled={moves === 0 || undefined}
+            aria-disabled={roundOver || undefined}
             onClick={() => choose(index)}
             className={styles.tile}
             style={{ color: TILES[tile].color }}
@@ -99,8 +109,8 @@ export default function StarMatch() {
       </div>
       <p className={styles.status} role="status">{message}</p>
       <div className="actions">
-        <button className="button secondary" type="button" onClick={showHint} disabled={moves === 0}>Show a move</button>
-        <button className="button" type="button" onClick={restart}>New round</button>
+        <button className="button secondary" type="button" onClick={showHint} disabled={roundOver}>Show a move</button>
+        <button className="button" type="button" onClick={() => restart()}>{mode === "practice" ? "New practice board" : "New round"}</button>
       </div>
     </section>
   );
