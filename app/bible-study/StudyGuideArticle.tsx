@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BibleStudyGame from "../../components/BibleStudyGame";
 import type { StudyGuide } from "../../lib/bible-study-guides";
 
 export function studyGuideMetadata(guide: StudyGuide): Metadata {
@@ -18,6 +19,7 @@ export default function StudyGuideArticle({ guide }: { guide: StudyGuide }) {
         <p className="eyebrow">{guide.pathway} · {guide.passage} · 20–25 minute study</p>
         <h1>{guide.title}</h1>
         <p className="lede">{guide.summary}</p>
+        <p><a className="text-link" href="#study-game">Jump to the lesson game and quiz →</a></p>
       </header>
       <aside className="notice study-readings" aria-label="Scripture reading">
         <strong>Read the passage first</strong>
@@ -49,6 +51,7 @@ export default function StudyGuideArticle({ guide }: { guide: StudyGuide }) {
           <h2 id="closing-prayer">Closing prayer</h2>
           <p>{guide.prayer}</p>
         </section>
+        <BibleStudyGame lesson={guide.slug} />
         <aside className="notice" aria-label="Continue learning">
           <strong>Keep reading and practicing</strong>
           <p><Link href={guide.nextStudy.href}>Next study: {guide.nextStudy.title} →</Link></p>

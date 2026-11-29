@@ -1,5 +1,5 @@
 export type StudyGuide = {
-  slug: string;
+  slug: "becoming-a-neighbor" | "listening-that-leads-to-action";
   title: string;
   pathway: string;
   passage: string;
