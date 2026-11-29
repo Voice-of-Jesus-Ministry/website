@@ -12,7 +12,7 @@ export default function BibleStudy() {
     <div className="container page narrow">
       <p className="eyebrow">READ. REFLECT. GROW.</p>
       <h1>Bible Study</h1>
-      <p className="lede">Free, Scripture-centered lessons for personal devotion or group discussion. Read the Bible passage, explore the context, reflect on practical questions, and close in prayer.</p>
+      <p className="lede">Free, Scripture-centered lessons for personal devotion or group discussion. Read the Bible passage, explore the context, reflect on practical questions, and close in prayer. Every lesson includes a Scripture matching game and quiz.</p>
       <p>Join our online Bible study on Thursdays at 8 pm Eastern. You can also study at your own pace; no account or payment is required.</p>
 
       <section aria-labelledby="study-video-title" className="feature-card">
