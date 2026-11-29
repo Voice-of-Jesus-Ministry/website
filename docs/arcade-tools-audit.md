@@ -22,3 +22,7 @@ Scope: the production website source in `Voice-of-Jesus-Ministry/website`, inclu
 ## Boundaries
 
 Guest progress remains browser-local and best-score-based. Cross-tab storage events and explicit resets retain their existing behavior; simultaneous writes are not a transactional multi-user store. No account integration or server reward system is added. Full completion of every Matrix mission and production deployment verification remain separate checks.
+
+## Gameplay accessibility follow-up
+
+Star Match now uses one Tab stop with bounded arrow navigation, row Home/End and Ctrl+Home/End. Native Enter/Space selection remains available and instructions describe how to enter and leave the board. Chromium completed all 12 moves with hinted keyboard swaps, checked arrow bounds and Tab exit, then restarted at 390 px without exceptions or overflow. The latest `npm run check` passed TypeScript, 40 tests and the production build; `npm run lint` passed separately.
