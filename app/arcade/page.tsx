@@ -27,7 +27,7 @@ export default function Arcade() {
         <Link className="feature-card" href="/arcade/star-match">
           <span className="card-icon gold" aria-hidden="true">★</span>
           <h2>Star Match</h2>
-          <p>Line up matching shapes in a 12-move puzzle with cascading tiles and optional hints.</p>
+          <p>Line up matching shapes in a 12-move puzzle or open practice, with cascading tiles and optional hints.</p>
           <span className="card-link">Play Star Match →</span>
         </Link>
         <Link className="feature-card" href="/arcade/quick-click" aria-label="Play Quick Click game">
