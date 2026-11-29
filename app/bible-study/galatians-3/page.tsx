@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -157,6 +158,7 @@ export default function GalatiansThreeStudy() {
           </p>
         </aside>
       </div>
+    <BibleStudyGame lesson="galatians-3"/>
     </article>
   );
 }

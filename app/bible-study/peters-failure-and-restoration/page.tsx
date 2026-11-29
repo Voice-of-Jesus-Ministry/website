@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,6 +65,7 @@ export default function PetersRestoration() {
         <h2>Prayer</h2>
         <p>Lord Jesus, You know both our love and our weakness. Give us courage to face our failures honestly and trust Your mercy. Replace self-confidence with dependence on You, and teach us to care for others with humility. Amen.</p>
       </div>
+    <BibleStudyGame lesson="peters-failure-and-restoration"/>
     </article>
   );
 }
