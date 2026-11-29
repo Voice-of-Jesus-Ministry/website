@@ -1,0 +1,38 @@
+.pathways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 24px 0;
+}
+
+.pathways a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid #365145;
+  border-radius: 8px;
+}
+
+.sectionHeading {
+  scroll-margin-top: 24px;
+}
+
+.practice,
+.comics {
+  margin-top: 20px;
+}
+
+.practice p {
+  margin-bottom: 8px;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 16px;
+  border-radius: 12px;
+  background: #0a100e;
+}
