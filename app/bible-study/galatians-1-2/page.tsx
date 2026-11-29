@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 export const metadata: Metadata = {
@@ -82,5 +83,6 @@ export default function GalatiansStudy() {
  <li>What would living by faith in Christ look like in one decision this week?</li>
  </ol><Link className="text-link" href="/tools">Write a reflection in your workspace →</Link></section>
  <h2>Prayer</h2><p>Lord Jesus, keep us grounded in Your Gospel. Help us receive Your grace with humility, welcome others without favoritism, and live by faith in You. Give us courage to accept correction and follow Your truth in love. Amen.</p>
- </div></article>;
+ </div><BibleStudyGame lesson="galatians-1-2"/>
+    </article>;
 }

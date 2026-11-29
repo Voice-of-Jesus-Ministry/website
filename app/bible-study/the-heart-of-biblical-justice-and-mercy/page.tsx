@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -212,6 +213,7 @@ export default function BiblicalJusticeAndMercyStudy() {
           </p>
         </aside>
       </div>
+    <BibleStudyGame lesson="the-heart-of-biblical-justice-and-mercy"/>
     </article>
   );
 }
