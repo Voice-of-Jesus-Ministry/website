@@ -12,6 +12,7 @@ const pages = [
   "/gallery",
   "/missions/2026",
   "/bible-study",
+  "/bible-study/living-according-to-gods-word",
   "/bible-study/responsibility",
   "/comics",
   "/comics/responsibility-faithfulness-in-action",
