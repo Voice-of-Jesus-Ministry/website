@@ -87,7 +87,7 @@ export default function BibleStudy() {
         </div>
         <aside className={`notice ${styles.practice}`} aria-label="Practice Scripture">
           <strong>Try what you’ve learned</strong>
-          <p>Use Scripture Trail to connect passages with their meaning and practice applying them.</p>
+          <p>Earn seven stars on Scripture Trail as you practice applying Bible passages to everyday decisions.</p>
           <Link className="text-link" href="/arcade/scripture-trail">Play Scripture Trail →</Link>
         </aside>
       </section>

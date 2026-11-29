@@ -11,6 +11,10 @@
 .layout button:focus-visible, .scene [tabindex="-1"]:focus-visible { outline: 2px solid #f3d788; outline-offset: 3px; }
 .stops button { display: flex; justify-content: space-between; align-items: center; gap: .35rem .7rem; width: 100%; }
 .stops small { color: #ead681; font-size: .78rem; }
+.stops small { flex-shrink: 0; }
+.starTrack { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 .4rem; font-size: clamp(1.15rem, 5vw, 1.6rem); line-height: 1.2; }
+.earnedStar { color: #f3d788; }
+.emptyStar { color: #c7beaa; }
 .note { color: #d0cab9; font-size: .86rem; }
 .choices { display: grid; gap: .55rem; }
 .feedback { padding-top: .75rem; border-top: 1px solid #6d5e3d; }
