@@ -33,8 +33,16 @@ export function restoreCampaign(raw) {
     if (!Array.isArray(v.answers) || v.answers.length > 3 || v.answers.some(a => !Number.isInteger(a) || a < 0 || a > 2)) return freshCampaign();
     if (![v.bank, v.earned, v.spent].every(n => Number.isInteger(n) && n >= 0 && n <= 1575) || v.bank !== v.earned - v.spent) return freshCampaign();
     if (!v.upgrades || Object.keys(UPGRADES).some(k => !Number.isInteger(v.upgrades[k]) || v.upgrades[k] < 0 || v.upgrades[k] > UPGRADES[k].max)) return freshCampaign();
-    if ((v.phase === 'shop' || v.phase === 'victory') && v.answers.length !== 3) return freshCampaign();
-    if (v.phase === 'victory' && v.level !== 6) return freshCampaign();
+    // Only persist screens that the normal state transitions can reach. In
+    // particular, a completed quiz has already advanced, and the last chapter
+    // cannot open a shop for a nonexistent next mission.
+    const finalChapter = v.level === CHAPTERS.length - 1;
+    if (
+      (v.phase === 'briefing' && v.answers.length !== 0)
+      || (v.phase === 'quiz' && v.answers.length >= 3)
+      || (v.phase === 'shop' && (v.answers.length !== 3 || finalChapter))
+      || (v.phase === 'victory' && (v.answers.length !== 3 || !finalChapter))
+    ) return freshCampaign();
     return { ...freshCampaign(), level: v.level, phase: v.phase, bank: v.bank, earned: v.earned, spent: v.spent, answers: [...v.answers], upgrades: { ...v.upgrades } };
   } catch { return freshCampaign(); }
 }
