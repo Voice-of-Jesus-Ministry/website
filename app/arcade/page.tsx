@@ -15,6 +15,7 @@ export default function Arcade() {
       <p className="lede">
         Explore Scripture, solve a puzzle, or play the seven-chapter Matrix of Conscience campaign.
       </p>
+      <p><Link className="text-link" href="/tools">Open your study notes →</Link></p>
       <PracticeSummary />
       <div className="card-grid two section">
         <Link className="feature-card" href="/arcade/bible-quiz" aria-label="Play Bible Study Quiz">

@@ -60,6 +60,7 @@ export default function RootLayout({
               <Link href="/about">About</Link>
               <Link href="/prayer">Prayer</Link>
               <Link href="/donate">Support</Link>
+              <Link href="/tools">Study notes</Link>
               <Link href="/privacy">Privacy</Link>
               <a href="https://github.com/Voice-of-Jesus-Ministry/website">
                 Source & credits
