@@ -18,6 +18,20 @@ test('shop sells only upgrades useful in the upcoming mission',()=>{const s={...
 test('invalid saves reset without throwing; local progress never contains account entitlements',()=>{
  for(const raw of ['{','null',JSON.stringify({...freshCampaign(),level:100}),JSON.stringify({...freshCampaign(),bank:99}),JSON.stringify({...freshCampaign(),phase:'shop'})])assert.deepEqual(restoreCampaign(raw),freshCampaign());assert.equal('uploadAllowed' in freshCampaign(),false);
 });
+test('unreachable saved screens recover instead of crashing campaign startup', () => {
+  const completeAnswers = [0, 1, 2];
+  for (const invalid of [
+    { ...freshCampaign(), phase: 'briefing', answers: [0] },
+    { ...freshCampaign(), phase: 'quiz', answers: completeAnswers },
+    { ...freshCampaign(), level: 6, phase: 'shop', answers: completeAnswers },
+  ]) {
+    assert.deepEqual(restoreCampaign(JSON.stringify(invalid)), freshCampaign());
+  }
+  const quiz = answerQuestion(finishMission(freshCampaign()), 0);
+  assert.deepEqual(restoreCampaign(JSON.stringify(quiz)), quiz);
+  const finale = { ...freshCampaign(), level: 6, phase: 'victory', answers: completeAnswers };
+  assert.deepEqual(restoreCampaign(JSON.stringify(finale)), finale);
+});
 test('wrong answers advance with explanations available but award no points',()=>{let s=finishMission(freshCampaign());s=answerQuestion(s,2);assert.equal(s.bank,0);assert.equal(s.answers.length,1);assert.ok(QUIZZES[0][0].reference);assert.ok(QUIZZES[0][0].explanation);});
 test('defense waits for Start, rejects route placement, can be won with three affordable wards',()=>{
  const m=new Mission('defense');assert.equal(m.build(PATH[1].x,PATH[1].y),false);for(const i of [0,1,3])assert.equal(m.build(PADS[i].x,PADS[i].y),true);for(let i=0;i<100;i++)m.update(.05);assert.equal(m.spawned,0);m.start();for(let i=0;i<3000&&!m.result;i++)m.update(.05);assert.equal(m.result,'victory');assert.ok(m.hp>0);

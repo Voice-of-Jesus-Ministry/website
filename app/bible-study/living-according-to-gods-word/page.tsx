@@ -16,7 +16,7 @@ export default function LivingAccordingToGodsWord() {
         <h1>Living According to God&apos;s Word</h1>
         <p className="lede">Watch this Bible study from Voice of Jesus Ministry.</p>
       </header>
-      <video controls playsInline preload="none" aria-label="Living According to God's Word" poster="/media/Bible%20Study/Living%20According%20to%20God%27s%20Word.png" style={{ display: "block", width: "100%", maxWidth: "900px", height: "auto", margin: "1.5rem 0" }}>
+      <video controls playsInline preload="none" aria-label="Living According to God's Word" poster="/ministry-media/living-according-to-gods-word-poster.webp" style={{ display: "block", width: "100%", maxWidth: "900px", height: "auto", margin: "1.5rem 0" }}>
         <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm" />
         Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
       </video>
