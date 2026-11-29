@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Arcade | Voice of Jesus Ministry",
-  description: "Play Bible quizzes, Star Match, Quick Click, and the Matrix of Conscience campaign.",
+  description: "Explore Scripture Trail, Bible quizzes, Star Match, Quick Click, and the Matrix of Conscience campaign.",
 };
 
 export default function Arcade() {
@@ -18,10 +18,16 @@ export default function Arcade() {
       <p><Link className="text-link" href="/tools">Open your study notes →</Link></p>
       <PracticeSummary />
       <div className="card-grid two section">
+        <Link className="feature-card" href="/arcade/scripture-trail">
+          <span className="card-icon gold" aria-hidden="true">✦</span>
+          <h2>Scripture Trail</h2>
+          <p>Choose how to respond in six everyday encounters. Follow the Scripture behind each decision and revisit any stop.</p>
+          <span className="card-link">Explore the trail →</span>
+        </Link>
         <Link className="feature-card" href="/arcade/bible-quiz" aria-label="Play Bible Study Quiz">
           <span className="card-icon" aria-hidden="true">Aa</span>
           <h2>Bible Study Quiz</h2>
-          <p>Explore ten Scripture questions at your own pace. Review every answer with a reference.</p>
+          <p>Explore Scripture questions at your own pace. Review every answer with a reference.</p>
           <span className="card-link">Play Bible Quiz →</span>
         </Link>
         <Link className="feature-card" href="/arcade/star-match">

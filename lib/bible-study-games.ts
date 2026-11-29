@@ -3,6 +3,30 @@ type Question = readonly [prompt: string, choices: readonly [string, string, str
 type StudyGame = { matches: readonly Match[]; quiz: readonly Question[] };
 
 export const studyGames = {
+  'becoming-a-neighbor': {
+    matches: [
+      ['Luke 10:25–29', 'A question about eternal life leads to a question about who counts as a neighbor.'],
+      ['Luke 10:33–35', 'The Samaritan cares for the traveler and arranges continued care at the inn.'],
+      ['Luke 10:36–37', 'Jesus asks who acted as a neighbor and calls the listener to do likewise.'],
+    ],
+    quiz: [
+      ['Which action shows the Samaritan following through?', ['He promises to cover additional costs when he returns', 'He asks the injured traveler to repay him', 'He tells the innkeeper not to get involved'], 0, 'In Luke 10:35, the Samaritan pays the innkeeper and commits to cover further expenses.'],
+      ['What does the passage tell us about why the priest and Levite passed by?', ['They thought the traveler had help already', 'It does not explain their reasons', 'They already offered to come back'], 1, 'Luke 10:31–32 tells us what they saw and did, but does not give their motives.'],
+      ['How does the expert in the law identify the neighbor?', ['By the road he used', 'By the town he came from', 'By the mercy he showed'], 2, 'In Luke 10:36–37, the answer is the one who showed mercy.'],
+    ],
+  },
+  'listening-that-leads-to-action': {
+    matches: [
+      ['James 1:19–21', 'Be ready to listen and slow to speak or become angry.'],
+      ['James 1:22–25', 'A man sees himself in a mirror, then walks away and forgets what he saw.'],
+      ['James 1:26–27', 'James connects devotion with careful speech and care for people in distress.'],
+    ],
+    quiz: [
+      ['Which habit comes first in James 1:19?', ['Speaking quickly', 'Listening readily', 'Expressing anger'], 1, 'James 1:19 calls readers to be ready to hear, slow to speak, and slow to anger.'],
+      ['What is the problem with the mirror example?', ['The person forgets what he saw after walking away', 'The mirror will not show his face', 'The person cannot find a mirror'], 0, 'James 1:23–24 illustrates hearing without doing by describing a person who forgets what he saw.'],
+      ['Whom does James name as people to care for in their distress?', ['People who already have everything they need', 'Only people who can return the favor', 'Orphans and widows'], 2, 'James 1:27 gives care for orphans and widows in distress as an example of genuine devotion.'],
+    ],
+  },
   'galatians-1-2': {
     matches: [
       ['Galatians 1:6–9', 'Paul warns the churches against turning to a different gospel.'],
