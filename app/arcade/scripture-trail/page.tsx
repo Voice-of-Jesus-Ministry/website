@@ -5,7 +5,7 @@ import styles from "./trail.module.css";
 
 export const metadata: Metadata = {
   title: "Scripture Trail | Voice of Jesus Ministry",
-  description: "Follow six everyday encounters, make choices, and reflect on the Bible passages behind them.",
+  description: "Earn seven stars by applying seven Bible passages to everyday decisions.",
 };
 
 export default function ScriptureTrailPage() {
@@ -15,10 +15,11 @@ export default function ScriptureTrailPage() {
         <Link className="text-link" href="/arcade">← All games</Link>
         <Link className="text-link" href="/bible-study">Open Bible study</Link>
       </nav>
-      <p className="eyebrow">PLAY AND REFLECT</p>
+      <p className="eyebrow">SEVEN STAR CHALLENGE</p>
       <h1>Scripture Trail</h1>
-      <p className="lede">Six encounters turn Bible reading into everyday decisions. Choose any stop, reflect on the passage, and replay whenever you like. No timer or account required.</p>
+      <p className="lede">Seven everyday encounters turn Bible reading into decisions you can practice. Choose any stop, earn a star, and reflect on the passage. No timer or account required.</p>
       <ScriptureTrail />
+      <p><Link className="text-link" href="/bible-study/seven-stars">Read The Mystery of the Seven Stars →</Link></p>
     </div>
   );
 }
