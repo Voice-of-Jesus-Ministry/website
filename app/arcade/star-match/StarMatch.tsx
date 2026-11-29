@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { adjacent, findMove, openingBoard, playSwap, SIDE, TILES } from "../../../lib/star-match";
+import { gridFocusIndex } from "../../../lib/games/grid-navigation";
 import styles from "./star-match.module.css";
 
 const ROUND_MOVES = 12;
@@ -9,6 +10,8 @@ const location = (index: number) => `row ${Math.floor(index / SIDE) + 1}, column
 
 export default function StarMatch() {
   const [board, setBoard] = useState(openingBoard);
+  const cells = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeCell, setActiveCell] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [hint, setHint] = useState<[number, number] | null>(null);
   const [moves, setMoves] = useState(ROUND_MOVES);
@@ -57,6 +60,7 @@ export default function StarMatch() {
     setBoard(openingBoard(Math.floor(Math.random() * TILES.length)));
     setSelected(null);
     setHint(null);
+    setActiveCell(0);
     setMoves(ROUND_MOVES);
     setScore(0);
     setMessage("New round started.");
@@ -65,11 +69,22 @@ export default function StarMatch() {
   return (
     <section className="game-panel" aria-label="Star Match game">
       <p><strong>{score}</strong> tiles cleared · <strong>{moves}</strong> moves left</p>
-      <div className={styles.board} role="group" aria-label="Six by six tile board">
+      <p id="star-match-keyboard">Use arrow keys to move between tiles; Enter or Space selects. Home and End move to the row edges. Tab leaves the board.</p>
+      <div aria-describedby="star-match-keyboard" className={styles.board} role="group" aria-label="Six by six tile board">
         {board.map((tile, index) => (
           <button
             key={index}
             type="button"
+            ref={node => { cells.current[index] = node; }}
+            tabIndex={activeCell === index ? 0 : -1}
+            onFocus={() => setActiveCell(index)}
+            onKeyDown={event => {
+              if (event.altKey || event.metaKey) return;
+              const next = gridFocusIndex(index, event.key, SIDE, event.ctrlKey);
+              if (next === null) return;
+              event.preventDefault();
+              cells.current[next]?.focus();
+            }}
             aria-label={`${TILES[tile].name}, ${location(index)}`}
             aria-pressed={selected === index}
             data-hint={hint?.includes(index) || undefined}
