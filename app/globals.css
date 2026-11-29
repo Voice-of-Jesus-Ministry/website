@@ -935,3 +935,23 @@ a.button:hover { background: transparent; text-decoration: underline; }
     grid-template-columns: 1fr;
   }
 }
+
+.quiz-review {
+  margin-block: 1rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.quiz-review summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+.quiz-review summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.quiz-review ul { padding-inline-start: 1.2rem; }
+.quiz-review li + li { margin-top: 1rem; }
+.quiz-review h3 { margin-bottom: 0.35rem; font-size: 1rem; }
