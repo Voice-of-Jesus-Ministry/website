@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Free Bible Studies, Prayer & Christian Learning | Voice of Jesus Ministry",
@@ -48,13 +49,14 @@ export default function Resources() {
           </p>
         </div>
         <figure className="ministry-photo">
-          <img src="/media/photos/2026/mission/m26.jpg" alt="Children and families gathered at a community event" width="4032" height="3024" fetchPriority="high" />
-        </figure>
-        <figure className="ministry-photo">
-          <img src="/media/photos/2026/mission/Allan.jpg" alt="Allan" width="4032" height="3024" fetchPriority="high" />
-        </figure>
-        <figure className="ministry-photo">
-          <img src="/media/photos/2026/mission/study.jpg" alt="Study" width="4032" height="3024" fetchPriority="high" />
+          <Image
+            src="/media/photos/2026/mission/m26.jpg"
+            alt="Children and families gathered at a community event"
+            width={4000}
+            height={3000}
+            sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 700px) calc(100vw - 64px), (max-width: 1244px) 44vw, 520px"
+            fetchPriority="high"
+          />
         </figure>
       </section>
 
@@ -112,6 +114,17 @@ export default function Resources() {
           >
             Watch recordings ↗
           </a>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="ministry-photos">
+        <h2 id="ministry-photos">More from the ministry</h2>
+        <div className="resources-gallery">
+          <figure className="ministry-photo">
+            <img src="/media/photos/2026/mission/Allan.jpg" alt="Allan" width="320" height="240" loading="lazy" decoding="async" />
+          </figure>
+          <figure className="ministry-photo">
+            <img src="/media/photos/2026/mission/study.jpg" alt="Bible study gathering" width="320" height="240" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
     </div>
