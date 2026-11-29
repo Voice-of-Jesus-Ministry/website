@@ -83,14 +83,24 @@ export function ScriptureTrail() {
     <div className={styles.layout}>
       <section className={styles.map} aria-labelledby="trail-map-title">
         <h2 id="trail-map-title">Trail map</h2>
-        <p role="status">{done ? "Trail complete! " : ""}{journal.cleared.length} of {trailEncounters.length} stops explored.</p>
-        <p className={styles.note}>A stop is marked explored when you choose the response that best fits the passage.</p>
+        <p className={styles.starTrack} aria-hidden="true">
+          {trailEncounters.map((stop) => (
+            <span key={stop.id} className={journal.cleared.includes(stop.id) ? styles.earnedStar : styles.emptyStar}>
+              {journal.cleared.includes(stop.id) ? "★" : "☆"}
+            </span>
+          ))}
+        </p>
+        <p role="status">{done ? "Seven Star Trail complete! " : ""}{journal.cleared.length} of {trailEncounters.length} stars earned.</p>
+        <p className={styles.note}>Earn one star at each stop by choosing the response that best fits the passage. Replay any stop without earning a duplicate star.</p>
         <ol className={styles.stops}>
           {trailEncounters.map((stop, index) => (
             <li key={stop.id}>
               <button type="button" aria-pressed={active === index} onClick={() => visit(index)}>
                 <span>{index + 1}. {stop.title}</span>
-                <small>{journal.cleared.includes(stop.id) ? "Explored" : "Open"}</small>
+                <small>
+                  <span aria-hidden="true">{journal.cleared.includes(stop.id) ? "★ " : "☆ "}</span>
+                  {journal.cleared.includes(stop.id) ? "Earned" : "Open"}
+                </small>
               </button>
             </li>
           ))}
@@ -99,8 +109,8 @@ export function ScriptureTrail() {
         <button type="button" ref={resetButton} disabled={!ready || journal.cleared.length === 0} onClick={() => setConfirmReset(true)}>Reset trail progress</button>
         {confirmReset && (
           <div className={styles.reset} role="group" aria-label="Confirm trail reset">
-            <p>This clears your explored stops on this device only.</p>
-            <button type="button" onClick={finishReset}>Clear explored stops</button>
+            <p>This clears the stars you earned on this device only.</p>
+            <button type="button" onClick={finishReset}>Clear earned stars</button>
             <button type="button" onClick={() => { setConfirmReset(false); resetButton.current?.focus(); }}>Cancel</button>
           </div>
         )}
@@ -116,7 +126,8 @@ export function ScriptureTrail() {
           </div>
         ) : (
           <div className={styles.feedback}>
-            <h3 ref={feedbackHeading} tabIndex={-1}>{choice === encounter.answer ? "Stop explored" : "Take another look"}</h3>
+            <h3 ref={feedbackHeading} tabIndex={-1}>{choice === encounter.answer ? "Stop complete" : "Take another look"}</h3>
+            {choice === encounter.answer && <p><span className={styles.earnedStar} aria-hidden="true">★</span> Star earned for this stop.</p>}
             <p>Your choice: {encounter.choices[choice]}</p>
             {choice !== encounter.answer && <p><strong>A closer fit:</strong> {encounter.choices[encounter.answer]}</p>}
             <p><strong>{encounter.reference}:</strong> {encounter.explanation}</p>

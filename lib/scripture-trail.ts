@@ -63,6 +63,14 @@ export const trailEncounters: readonly Encounter[] = [
     explanation: "Paul rejects repayment of evil for evil and calls believers to overcome evil with good. When peace depends on you, pursue it; this does not require staying in an unsafe situation.",
     reflection: "What boundary could help you respond without escalating the conflict?",
   },
+  {
+    id: "encouragement", title: "The overlooked teammate",
+    scene: "At a volunteer cleanup, a new teammate quietly takes on a messy job that no one else wants. At the end, only the people who worked up front are thanked. How could you build up your teammate?",
+    choices: ["Thank them for the specific work they did and ask if they are comfortable having it recognized.", "Assume their work does not matter because it was out of sight.", "Take credit for their work so the group notices you instead."],
+    answer: 0, reference: "1 Thessalonians 5:11",
+    explanation: "Paul urges believers to encourage and build up one another. Noticing a specific contribution and thanking the person for it makes that encouragement concrete.",
+    reflection: "Who does work that often goes unnoticed, and what could you thank them for this week?",
+  },
 ];
 
 export type TrailJournal = { version: 1; cleared: string[] };
