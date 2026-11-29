@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -136,6 +137,7 @@ export default function StrengthForTheWearyStudy() {
           </p>
         </aside>
       </div>
+    <BibleStudyGame lesson="strength-for-the-weary"/>
     </article>
   );
 }

@@ -1,3 +1,4 @@
+import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -20,6 +21,8 @@ export default function LivingAccordingToGodsWord() {
         <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm" />
         Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
       </video>
+    <p>Read alongside the video: <a href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A105%3B%20James%201%3A22-25%3B%20Matthew%207%3A24-27&version=KJV">Psalm 119:105, James 1:22–25, and Matthew 7:24–27</a>.</p>
+    <BibleStudyGame lesson="living-according-to-gods-word"/>
     </article>
   );
 }
