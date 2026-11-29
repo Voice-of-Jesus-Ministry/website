@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { StudyWorkspace } from "../../components/StudyWorkspace";
+export const metadata: Metadata = {
+  title: "Study Notes | Voice of Jesus Ministry",
+  description: "Keep Bible study notes in your browser and download a text backup.",
+};
+
 export default function Tools() {
   return (
     <div className="container page narrow">
