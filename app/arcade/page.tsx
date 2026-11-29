@@ -21,7 +21,7 @@ export default function Arcade() {
         <Link className="feature-card" href="/arcade/scripture-trail">
           <span className="card-icon gold" aria-hidden="true">✦</span>
           <h2>Scripture Trail</h2>
-          <p>Choose how to respond in six everyday encounters. Follow the Scripture behind each decision and revisit any stop.</p>
+          <p>Earn one star in each of seven everyday encounters. Follow the Scripture behind each decision and revisit any stop.</p>
           <span className="card-link">Explore the trail →</span>
         </Link>
         <Link className="feature-card" href="/arcade/bible-quiz" aria-label="Play Bible Study Quiz">
