@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Prayer",
     "Discipleship",
   ],
-  icons: { icon: "/favicon.png", apple: "/icon.png" },
+  icons: { icon: "/ministry-media/ministry-mark-144.png", apple: "/icon.png" },
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
           <header className="site-header">
             <div className="header-inner">
               <a className="brand" href="/" aria-label="Voice of Jesus Ministry home">
-                <img src="/favicon.png" width="72" height="72" alt="" />
+                <img src="/ministry-media/ministry-mark-144.png" width="72" height="72" alt="" />
                 <span>
                   Voice of Jesus Ministry
                   <small>Hear His voice. Follow His Word.</small>
@@ -46,13 +46,14 @@ export default function RootLayout({
                 <Link href="/bible-study"><span className="nav-wide">Bible Study</span><span className="nav-short">Study</span></Link>
                 <Link href="/arcade">Arcade</Link>
                 <Link href="/blog">Blog</Link>
+                <Link href="/account" className="nav-mobile-progress">Progress</Link>
               </nav>
               <Link href="/account" className="guest-badge">
                 Progress
               </Link>
             </div>
           </header>
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1}>{children}</main>
           <footer className="site-footer">
             <span>Voice of Jesus Ministry</span>
             <div>
