@@ -2,23 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { adjacent, findMove, openingBoard, playSwap, SIDE, TILES } from "../../../lib/star-match";
+import { BEST_KEYS, MARATHON_MOVES, readBestScore, recordBestScore, ROUND_MOVES } from "../../../lib/star-match-progression";
+import type { Mode, PersonalBests, ScoredMode } from "../../../lib/star-match-progression";
 import { gridFocusIndex } from "../../../lib/games/grid-navigation";
 import styles from "./star-match.module.css";
 
-const ROUND_MOVES = 12;
-const MARATHON_MOVES = 24;
-const BEST_KEYS = {
-  round: "voice-of-jesus-star-match-round-best-v1",
-  marathon: "voice-of-jesus-star-match-marathon-best-v1",
-};
-type Mode = "round" | "marathon" | "practice";
-type ScoredMode = Exclude<Mode, "practice">;
 const location = (index: number) => `row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}`;
-
-function readBest(key: string) {
-  const saved = Number(localStorage.getItem(key));
-  return Number.isSafeInteger(saved) && saved >= 0 && saved <= 1000000 ? saved : 0;
-}
 
 export default function StarMatch() {
   const [board, setBoard] = useState(openingBoard);
@@ -30,7 +19,7 @@ export default function StarMatch() {
   const [moves, setMoves] = useState(ROUND_MOVES);
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState("");
-  const [bests, setBests] = useState<Record<ScoredMode, number>>({ round: 0, marathon: 0 });
+  const [bests, setBests] = useState<PersonalBests>({ round: 0, marathon: 0 });
 
   const roundOver = mode === "round" && moves === 0;
   const marathonOver = mode === "marathon" && moves === 0;
@@ -38,8 +27,8 @@ export default function StarMatch() {
   useEffect(() => {
     try {
       setBests({
-        round: readBest(BEST_KEYS.round),
-        marathon: readBest(BEST_KEYS.marathon),
+        round: readBestScore(localStorage.getItem(BEST_KEYS.round)),
+        marathon: readBestScore(localStorage.getItem(BEST_KEYS.marathon)),
       });
     } catch {
       setMessage("Best scores are unavailable in this browser. You can still play.");
@@ -72,8 +61,9 @@ export default function StarMatch() {
     if (mode !== "practice" && moves === 1) {
       const label = mode === "marathon" ? "Marathon" : "Round";
       const scoredMode = mode;
-      if (nextScore > bests[scoredMode]) {
-        setBests(previous => ({ ...previous, [scoredMode]: nextScore }));
+      const updated = recordBestScore(bests, scoredMode, nextScore);
+      if (updated.isNewBest) {
+        setBests(updated.bests);
         try {
           localStorage.setItem(BEST_KEYS[scoredMode], String(nextScore));
           setMessage(`${label} complete. You cleared ${nextScore} tiles: a new personal best!`);
