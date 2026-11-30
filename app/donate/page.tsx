@@ -75,8 +75,9 @@ export default function Donate() {
 
       <h2>Choose a way to give</h2>
       <p>
-        Secure checkout is hosted by Stripe. The amount and whether your gift
-        repeats are shown before you confirm payment.
+        {anyCheckoutReady
+          ? "Available checkout options are hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment."
+          : "Online checkout is not yet available. Contact the ministry to ask about ways to help."}
       </p>
       <div className="card-grid two" aria-label="Donation options">
         {options.map((gift) => (
@@ -101,7 +102,8 @@ export default function Donate() {
       </div>
       {!anyCheckoutReady && (
         <p className="notice">
-          Online donation checkout is being finalized. No payment will be requested on this page.
+          Online donation checkout is being finalized. No payment will be requested on this page.{' '}
+          <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry about ways to help →</a>
         </p>
       )}
       <p>
