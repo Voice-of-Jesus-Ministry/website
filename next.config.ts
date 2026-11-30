@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: { useTypeScriptCli: false },
   turbopack: {
     // Explicit root to avoid warning about package-lock.json outside repo
     root: __dirname,
