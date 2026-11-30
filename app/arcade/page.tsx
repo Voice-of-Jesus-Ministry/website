@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Arcade | Voice of Jesus Ministry",
-  description: "Play Bible quizzes, Star Match, Quick Click, and the Matrix of Conscience campaign.",
+  description: "Play Bible quizzes, Star Match, Quick Click, VIM Defender, and the Matrix of Conscience campaign.",
 };
 
 export default function Arcade() {
@@ -34,6 +34,12 @@ export default function Arcade() {
           <h2>Quick Click</h2>
           <p>Catch as many stars as you can in 20 seconds. Use touch, a mouse, or Tab and Enter.</p>
           <span className="card-link">Play Quick Click →</span>
+        </Link>
+        <Link className="feature-card" href="/arcade/vim-defender" aria-label="Play VIM Defender">
+          <span className="card-icon" aria-hidden="true">⌨</span>
+          <h2>VIM Defender</h2>
+          <p>Move with the Vim home-row keys, defend the Spark Network, and answer a short Vim question after each wave.</p>
+          <span className="card-link">Start defending →</span>
         </Link>
         <Link className="feature-card" href="/arcade/matrix-of-conscience" aria-label="Enter Matrix of Conscience campaign">
           <span className="card-icon gold" aria-hidden="true">✦</span>

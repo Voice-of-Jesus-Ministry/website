@@ -15,6 +15,10 @@ export default function Mission2026() {
    <p className="lede">A journey of hope, nourishment, and fellowship in a remote coastal community.</p>
    <a className="text-link" href="#mission-gallery">Explore the photo gallery ↓</a>
   </header>
+  <figure className="mission-illustration">
+   <Image src="/media/mission-coastal-illustration.png" alt="Illustration of a group gathered on a tropical beach at sunset" width={896} height={1200} sizes="(max-width: 700px) 100vw, 480px" />
+   <figcaption>An illustration of fellowship by the sea.</figcaption>
+  </figure>
   <div className="mission-impact" aria-label="Mission 2026 progress reported by the ministry">
    <p><strong>45</strong><span>students reached</span></p><p><strong>100+</strong><span>meals served</span></p><p><strong>One shared calling</strong><span>to love, serve, and walk by faith</span></p>
   </div>
