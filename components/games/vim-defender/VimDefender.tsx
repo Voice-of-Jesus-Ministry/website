@@ -134,26 +134,35 @@ export function VimDefender() {
        engine.droneFireTimer = 0;
     }
 
-    // Bullets movement
-    engine.bullets.forEach((b: any) => { b.y -= b.speed; });
-    engine.bullets = engine.bullets.filter((b: any) => b.y > 0);
-
-    // Collision detection
+    // Move each bullet once and let it hit at most one enemy. Build new arrays
+    // instead of splicing during iteration, which skipped nearby targets.
     let scored = 0;
-    engine.bullets.forEach((bullet: any, bi: number) => {
-      engine.enemies.forEach((enemy: any, ei: number) => {
+    const remainingEnemies = [...engine.enemies];
+    const remainingBullets = [];
+    for (const bullet of engine.bullets) {
+      bullet.y -= bullet.speed;
+      let hitIndex = -1;
+      for (let i = 0; i < remainingEnemies.length; i++) {
+        const enemy = remainingEnemies[i];
         if (
           bullet.x < enemy.x + enemy.width &&
           bullet.x + bullet.width > enemy.x &&
           bullet.y < enemy.y + enemy.height &&
           bullet.y + bullet.height > enemy.y
         ) {
-          engine.enemies.splice(ei, 1);
-          engine.bullets.splice(bi, 1);
-          scored += 10;
+          hitIndex = i;
+          break;
         }
-      });
-    });
+      }
+      if (hitIndex >= 0) {
+        remainingEnemies.splice(hitIndex, 1);
+        scored += 10;
+      } else if (bullet.y + bullet.height > 0) {
+        remainingBullets.push(bullet);
+      }
+    }
+    engine.enemies = remainingEnemies;
+    engine.bullets = remainingBullets;
 
     if (scored > 0) {
       setScore(s => s + scored);
@@ -207,17 +216,18 @@ export function VimDefender() {
           setCombo(newCombo);
           setDrones(d => d + 1);
           setScore(s => s + 50 * newCombo);
-          // Ask next question immediately if correct
-          const q = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
-          const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
-          setCurrentQuiz({ ...q, options: shuffledOptions });
       } else {
-          // Wrong answer ends combo and starts next wave
           setCombo(0);
-          setWave(w => w + 1);
-          spawnWave(wave + 1);
-          setGameState('playing');
       }
+      // Each cleared wave has one question. Both answers move the campaign on.
+      if (wave >= 5) {
+          setGameState('gameover');
+          return;
+      }
+      const nextWave = wave + 1;
+      setWave(nextWave);
+      spawnWave(nextWave);
+      setGameState('playing');
   };
 
   return (
@@ -260,6 +270,17 @@ export function VimDefender() {
               </div>
               <button onClick={startGame} style={{ background: '#00ff66', color: '#000', border: 'none', padding: '15px 40px', fontSize: '1.5rem', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px' }}>
                   INITIALIZE DEFENSE
+              </button>
+          </div>
+      )}
+
+      {gameState === 'gameover' && (
+          <div role="status" style={{ width: '100%', maxWidth: '900px', minHeight: '500px', border: '1px solid #00ff66', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#050510', textAlign: 'center' }}>
+              <p style={{ color: '#ffd700', letterSpacing: '0.15em' }}>NETWORK SECURED</p>
+              <h1 style={{ fontSize: '2.5rem', margin: '0 0 12px' }}>Defense complete.</h1>
+              <p style={{ color: '#ccc' }}>Final score: {score} · Drones earned: {drones}</p>
+              <button onClick={startGame} style={{ background: '#00ff66', color: '#000', border: 'none', padding: '14px 28px', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px' }}>
+                  PLAY AGAIN
               </button>
           </div>
       )}
