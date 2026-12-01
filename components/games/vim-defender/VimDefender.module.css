@@ -1,0 +1,281 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(14px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: #070a12;
+  color: #ecf6f4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.header,
+.game,
+.panel {
+  width: min(100%, 960px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.backLink {
+  color: #69dcff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.backLink:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.answerButton:focus-visible,
+.canvas:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 4px;
+}
+
+.wordmark {
+  margin: 0;
+  color: #b9d4d3;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.panel {
+  min-height: min(560px, calc(100dvh - 110px));
+  padding: clamp(22px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 1px solid #235167;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 0, #132332 0, #0c121e 55%, #090d15 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ffd166;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: #61f3a5;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.05;
+  text-shadow: 0 0 20px rgb(97 243 165 / 22%);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.lede {
+  max-width: 56ch;
+  margin: 0;
+  color: #dce9e7;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.infoGrid {
+  width: min(100%, 680px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.infoGrid > div {
+  padding: 18px;
+  border: 1px solid #263b47;
+  border-radius: 12px;
+  background: rgb(3 10 18 / 64%);
+}
+
+.infoGrid h2 {
+  margin: 0 0 10px;
+  color: #ffd166;
+  font-size: 1rem;
+}
+
+.infoGrid p,
+.help {
+  color: #c3d1d0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.infoGrid p + p {
+  margin-top: 8px;
+}
+
+.keycap {
+  padding: 2px 6px;
+  border: 1px solid #526a75;
+  border-radius: 5px;
+  background: #121c28;
+  color: #fff;
+  font: inherit;
+}
+
+.primaryButton,
+.secondaryButton,
+.answerButton {
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primaryButton {
+  padding: 12px 22px;
+  border: 1px solid #61f3a5;
+  background: #61f3a5;
+  color: #07110d;
+}
+
+.primaryButton:hover {
+  background: #89ffc0;
+}
+
+.game {
+  display: grid;
+  gap: 12px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+  color: #b9d4d3;
+}
+
+.hud p,
+.result {
+  margin: 0;
+}
+
+.hud strong,
+.result strong {
+  margin-left: 5px;
+  color: #69dcff;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  border: 1px solid #29708b;
+  border-radius: 12px;
+  background: #050a12;
+  touch-action: none;
+}
+
+.help {
+  margin: 0;
+}
+
+.combo,
+.result {
+  color: #b9d4d3;
+}
+
+.answers {
+  width: min(100%, 480px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.answerButton {
+  padding: 14px;
+  border: 1px solid #28748b;
+  background: #122332;
+  color: #f5fbff;
+  font-size: 1.25rem;
+}
+
+.answerButton:hover {
+  border-color: #61f3a5;
+  background: #183447;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.secondaryButton {
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #526a75;
+  color: #e5f5f8;
+  text-decoration: none;
+}
+
+.secondaryButton:hover {
+  border-color: #69dcff;
+  background: #122332;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .page {
+    gap: 14px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .wordmark {
+    text-align: right;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    min-height: min(560px, calc(100dvh - 88px));
+  }
+
+  .hud {
+    font-size: 0.82rem;
+  }
+}

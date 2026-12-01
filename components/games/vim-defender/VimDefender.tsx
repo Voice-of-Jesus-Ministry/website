@@ -1,298 +1,357 @@
 'use client';
-import React, { useEffect, useRef, useState } from 'react';
+
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import styles from './VimDefender.module.css';
+
+const WIDTH = 900;
+const HEIGHT = 500;
+const MAX_WAVES = 5;
+const MAX_DRONES = 5;
+
+type Stage = 'menu' | 'playing' | 'quiz' | 'complete';
+
+type Bullet = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  speed: number;
+  color: string;
+};
+
+type Enemy = { x: number; y: number; width: number; height: number };
+type Question = { question: string; answer: string; options: string[] };
+
+type Engine = {
+  player: { x: number; y: number; width: number; height: number; speed: number };
+  bullets: Bullet[];
+  enemies: Enemy[];
+  keys: Set<string>;
+  animationId: number;
+  droneFireTimer: number;
+};
+
+const QUESTIONS: Question[] = [
+  { question: 'Which key moves left in Vim?', answer: 'h', options: ['h', 'j', 'k', 'l'] },
+  { question: 'Which key moves right in Vim?', answer: 'l', options: ['h', 'j', 'k', 'l'] },
+  { question: 'Which key moves down in Vim?', answer: 'j', options: ['h', 'j', 'k', 'l'] },
+  { question: 'Which key moves up in Vim?', answer: 'k', options: ['h', 'j', 'k', 'l'] },
+  { question: 'How do you enter insert mode?', answer: 'i', options: ['i', 'a', 'o', 'e'] },
+  { question: 'How do you undo in Vim?', answer: 'u', options: ['u', 'Ctrl+Z', 'r', 'Backspace'] },
+];
+
+function makeWave(wave: number): Enemy[] {
+  const rows = Math.min(3 + Math.floor(wave / 2), 6);
+  return Array.from({ length: rows * 8 }, (_, index) => {
+    const row = Math.floor(index / 8);
+    const column = index % 8;
+    return { x: 80 + column * 90, y: 50 + row * 50, width: 30, height: 20 };
+  });
+}
+
+function makeQuestion(): Question {
+  const source = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+  const options = [...source.options];
+  for (let i = options.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { ...source, options };
+}
+
+function advanceEngine(engine: Engine, drones: number): number {
+  if (engine.keys.has('h') || engine.keys.has('arrowleft')) engine.player.x -= engine.player.speed;
+  if (engine.keys.has('l') || engine.keys.has('arrowright')) engine.player.x += engine.player.speed;
+  engine.player.x = Math.max(0, Math.min(WIDTH - engine.player.width, engine.player.x));
+
+  engine.droneFireTimer += 1;
+  if (drones > 0 && engine.droneFireTimer >= 60) {
+    for (let i = 0; i < drones; i += 1) {
+      engine.bullets.push({
+        x: engine.player.x + 20 + (Math.random() * 80 - 40),
+        y: engine.player.y,
+        width: 3,
+        height: 8,
+        speed: 10,
+        color: '#ffd166',
+      });
+    }
+    engine.droneFireTimer = 0;
+  }
+
+  const survivors: Bullet[] = [];
+  let points = 0;
+  for (const bullet of engine.bullets) {
+    bullet.y -= bullet.speed;
+    if (bullet.y + bullet.height <= 0) continue;
+
+    const hitIndex = engine.enemies.findIndex((enemy) =>
+      bullet.x < enemy.x + enemy.width &&
+      bullet.x + bullet.width > enemy.x &&
+      bullet.y < enemy.y + enemy.height &&
+      bullet.y + bullet.height > enemy.y,
+    );
+
+    if (hitIndex === -1) survivors.push(bullet);
+    else {
+      engine.enemies.splice(hitIndex, 1);
+      points += 10;
+    }
+  }
+
+  engine.bullets = survivors;
+  return points;
+}
+
+function drawEngine(ctx: CanvasRenderingContext2D, engine: Engine, drones: number) {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = '#61f3a5';
+  ctx.fillRect(engine.player.x, engine.player.y, engine.player.width, engine.player.height);
+
+  for (const bullet of engine.bullets) {
+    ctx.fillStyle = bullet.color;
+    ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+  }
+
+  ctx.fillStyle = '#ff5364';
+  for (const enemy of engine.enemies) ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+
+  ctx.fillStyle = '#ffd166';
+  for (let i = 0; i < drones; i += 1) {
+    const x = engine.player.x + 20 + Math.cos(Date.now() / 500 + i) * 40;
+    const y = engine.player.y + Math.sin(Date.now() / 500 + i) * 20;
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
 
 export function VimDefender() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [gameState, setGameState] = useState<'menu' | 'playing' | 'quiz' | 'gameover'>('menu');
+  const quizHeadingRef = useRef<HTMLHeadingElement>(null);
+  const stageRef = useRef<Stage>('menu');
+  const dronesRef = useRef(0);
+  const [stage, setStage] = useState<Stage>('menu');
   const [score, setScore] = useState(0);
   const [drones, setDrones] = useState(0);
   const [wave, setWave] = useState(1);
-  
-  // Game loop variables
-  const engineRef = useRef<any>({
-    player: { x: 420, y: 450, width: 40, height: 20, speed: 6 },
+  const [combo, setCombo] = useState(0);
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [announcement, setAnnouncement] = useState('VIM Defender ready. Initialize defense to begin.');
+  const engineRef = useRef<Engine>({
+    player: { x: WIDTH / 2 - 20, y: HEIGHT - 50, width: 40, height: 20, speed: 6 },
     bullets: [],
     enemies: [],
-    keys: {},
+    keys: new Set(),
     animationId: 0,
-    droneFireTimer: 0
+    droneFireTimer: 0,
   });
 
-  const quizQuestions = [
-    { q: "Which key moves left in Vim?", a: "h", options: ["h", "j", "k", "l"] },
-    { q: "Which key moves right in Vim?", a: "l", options: ["h", "j", "k", "l"] },
-    { q: "Which key moves down in Vim?", a: "j", options: ["h", "j", "k", "l"] },
-    { q: "Which key moves up in Vim?", a: "k", options: ["h", "j", "k", "l"] },
-    { q: "How do you enter insert mode?", a: "i", options: ["i", "a", "o", "e"] },
-    { q: "How do you undo?", a: "u", options: ["u", "Ctrl+Z", "r", "backspace"] }
-  ];
-  
-  const [currentQuiz, setCurrentQuiz] = useState<any>(null);
-  const [combo, setCombo] = useState(0);
+  const transition = (next: Stage) => {
+    stageRef.current = next;
+    setStage(next);
+  };
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      engineRef.current.keys[e.key] = true;
-      // Prevent default scrolling for space and arrows
-      if ([' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-        e.preventDefault();
-      }
-      if (gameState === 'playing') {
-        if (e.key === ' ' || e.key === 'Enter') {
-          engineRef.current.bullets.push({
-            x: engineRef.current.player.x + 18,
-            y: engineRef.current.player.y,
-            width: 4, height: 10, color: '#00ccff', speed: 8
-          });
-        }
-      }
-    };
-    
-    const handleKeyUp = (e: KeyboardEvent) => {
-      engineRef.current.keys[e.key] = false;
-    };
-
-    window.addEventListener('keydown', handleKeyDown, { passive: false });
-    window.addEventListener('keyup', handleKeyUp);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
-      if (engineRef.current.animationId) cancelAnimationFrame(engineRef.current.animationId);
-    };
-  }, [gameState]);
+  const updateDrones = (next: number) => {
+    dronesRef.current = next;
+    setDrones(next);
+  };
 
   const startGame = () => {
-    engineRef.current.player.x = 420;
-    engineRef.current.bullets = [];
+    const engine = engineRef.current;
+    engine.player.x = WIDTH / 2 - engine.player.width / 2;
+    engine.bullets = [];
+    engine.enemies = makeWave(1);
+    engine.keys.clear();
+    engine.droneFireTimer = 0;
+    updateDrones(0);
     setScore(0);
-    setDrones(0);
+    setCombo(0);
     setWave(1);
-    spawnWave(1);
-    setGameState('playing');
+    setQuestion(null);
+    setAnnouncement('Wave 1. Clear the enemies. Use H or L, arrow keys, or tap the arena to move; use Space or Enter to fire.');
+    transition('playing');
   };
 
-  const spawnWave = (waveNum: number) => {
-    const enemies = [];
-    const rows = Math.min(3 + Math.floor(waveNum / 2), 6);
-    for(let r=0; r<rows; r++) {
-      for(let c=0; c<8; c++) {
-        enemies.push({
-          x: 80 + (c * 90),
-          y: 50 + (r * 50),
-          width: 30, height: 20,
-          color: '#ff3333'
-        });
-      }
+  const fire = () => {
+    const player = engineRef.current.player;
+    engineRef.current.bullets.push({
+      x: player.x + player.width / 2 - 2,
+      y: player.y,
+      width: 4,
+      height: 10,
+      speed: 8,
+      color: '#53d7ff',
+    });
+  };
+
+  const beginQuiz = () => {
+    if (stageRef.current !== 'playing') return;
+    setQuestion(makeQuestion());
+    setAnnouncement(`Wave ${wave} cleared. Answer the Vim question to continue.`);
+    transition('quiz');
+  };
+
+  const answerQuestion = (answer: string) => {
+    if (stageRef.current !== 'quiz' || !question) return;
+
+    if (answer === question.answer) {
+      const nextCombo = combo + 1;
+      setCombo(nextCombo);
+      updateDrones(Math.min(MAX_DRONES, dronesRef.current + 1));
+      setScore((current) => current + 50 * nextCombo);
+      setAnnouncement(`Correct. Combo ${nextCombo}; support drones ${Math.min(MAX_DRONES, dronesRef.current)}.`);
+    } else {
+      setCombo(0);
+      setAnnouncement('Not quite. Your streak has reset; the next wave is ready.');
     }
-    engineRef.current.enemies = enemies;
+
+    setQuestion(null);
+    if (wave >= MAX_WAVES) {
+      setAnnouncement(`Defense complete. You cleared all ${MAX_WAVES} waves with a score of ${score + (answer === question.answer ? 50 * (combo + 1) : 0)}.`);
+      transition('complete');
+      return;
+    }
+
+    const nextWave = wave + 1;
+    setWave(nextWave);
+    engineRef.current.enemies = makeWave(nextWave);
     engineRef.current.bullets = [];
+    transition('playing');
   };
 
   useEffect(() => {
-    if (gameState === 'playing' && canvasRef.current) {
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+    if (stage === 'quiz') quizHeadingRef.current?.focus();
+    if (stage !== 'playing') return;
 
-      const loop = () => {
-        update();
-        draw(ctx, canvas);
-        engineRef.current.animationId = requestAnimationFrame(loop);
-      };
-      
-      engineRef.current.animationId = requestAnimationFrame(loop);
-    }
-    return () => {
-      if (engineRef.current.animationId) cancelAnimationFrame(engineRef.current.animationId);
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+    canvas.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (document.activeElement !== canvas) return;
+      const key = event.key.toLowerCase();
+      if (['arrowleft', 'arrowright', ' ', 'enter'].includes(key)) event.preventDefault();
+      engineRef.current.keys.add(key);
+      if (!event.repeat && (key === ' ' || key === 'enter')) fire();
     };
-  }, [gameState]);
+    const onKeyUp = (event: KeyboardEvent) => engineRef.current.keys.delete(event.key.toLowerCase());
+    const clearKeys = () => engineRef.current.keys.clear();
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', clearKeys);
 
-  const update = () => {
-    const engine = engineRef.current;
-    
-    // Player movement (vim keys + arrows)
-    if (engine.keys['h'] || engine.keys['ArrowLeft']) {
-      engine.player.x -= engine.player.speed;
-    }
-    if (engine.keys['l'] || engine.keys['ArrowRight']) {
-      engine.player.x += engine.player.speed;
-    }
-    
-    engine.player.x = Math.max(0, Math.min(900 - engine.player.width, engine.player.x));
+    const frame = () => {
+      const engine = engineRef.current;
+      const points = advanceEngine(engine, dronesRef.current);
+      if (points > 0) setScore((current) => current + points);
+      drawEngine(context, engine, dronesRef.current);
+      if (engine.enemies.length === 0) beginQuiz();
+      if (stageRef.current === 'playing') engine.animationId = requestAnimationFrame(frame);
+    };
+    engineRef.current.animationId = requestAnimationFrame(frame);
 
-    // Drone auto-fire
-    engine.droneFireTimer++;
-    if (engine.droneFireTimer > 60 && drones > 0) {
-       for(let i=0; i<drones; i++) {
-           engine.bullets.push({
-               x: (engine.player.x + 20) + (Math.random() * 100 - 50),
-               y: engine.player.y,
-               width: 3, height: 8, color: '#00ff66', speed: 10
-           });
-       }
-       engine.droneFireTimer = 0;
-    }
+    return () => {
+      cancelAnimationFrame(engineRef.current.animationId);
+      engineRef.current.keys.clear();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', clearKeys);
+    };
+  }, [stage]);
 
-    // Bullets movement
-    engine.bullets.forEach((b: any) => { b.y -= b.speed; });
-    engine.bullets = engine.bullets.filter((b: any) => b.y > 0);
-
-    // Collision detection
-    let scored = 0;
-    engine.bullets.forEach((bullet: any, bi: number) => {
-      engine.enemies.forEach((enemy: any, ei: number) => {
-        if (
-          bullet.x < enemy.x + enemy.width &&
-          bullet.x + bullet.width > enemy.x &&
-          bullet.y < enemy.y + enemy.height &&
-          bullet.y + bullet.height > enemy.y
-        ) {
-          engine.enemies.splice(ei, 1);
-          engine.bullets.splice(bi, 1);
-          scored += 10;
-        }
-      });
-    });
-
-    if (scored > 0) {
-      setScore(s => s + scored);
-    }
-
-    if (engine.enemies.length === 0) {
-       cancelAnimationFrame(engine.animationId);
-       startQuiz();
-    }
-  };
-
-  const draw = (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {
-    const engine = engineRef.current;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Player
-    ctx.fillStyle = "#00ff66";
-    ctx.fillRect(engine.player.x, engine.player.y, engine.player.width, engine.player.height);
-    
-    // Bullets
-    engine.bullets.forEach((b: any) => {
-      ctx.fillStyle = b.color;
-      ctx.fillRect(b.x, b.y, b.width, b.height);
-    });
-    
-    // Enemies
-    ctx.fillStyle = "#ff3333";
-    engine.enemies.forEach((enemy: any) => {
-      ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
-    });
-    
-    // Drones visual
-    ctx.fillStyle = "#ffd700";
-    for(let i=0; i<drones; i++) {
-        const dx = engine.player.x + 20 + Math.cos(Date.now()/500 + i) * 40;
-        const dy = engine.player.y + Math.sin(Date.now()/500 + i) * 20;
-        ctx.beginPath(); ctx.arc(dx, dy, 4, 0, Math.PI*2); ctx.fill();
-    }
-  };
-
-  const startQuiz = () => {
-    setGameState('quiz');
-    const q = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
-    const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
-    setCurrentQuiz({ ...q, options: shuffledOptions });
-  };
-
-  const handleQuizAnswer = (answer: string) => {
-      if (answer === currentQuiz.a) {
-          const newCombo = combo + 1;
-          setCombo(newCombo);
-          setDrones(d => d + 1);
-          setScore(s => s + 50 * newCombo);
-          // Ask next question immediately if correct
-          const q = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
-          const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
-          setCurrentQuiz({ ...q, options: shuffledOptions });
-      } else {
-          // Wrong answer ends combo and starts next wave
-          setCombo(0);
-          setWave(w => w + 1);
-          spawnWave(wave + 1);
-          setGameState('playing');
-      }
+  const moveAndFire = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (stageRef.current !== 'playing') return;
+    const canvas = event.currentTarget;
+    const bounds = canvas.getBoundingClientRect();
+    const targetX = ((event.clientX - bounds.left) / bounds.width) * WIDTH;
+    const player = engineRef.current.player;
+    player.x = Math.max(0, Math.min(WIDTH - player.width, targetX - player.width / 2));
+    fire();
+    canvas.focus();
   };
 
   return (
-    <div style={{ background: '#000', minHeight: '100vh', color: '#00ff66', fontFamily: 'monospace', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div style={{ width: '100%', maxWidth: '900px', display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
-          <Link href="/arcade" style={{ color: '#00ccff', textDecoration: 'none' }}>← Back to Arcade</Link>
-          <div style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>VIM DEFENDER</div>
-      </div>
-      
-      {gameState === 'playing' && (
-          <div style={{ width: '100%', maxWidth: '900px', display: 'flex', justifyContent: 'space-between', padding: '10px 0', fontSize: '1.2rem' }}>
-              <span>SCORE: <span style={{ color: '#00ccff' }}>{score}</span></span>
-              <span>WAVE: {wave}</span>
-              <span>DRONES: <span style={{ color: '#ffd700' }}>{drones}</span></span>
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.backLink} href="/arcade">← Back to Arcade</Link>
+        <p className={styles.wordmark}>VIM DEFENDER</p>
+      </header>
+
+      <p className={styles.srOnly} role="status" aria-live="polite">{announcement}</p>
+
+      {stage === 'menu' && (
+        <section className={styles.panel} aria-labelledby="vim-title">
+          <p className={styles.eyebrow}>Five-wave keyboard arcade</p>
+          <h1 id="vim-title" className={styles.title}>VIM DEFENDER</h1>
+          <p className={styles.lede}>Defend the Spark Network. Learn Vim as you play.</p>
+          <div className={styles.infoGrid}>
+            <div>
+              <h2>Controls</h2>
+              <p><kbd className={styles.keycap}>H</kbd> / <kbd className={styles.keycap}>←</kbd> move left · <kbd className={styles.keycap}>L</kbd> / <kbd className={styles.keycap}>→</kbd> move right</p>
+              <p><kbd className={styles.keycap}>Space</kbd> or <kbd className={styles.keycap}>Enter</kbd> fires. On touch screens, tap the arena to move and fire.</p>
+            </div>
+            <div>
+              <h2>How to play</h2>
+              <p>Clear five enemy waves. Answer one Vim question between waves. Correct answers build your streak and add a support drone.</p>
+            </div>
           </div>
+          <button className={styles.primaryButton} onClick={startGame}>Initialize defense</button>
+        </section>
       )}
 
-      {gameState === 'menu' && (
-          <div style={{ width: '100%', maxWidth: '900px', height: '500px', border: '1px solid #00ccff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#050510' }}>
-              <h1 style={{ fontSize: '3rem', margin: '0 0 20px 0', textShadow: '0 0 10px #00ff66' }}>VIM DEFENDER</h1>
-              <p style={{ color: '#00ccff', marginBottom: '40px', fontSize: '1.2rem' }}>Defend the Spark Network. Learn Vim.</p>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '40px', color: '#ccc', textAlign: 'left' }}>
-                  <div>
-                      <h3 style={{ color: '#ffd700' }}>CONTROLS</h3>
-                      <ul style={{ listStyleType: 'none', padding: 0 }}>
-                          <li><strong>h / ←</strong> : Move Left</li>
-                          <li><strong>l / →</strong> : Move Right</li>
-                          <li><strong>SPACE</strong> : Fire</li>
-                      </ul>
-                  </div>
-                  <div>
-                      <h3 style={{ color: '#ffd700' }}>MECHANICS</h3>
-                      <ul style={{ listStyleType: 'none', padding: 0 }}>
-                          <li>Clear waves to trigger Quiz Phase</li>
-                          <li>Correct answers grant Support Drones</li>
-                          <li>Wrong answer ends Quiz and starts next Wave</li>
-                      </ul>
-                  </div>
-              </div>
-              <button onClick={startGame} style={{ background: '#00ff66', color: '#000', border: 'none', padding: '15px 40px', fontSize: '1.5rem', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px' }}>
-                  INITIALIZE DEFENSE
-              </button>
+      {stage === 'playing' && (
+        <section className={styles.game} aria-label="VIM Defender game">
+          <div className={styles.hud} aria-label="Current game score">
+            <p>Score <strong>{score}</strong></p>
+            <p>Wave <strong>{wave} / {MAX_WAVES}</strong></p>
+            <p>Support drones <strong>{drones}</strong></p>
           </div>
-      )}
-
-      {gameState === 'playing' && (
-          <canvas 
-            ref={canvasRef} 
-            width={900} 
-            height={500} 
-            style={{ border: '1px solid #00ccff', background: '#050610', display: 'block' }}
+          <canvas
+            ref={canvasRef}
+            className={styles.canvas}
+            width={WIDTH}
+            height={HEIGHT}
+            role="img"
+            aria-label={`Game arena. Wave ${wave} of ${MAX_WAVES}, score ${score}, ${drones} support drones. Focus this arena to use H or L, arrow keys, Space, or Enter. Tap or click to move and fire.`}
+            tabIndex={0}
+            onPointerDown={moveAndFire}
           />
+          <p className={styles.help}>Focus the arena, then use H/L or ←/→ to move and Space or Enter to fire. Tap or click the arena to move and fire.</p>
+        </section>
       )}
 
-      {gameState === 'quiz' && currentQuiz && (
-          <div style={{ width: '100%', maxWidth: '900px', height: '500px', border: '1px solid #ffd700', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(255, 215, 0, 0.1)' }}>
-              <h2 style={{ color: '#ffd700', fontSize: '2rem', marginBottom: '10px' }}>QUIZ PHASE ACTIVE</h2>
-              <div style={{ color: '#00ff66', fontSize: '1.2rem', marginBottom: '30px' }}>Combo: {combo} (Drones +{combo})</div>
-              
-              <p style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '40px' }}>{currentQuiz.q}</p>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                  {currentQuiz.options.map((opt: string, i: number) => (
-                      <button 
-                        key={i}
-                        onClick={() => handleQuizAnswer(opt)}
-                        style={{ background: '#1e293b', border: '1px solid #00ccff', color: '#fff', padding: '20px', fontSize: '1.2rem', cursor: 'pointer', borderRadius: '8px' }}
-                      >
-                          {opt}
-                      </button>
-                  ))}
-              </div>
+      {stage === 'quiz' && question && (
+        <section className={styles.panel} aria-labelledby="quiz-title">
+          <p className={styles.eyebrow}>Wave {wave} cleared</p>
+          <h1 ref={quizHeadingRef} id="quiz-title" className={styles.title} tabIndex={-1}>Vim checkpoint</h1>
+          <p className={styles.lede}>{question.question}</p>
+          <p className={styles.combo}>Current streak: {combo} · Drones: {drones}</p>
+          <div className={styles.answers}>
+            {question.options.map((option) => (
+              <button className={styles.answerButton} key={option} onClick={() => answerQuestion(option)}>
+                {option}
+              </button>
+            ))}
           </div>
+          <p className={styles.help}>Every answer continues the campaign. A correct answer adds a drone; an incorrect answer resets your streak.</p>
+        </section>
       )}
-    </div>
+
+      {stage === 'complete' && (
+        <section className={styles.panel} aria-labelledby="complete-title">
+          <p className={styles.eyebrow}>Campaign complete</p>
+          <h1 id="complete-title" className={styles.title}>Defense complete</h1>
+          <p className={styles.lede}>You cleared all {MAX_WAVES} waves.</p>
+          <p className={styles.result}>Final score <strong>{score}</strong> · Support drones <strong>{drones}</strong></p>
+          <div className={styles.actions}>
+            <button className={styles.primaryButton} onClick={startGame}>Play again</button>
+            <Link className={styles.secondaryButton} href="/arcade">Back to the arcade</Link>
+          </div>
+        </section>
+      )}
+    </main>
   );
 }
