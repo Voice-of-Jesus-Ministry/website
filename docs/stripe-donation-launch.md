@@ -23,9 +23,8 @@ preview environments intentionally using live payment links.
 | `STRIPE_DONATION_LINK_CHROMEBOOK` | $500 one-time Chromebook Education Sponsor |
 | `STRIPE_DONATION_LINK_FOUNDER_MONTHLY` | $1,000 monthly Community Founder |
 
-Acceptable values are absolute HTTPS URLs on `buy.stripe.com` or
-`checkout.stripe.com`. Other hosts are rejected. Do not put secret Stripe API
-keys in client-side environment variables or source code.
+Use exact, unmodified live `https://buy.stripe.com/…` Payment Links. The site rejects test links, transient Checkout Sessions, credentials, and query strings. For self-service changes or cancellation, set `STRIPE_DONATION_PORTAL` to the ministry’s verified live `https://billing.stripe.com/p/login/…` link.
+Do not put secret Stripe API keys in source code or client-side configuration.
 
 Redeploy after setting or updating links. Check the public `/donate` page and
 **complete a test checkout in Stripe test mode**, then explicitly verify the live
@@ -34,8 +33,7 @@ public launch. A one-time payment must never accidentally be a subscription.
 
 ## Nonprofit disclosures and readiness
 
-As of the last confirmed ministry update, the IRS Form 1023 application was
-pending; do not promise deductibility before confirmation. Ensure Stripe account
+Set `MINISTRY_IRS_501C3_VERIFIED=true` only after matching an IRS determination letter or official IRS eligibility record to the ministry’s legal name and EIN. Do not publish the letter or state an effective date without checking it. Ensure Stripe account
 payout ownership belongs to the organization and review applicable fundraising
 registration, benefit disclosures and donor receipt requirements.
 
