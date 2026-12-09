@@ -70,6 +70,12 @@ export default function BibleStudy() {
         <p>Join our weekly online Bible study on Thursdays at 8 pm Eastern, or study here at your own pace. No account or payment is required to use these guides.</p>
         <Link className="text-link" href="/#bible-study">How to join the weekly study →</Link>
       </header>
+      <aside className="notice" aria-labelledby="ministry-announcement">
+        <h2 id="ministry-announcement">A joyful announcement</h2>
+        <p>Voice of Jesus Ministry has received notice of tax-exempt approval. Thank you for helping us share God&apos;s Word and support education and community outreach.</p>
+        <p>Keep your donation receipt for your records. To request an acknowledgment or the ministry&apos;s current tax-exemption documentation, visit our donation page. Deductibility depends on applicable law and your circumstances.</p>
+        <Link className="text-link" href="/donate">Support the ministry and learn about donation acknowledgments →</Link>
+      </aside>
       <nav className={styles.pathways} aria-label="Bible Study sections">
         <a href="#start-here">Start here</a>
         <a href="#watch-and-study">Watch and study</a>
