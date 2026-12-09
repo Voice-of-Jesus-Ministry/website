@@ -1,27 +1,44 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { donationLink } from "../lib/donation-links.ts";
 
-const source = readFileSync(new URL("../app/donate/page.tsx", import.meta.url), "utf8");
+const read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
+const source = read("../app/donate/page.tsx");
 
-test("donation page no longer routes donors to GoFundMe or Lemon Squeezy", () => {
-  assert.doesNotMatch(source, /gofundme|gofund\.me|lemonsqueezy/i);
-  assert.match(source, /verifiedStripeLink/);
-  assert.match(source, /https:/);
-  assert.match(source, /buy\.stripe\.com/);
-  assert.match(source, /checkout\.stripe\.com/);
+test("only stable live Stripe links pass the payment and portal shape checks", () => {
+  assert.equal(donationLink(" https://buy.stripe.com/abc123 "), "https://buy.stripe.com/abc123");
+  assert.equal(donationLink("https://billing.stripe.com/p/login/abc123", "portal"), "https://billing.stripe.com/p/login/abc123");
+  assert.equal(donationLink("https://billing.stripe.com/p/login/test_abc123", "portal"), null);
+  for (const value of [
+    undefined, "", "https://buy.stripe.com/test_abc", "http://buy.stripe.com/abc",
+    "https://checkout.stripe.com/c/pay/cs_test_abc", "https://buy.stripe.com.attacker.example/abc",
+    "https://buy.stripe.com:444/abc", "https://office@buy.stripe.com/abc",
+    "https://buy.stripe.com/abc?sample=1", "https://buy.stripe.com/abc#sample",
+    "https://billing.stripe.com/p/login/abc123", "https://buy.stripe.com/",
+  ]) assert.equal(donationLink(value), null, value);
 });
 
-test("each approved tier is explicitly configured without invented checkout URLs", () => {
+test("all four donation tiers retain explicit links and helpful fallback", () => {
+  assert.doesNotMatch(source, /gofundme|gofund\.me|lemonsqueezy/i);
   for (const variable of [
     "STRIPE_DONATION_LINK_STUDENT_MONTHLY",
     "STRIPE_DONATION_LINK_STUDENT_ONETIME",
     "STRIPE_DONATION_LINK_CHROMEBOOK",
     "STRIPE_DONATION_LINK_FOUNDER_MONTHLY",
-  ]) {
-    assert.ok(source.includes(variable), `missing tier: ${variable}`);
-  }
-  assert.match(source, /href: verifiedStripeLink\(gift\.variable\)/);
+  ]) assert.ok(source.includes(variable), `missing tier: ${variable}`);
+  assert.match(source, /href: donationLink\(process\.env\[gift\.variable\]\)/);
   assert.match(source, /Stripe checkout link being finalized/);
-  assert.match(source, /not currently representing contributions as tax-deductible/);
+  assert.match(source, /donorPortal \?/);
+  assert.match(source, /To change or cancel a recurring gift/);
+});
+
+test("About and Donate use the same separately verified tax status", () => {
+  assert.match(source, /<MinistryTaxStatus donorPage \/>/);
+  assert.match(read("../app/about/page.tsx"), /<MinistryTaxStatus \/>/);
+  const tax = read("../components/MinistryTaxStatus.tsx");
+  assert.match(tax, /process\.env\.MINISTRY_IRS_501C3_VERIFIED === "true"/);
+  assert.match(tax, /not currently representing contributions as tax-deductible/);
+  assert.match(tax, /Request a donation acknowledgment/);
+  assert.match(tax, /goods or services/);
 });
