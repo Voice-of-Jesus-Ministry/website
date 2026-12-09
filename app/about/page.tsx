@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
 import { ministryLeaders } from "../../lib/ministry-team";
 export const metadata: Metadata = {
  title: "About | Voice of Jesus Ministry",
@@ -30,7 +31,7 @@ export default function About() {
   </section>
   <section className="notice" aria-labelledby="organization-heading"><h2 id="organization-heading">Our legal organization</h2>
    <dl><dt>Legal name</dt><dd>VOICE OF JESUS MINISTRY INC</dd><dt>Employer Identification Number (EIN)</dt><dd>43-2759368</dd></dl>
-   <p>The ministry paid its Form 1023 application fee through Pay.gov in November 2026 and is awaiting an IRS determination on federal tax-exempt status. An IRS determination letter has not yet been issued.</p>
+   <MinistryTaxStatus />
   </section>
   <h2>Support the work</h2><p>Learn about current mission needs and the available ways to support them.</p><Link className="text-link" href="/donate">Donation information →</Link>
  </article>;

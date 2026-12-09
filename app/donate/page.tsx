@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
+import { donationLink } from "../../lib/donation-links";
 
 export const metadata: Metadata = {
   title: "Support the ministry | Voice of Jesus Ministry",
@@ -45,23 +47,9 @@ const gifts: GiftOption[] = [
   },
 ];
 
-function verifiedStripeLink(variable: string): string | null {
-  // Payment Links are intentionally supplied at build time rather than guessed.
-  const value = process.env[variable]?.trim();
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" ||
-        !["buy.stripe.com", "checkout.stripe.com"].includes(url.hostname) ||
-        url.username || url.password) return null;
-    return url.toString();
-  } catch {
-    return null;
-  }
-}
-
 export default function Donate() {
-  const options = gifts.map((gift) => ({ ...gift, href: verifiedStripeLink(gift.variable) }));
+  const options = gifts.map((gift) => ({ ...gift, href: donationLink(process.env[gift.variable]) }));
+  const donorPortal = donationLink(process.env.STRIPE_DONATION_PORTAL, "portal");
   const anyCheckoutReady = options.some((gift) => Boolean(gift.href));
 
   return (
@@ -106,22 +94,20 @@ export default function Donate() {
           <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry about ways to help →</a>
         </p>
       )}
-      <p>
-        For recurring gifts, cancellation and payment-method management are
-        available through the Stripe customer portal once your subscription is active.
-      </p>
+      {donorPortal ? (
+        <p><a className="text-link" href={donorPortal}>Manage or cancel a recurring gift in Stripe →</a></p>
+      ) : (
+        <p>
+          To change or cancel a recurring gift,{" "}
+          <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Recurring%20gift%20help">
+            contact the ministry
+          </a>.
+        </p>
+      )}
       <section className="notice" aria-labelledby="tax-heading">
-        <h2 id="tax-heading">Tax-exemption status</h2>
+        <h2 id="tax-heading">Tax status and acknowledgments</h2>
         <p>VOICE OF JESUS MINISTRY INC</p>
-        <p>
-          The organization submitted its Form 1023 application fee in November 2026.
-          Federal tax-exempt recognition remains pending confirmation of an IRS determination.
-        </p>
-        <p>
-          We are not currently representing contributions as tax-deductible.
-          Please consult your tax adviser about your circumstances. Any promised
-          goods, services, or participant benefits may affect deductibility.
-        </p>
+        <MinistryTaxStatus donorPage />
       </section>
       <p><Link className="text-link" href="/missions/2026">Read our Mission 2026 update →</Link></p>
       <p><Link className="text-link" href="/about">About the ministry →</Link></p>
