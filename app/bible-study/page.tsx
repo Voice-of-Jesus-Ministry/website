@@ -24,6 +24,13 @@ function StudyCard({ href, label, title, summary, action }: StudyCardProps) {
 
 const otherStudies: StudyCardProps[] = [
   {
+    href: "/bible-study/rich-man-and-lazarus",
+    label: "Compassion & responsibility · Luke 16:19–31",
+    title: "The Rich Man and Lazarus",
+    summary: "Reflect on compassion, responsibility, and the cost of neglect, with discussion questions and a closing reflection.",
+    action: "Read the study",
+  },
+  {
     href: "/bible-study/strength-for-the-weary",
     label: "Hope & renewal · Isaiah 40:28–31",
     title: "Strength for the Weary",
