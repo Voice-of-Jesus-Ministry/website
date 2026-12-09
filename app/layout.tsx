@@ -47,6 +47,7 @@ export default function RootLayout({
                 <a href="/#ministry-media">Media</a>
                 <Link href="/arcade">Arcade</Link>
                 <Link href="/blog">Blog</Link>
+                <Link href="/donate">Give</Link>
                 <Link href="/account" className="nav-mobile-progress">Progress</Link>
               </nav>
               <Link href="/account" className="guest-badge">

@@ -38,7 +38,7 @@ test("About and Donate use the same separately verified tax status", () => {
   assert.match(read("../app/about/page.tsx"), /<MinistryTaxStatus \/>/);
   const tax = read("../components/MinistryTaxStatus.tsx");
   assert.match(tax, /process\.env\.MINISTRY_IRS_501C3_VERIFIED === "true"/);
-  assert.match(tax, /not currently representing contributions as tax-deductible/);
+  assert.match(tax, /received notice of tax-exempt approval/);
   assert.match(tax, /Request a donation acknowledgment/);
   assert.match(tax, /goods or services/);
 });

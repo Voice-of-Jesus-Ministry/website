@@ -6,14 +6,14 @@ export function MinistryTaxStatus({ donorPage = false }: { donorPage?: boolean }
       {verified ? (
         <p>Voice of Jesus Ministry Inc. is recognized by the IRS as tax-exempt under Section 501(c)(3).</p>
       ) : (
-        <p>For current federal tax-exemption documentation, please contact the ministry.</p>
+        <p>The ministry has received notice of tax-exempt approval. Please contact us for the current determination documentation.</p>
       )}
       {donorPage && (
         <>
           <p>
             {verified
               ? "Gifts may be deductible to the extent allowed by law."
-              : "We are not currently representing contributions as tax-deductible."}{" "}
+              : "Eligibility for a charitable deduction depends on applicable law and your circumstances."}{" "}
             Any goods or services you receive in return may affect deductibility.
           </p>
           <p>

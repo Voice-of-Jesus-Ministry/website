@@ -18,6 +18,13 @@ type GiftOption = {
 
 const gifts: GiftOption[] = [
   {
+    title: "Give any amount",
+    amount: "Your choice",
+    cadence: "one-time",
+    description: "Choose a one-time gift to support the ministry's education and community outreach.",
+    variable: "STRIPE_DONATION_LINK_CUSTOM_ONETIME",
+  },
+  {
     title: "Bible Study Student — Monthly",
     amount: "$25",
     cadence: "per month",
