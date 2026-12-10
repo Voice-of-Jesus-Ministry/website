@@ -76,13 +76,13 @@ export default function Donate() {
       </p>
       <div className="card-grid two" aria-label="Donation options">
         {options.map((gift) => (
-          <section className="feature-card" key={gift.variable} aria-label={gift.title}>
+          <section className={`feature-card${gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? " donation-feature" : ""}`} key={gift.variable} aria-label={gift.title}>
             <h3>{gift.title}</h3>
             <p><strong>{gift.amount}</strong> {gift.cadence}</p>
             <p>{gift.description}</p>
             {gift.href ? (
               <a
-                className="text-link"
+                className={gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? "donation-action" : "text-link"}
                 href={gift.href}
                 target="_blank"
                 rel="noopener noreferrer"
