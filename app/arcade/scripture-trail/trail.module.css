@@ -25,12 +25,3 @@
   .layout { grid-template-columns: 1fr; }
   .stops { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 }
-.music { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin: 0 0 1rem; }
-.musicToggle { min-height: 44px; padding: .55rem .75rem; border: 1px solid #a88a50; border-radius: .55rem; background: #1c251c; color: #f7f1e2; font: inherit; cursor: pointer; }
-.musicToggle:hover, .musicToggle[aria-pressed="true"] { background: #303126; border-color: #e3c770; }
-.musicToggle:focus-visible { outline: 2px solid #f3d788; outline-offset: 3px; }
-.musicNotice { color: #d0cab9; font-size: .86rem; }
-.musicNotice { flex-basis: 100%; margin: 0; }
-.trackPicker { display: grid; gap: .2rem; min-width: 0; max-width: 100%; color: #d0cab9; font-size: .86rem; }
-.trackPicker select { min-height: 44px; min-width: 0; max-width: 100%; border: 1px solid #a88a50; border-radius: .55rem; background: #1c251c; color: #f7f1e2; padding: .4rem; font: inherit; }
-.trackPicker select:focus-visible { outline: 2px solid #f3d788; outline-offset: 3px; }
