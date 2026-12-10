@@ -327,6 +327,24 @@ nav a:hover,
   border-color: #b3c4ba;
   transform: translateY(-3px);
 }
+.feature-card.donation-feature {
+  grid-column: 1 / -1;
+  border-color: #9a834a;
+  background: #18221b;
+}
+.donation-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #dfc478;
+  color: #111b16;
+  font-weight: 700;
+}
+.donation-action:hover {
+  background: #f0da98;
+}
 .card-icon {
   display: grid;
   place-items: center;
