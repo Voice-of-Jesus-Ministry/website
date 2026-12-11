@@ -56,6 +56,8 @@ const gifts: GiftOption[] = [
   },
 ];
 
+const christmasCheckout = donationLink("https://buy.stripe.com/00waEWeIAbQkfcrg0I48002");
+
 export default function Donate() {
   const options = gifts.map((gift) => ({ ...gift, href: donationLink(process.env[gift.variable]) }));
   const donorPortal = donationLink(process.env.STRIPE_DONATION_PORTAL, "portal");
@@ -69,6 +71,17 @@ export default function Donate() {
         Help Voice of Jesus Ministry provide Bible study, educational supplies,
         and practical assistance to communities we serve.
       </p>
+
+      {christmasCheckout && (
+        <section className="feature-card donation-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
+          <p className="eyebrow">CHRISTMAS 2026</p>
+          <h2 id="christmas-heading">Christmas Fundraiser</h2>
+          <p>Make a one-time Christmas gift to support Voice of Jesus Ministry’s outreach.</p>
+          <a className="donation-action" href={christmasCheckout}>
+            Give to the Christmas Fundraiser on Stripe
+          </a>
+        </section>
+      )}
 
       <section aria-labelledby="impact-heading">
         <h2 id="impact-heading">Impact updates</h2>
@@ -86,11 +99,11 @@ export default function Donate() {
         <p><Link className="text-link" href={missionImpact.href}>Read the Mission {missionImpact.year} update →</Link></p>
       </section>
 
-      <h2>Choose a way to give</h2>
+      <h2 id="ways-to-give">Choose a way to give</h2>
       <p>
         {anyCheckoutReady
           ? "Available checkout options are hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment."
-          : "Online checkout is not yet available. Contact the ministry to ask about ways to help."}
+          : "The general checkout links below are still being set up. Contact the ministry to ask about other ways to give."}
       </p>
       <div className="card-grid two" aria-label="Donation options">
         {options.map((gift) => (
@@ -115,7 +128,7 @@ export default function Donate() {
       </div>
       {!anyCheckoutReady && (
         <p className="notice">
-          Online donation checkout is being finalized. No payment will be requested on this page.{' '}
+          The general checkout links are being finalized. No payment will be requested on this page.{' '}
           <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry about ways to help →</a>
         </p>
       )}
