@@ -973,3 +973,44 @@ a.button:hover { background: transparent; text-decoration: underline; }
 .quiz-review ul { padding-inline-start: 1.2rem; }
 .quiz-review li + li { margin-top: 1rem; }
 .quiz-review h3 { margin-bottom: 0.35rem; font-size: 1rem; }
+
+/* Resources and Bible Study share the homepage's charcoal and warm gold palette. */
+body:has(.home-resources),
+body:has(a[href="#start-here"]) {
+  --ink:#f5f2ea;
+  --muted:#d1cdc4;
+  --navy:#e8c77e;
+  --line:#46413a;
+  --sage:#24221d;
+  background:#101010;
+}
+body:has(.home-resources) .site-header,
+body:has(a[href="#start-here"]) .site-header {
+  background:#0d0d0d;
+  border-color:#35312b;
+}
+body:has(.home-resources) .hero,
+body:has(a[href="#start-here"]) main > .page > header {
+  background:#101010;
+}
+body:has(.home-resources) .eyebrow,
+body:has(a[href="#start-here"]) .eyebrow,
+body:has(.home-resources) .tag,
+body:has(a[href="#start-here"]) .tag { color:#e8c77e; }
+body:has(.home-resources) a,
+body:has(a[href="#start-here"]) main a { color:#f1d391; }
+body:has(.home-resources) a:focus-visible,
+body:has(a[href="#start-here"]) a:focus-visible { outline-color:#f1d391; }
+body:has(.home-resources) .ministry-photo,
+body:has(a[href="#start-here"]) .feature-card,
+body:has(a[href="#start-here"]) .notice {
+  background:#202020;
+  border-color:#514a3c;
+}
+body:has(a[href="#start-here"]) .feature-card:hover { background:#2b2925; border-color:#e8c77e; }
+body:has(a[href="#start-here"]) .feature-card p,
+body:has(.home-resources) .home-resources p,
+body:has(.home-resources) .home-editorial p,
+body:has(.home-resources) .home-community p { color:#d1cdc4; }
+body:has(.home-resources) .home-community { border-color:#514a3c; }
+body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
