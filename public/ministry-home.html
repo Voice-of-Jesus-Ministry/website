@@ -15,18 +15,55 @@
 <meta property="og:description" content="Join Voice of Jesus Ministry for weekly online Bible study, prayer, and feeding outreach in Iloilo." />
 <meta property="og:url" content="https://www.voiceofjesusministry.net/" />
 <meta property="og:image" content="https://www.voiceofjesusministry.net/ministry-media/outreach-hero-1600.webp" />
+<meta property="og:image:alt" content="Children sharing a meal during a Voice of Jesus Ministry feeding outreach in Iloilo" />
+<meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Voice of Jesus Ministry | Bible Study &amp; Feeding Outreach" />
+<meta name="twitter:description" content="Join Voice of Jesus Ministry for weekly online Bible study, prayer, and feeding outreach in Iloilo." />
+<meta name="twitter:image" content="https://www.voiceofjesusministry.net/ministry-media/outreach-hero-1600.webp" />
+<meta name="twitter:image:alt" content="Children sharing a meal during a Voice of Jesus Ministry feeding outreach in Iloilo" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Voice of Jesus Ministry",
-  "url": "https://www.voiceofjesusministry.net/",
-  "logo": "https://www.voiceofjesusministry.net/ministry-media/ministry-mark-144.png",
-  "description": "Join Voice of Jesus Ministry for weekly online Bible study, prayer, and feeding outreach in Iloilo.",
-  "email": "contact@voiceofjesusministry.net",
-  "sameAs": [
-    "https://www.youtube.com/@voiceofjesusnetwork"
+  "@graph": [
+    {
+      "@type": ["NGO", "Church"],
+      "@id": "https://www.voiceofjesusministry.net/#ministry",
+      "name": "Voice of Jesus Ministry",
+      "legalName": "VOICE OF JESUS MINISTRY INC",
+      "url": "https://www.voiceofjesusministry.net/",
+      "logo": "https://www.voiceofjesusministry.net/ministry-media/ministry-mark-144.png",
+      "image": "https://www.voiceofjesusministry.net/ministry-media/outreach-hero-1600.webp",
+      "description": "Join Voice of Jesus Ministry for weekly online Bible study, prayer, and feeding outreach in Iloilo.",
+      "email": "contact@voiceofjesusministry.net",
+      "taxID": "43-2759368",
+      "areaServed": "Iloilo",
+      "sameAs": [
+        "https://www.youtube.com/@voiceofjesusnetwork",
+        "https://www.facebook.com/allan.oprecina.2025"
+      ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.voiceofjesusministry.net/bible-study/schedule#weekly",
+      "name": "Weekly Bible Study",
+      "description": "Scripture, prayer, and fellowship on Messenger every Thursday at 8 p.m. Eastern Time.",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "VirtualLocation",
+        "name": "Messenger",
+        "url": "https://m.me/cm/AbYwya7_jv6a4Y_v/?send_source=cm%3Acopy_invite_link"
+      },
+      "organizer": { "@id": "https://www.voiceofjesusministry.net/#ministry" },
+      "eventSchedule": {
+        "@type": "Schedule",
+        "repeatFrequency": "P1W",
+        "byDay": "https://schema.org/Thursday",
+        "startTime": "20:00:00",
+        "scheduleTimezone": "America/New_York"
+      }
+    }
   ]
 }
 </script>
@@ -74,6 +111,7 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
+  picture{display:contents}
   a{color:var(--green)}
   button,[role="button"]{min-height:44px}
   h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.15;margin:0;font-weight:600}
@@ -196,6 +234,9 @@
   .help-card .icon{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold)}
   .help-card h3{font-size:1.18rem;margin-top:14px}
   .help-card p{margin-top:8px;color:var(--ink-soft);font-size:.98rem}
+  dl.help-grid{margin:0}
+  .help-card dt{font-family:"Lora",Georgia,serif;font-size:1.05rem}
+  .help-card dd{margin:.35rem 0 0;color:var(--ink-soft)}
 
   .closing{background:var(--green-tint);border-block:1px solid var(--line);text-align:center}
   .closing blockquote{margin:0 auto;max-width:720px;font-family:"Lora",Georgia,serif;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.45;font-weight:500;text-wrap:balance}
@@ -259,6 +300,7 @@
       <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
       <a href="#help">Get Involved</a>
       <a href="#bible-study">Bible Study</a>
+      <a href="/donate">Give</a>
       <a href="/resources">Resources</a>
     </div>
     <details class="mobile-sections" id="mobile-sections">
@@ -269,6 +311,7 @@
         <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
         <a href="#help">Get Involved</a>
         <a href="#bible-study">Bible Study</a>
+        <a href="/donate">Give</a>
         <a href="/resources">Resources</a>
       </div>
     </details>
@@ -291,7 +334,7 @@
       <cite>Matthew 25:35</cite>
     </div>
       </div>
-      <figure class="hero-media"><img fetchpriority="high" decoding="async" src="/ministry-media/gallery-ca23027e2295.jpg" alt="A young girl laughing over lunch with other children at a ministry outreach in Iloilo" /></figure>
+      <figure class="hero-media"><picture><source type="image/avif" srcset="/ministry-media/gallery-ca23027e2295-640.avif 640w, /ministry-media/gallery-ca23027e2295-1200.avif 1200w, /ministry-media/gallery-ca23027e2295-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="/ministry-media/gallery-ca23027e2295-640.webp 640w, /ministry-media/gallery-ca23027e2295-1200.webp 1200w, /ministry-media/gallery-ca23027e2295-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img fetchpriority="high" decoding="async" src="/ministry-media/gallery-ca23027e2295.jpg" alt="A young girl laughing over lunch with other children at a ministry outreach in Iloilo" width="1600" height="1200" data-full="/ministry-media/gallery-ca23027e2295.jpg"></picture></figure>
     </div>
     <div class="hero-meta">
       <a href="#feeding">Over 100 children and two dozen prisoners served across Iloilo</a>
@@ -314,7 +357,7 @@
         <p>The photos below show a recent children’s feeding day. To learn about upcoming outreach or help with food and supplies, <a href="mailto:contact@voiceofjesusministry.net">email the ministry</a>.</p>
       </div>
       <figure class="intro-photo" style="margin:0">
-        <img loading="lazy" decoding="async" src="/ministry-media/gallery-2119f6edd2a1.jpg" alt="A wide view of children eating together across the covered court, with adults and a guitar along the back wall" />
+        <picture><source type="image/avif" srcset="/ministry-media/gallery-2119f6edd2a1-640.avif 640w, /ministry-media/gallery-2119f6edd2a1-1200.avif 1200w, /ministry-media/gallery-2119f6edd2a1-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 46vw"><source type="image/webp" srcset="/ministry-media/gallery-2119f6edd2a1-640.webp 640w, /ministry-media/gallery-2119f6edd2a1-1200.webp 1200w, /ministry-media/gallery-2119f6edd2a1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 46vw"><img loading="lazy" decoding="async" src="/ministry-media/gallery-2119f6edd2a1.jpg" alt="A wide view of children eating together across the covered court, with adults and a guitar along the back wall" width="1600" height="1200" data-full="/ministry-media/gallery-2119f6edd2a1.jpg"></picture>
         <figcaption>“Let the little children come to me.” — Matthew 19:14</figcaption>
       </figure>
     </div>
@@ -351,7 +394,7 @@
         <div>
           <h3>What's on the tray</h3>
           <p>At the feeding day pictured here, children shared a meal with rice, noodles, chicken, and a drink.</p>
-          <figure class="meal-photo"><img loading="lazy" decoding="async" src="/ministry-media/gallery-28f3971eb296.jpg" alt="A child holds a meal tray with rice, noodles, and chicken" /><figcaption>A meal shared at a recent feeding day.</figcaption></figure>
+          <figure class="meal-photo"><picture><source type="image/avif" srcset="/ministry-media/gallery-28f3971eb296-640.avif 640w, /ministry-media/gallery-28f3971eb296-1200.avif 1200w, /ministry-media/gallery-28f3971eb296-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 440px"><source type="image/webp" srcset="/ministry-media/gallery-28f3971eb296-640.webp 640w, /ministry-media/gallery-28f3971eb296-1200.webp 1200w, /ministry-media/gallery-28f3971eb296-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 440px"><img loading="lazy" decoding="async" src="/ministry-media/gallery-28f3971eb296.jpg" alt="A child holds a meal tray with rice, noodles, and chicken" width="1600" height="1200" data-full="/ministry-media/gallery-28f3971eb296.jpg"></picture><figcaption>A meal shared at a recent feeding day.</figcaption></figure>
         </div>
         <ul class="meal-list">
           <li><b>Steamed rice</b><span>The base of every tray</span></li>
@@ -374,39 +417,39 @@
 
       <div class="gallery-grid" id="galleryGrid">
         <button class="g-item" data-cap="Smiles for the camera — trays open, mid-meal">
-          <img src="/ministry-media/gallery-bd6876b90237.jpg" alt="Three girls smiling at the camera during the meal, one making a peace sign" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-bd6876b90237-640.avif 640w, /ministry-media/gallery-bd6876b90237-1200.avif 1200w, /ministry-media/gallery-bd6876b90237-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-bd6876b90237-640.webp 640w, /ministry-media/gallery-bd6876b90237-1200.webp 1200w, /ministry-media/gallery-bd6876b90237-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-bd6876b90237.jpg" alt="Three girls smiling at the camera during the meal, one making a peace sign" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-bd6876b90237.jpg"></picture>
           <span class="g-cap">Smiles for the camera, mid-meal</span>
         </button>
         <button class="g-item" data-cap="The youngest eaters, spoons in hand">
-          <img src="/ministry-media/gallery-8db776013a70.jpg" alt="Two young girls eating rice and noodles from their trays on the court floor" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-8db776013a70-640.avif 640w, /ministry-media/gallery-8db776013a70-1200.avif 1200w, /ministry-media/gallery-8db776013a70-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-8db776013a70-640.webp 640w, /ministry-media/gallery-8db776013a70-1200.webp 1200w, /ministry-media/gallery-8db776013a70-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-8db776013a70.jpg" alt="Two young girls eating rice and noodles from their trays on the court floor" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-8db776013a70.jpg"></picture>
           <span class="g-cap">The youngest eaters</span>
         </button>
         <button class="g-item" data-cap="A big laugh over lunch">
-          <img src="/ministry-media/gallery-ca23027e2295.jpg" alt="A young girl laughing while holding her spoon, surrounded by other children eating" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-ca23027e2295-640.avif 640w, /ministry-media/gallery-ca23027e2295-1200.avif 1200w, /ministry-media/gallery-ca23027e2295-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-ca23027e2295-640.webp 640w, /ministry-media/gallery-ca23027e2295-1200.webp 1200w, /ministry-media/gallery-ca23027e2295-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-ca23027e2295.jpg" alt="A young girl laughing while holding her spoon, surrounded by other children eating" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-ca23027e2295.jpg"></picture>
           <span class="g-cap">A big laugh over lunch</span>
         </button>
         <button class="g-item" data-cap="Side by side, every child with a tray">
-          <img src="/ministry-media/gallery-e3c1996b0752.jpg" alt="Children sitting in rows on the court, each eating from a filled tray" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-e3c1996b0752-640.avif 640w, /ministry-media/gallery-e3c1996b0752-1200.avif 1200w, /ministry-media/gallery-e3c1996b0752-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-e3c1996b0752-640.webp 640w, /ministry-media/gallery-e3c1996b0752-1200.webp 1200w, /ministry-media/gallery-e3c1996b0752-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-e3c1996b0752.jpg" alt="Children sitting in rows on the court, each eating from a filled tray" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-e3c1996b0752.jpg"></picture>
           <span class="g-cap">Side by side, every child with a tray</span>
         </button>
         <button class="g-item" data-cap="Eating together on the court floor">
-          <img src="/ministry-media/gallery-5563e93ad2c2.jpg" alt="A group of children eating together, with a hand passing a closed meal tray in the foreground" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-5563e93ad2c2-640.avif 640w, /ministry-media/gallery-5563e93ad2c2-1200.avif 1200w, /ministry-media/gallery-5563e93ad2c2-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-5563e93ad2c2-640.webp 640w, /ministry-media/gallery-5563e93ad2c2-1200.webp 1200w, /ministry-media/gallery-5563e93ad2c2-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-5563e93ad2c2.jpg" alt="A group of children eating together, with a hand passing a closed meal tray in the foreground" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-5563e93ad2c2.jpg"></picture>
           <span class="g-cap">Eating together on the court floor</span>
         </button>
         <button class="g-item" data-cap="At the centre circle of the court">
-          <img src="/ministry-media/gallery-55a27032e45f.jpg" alt="Young boys eating at the painted centre circle of the court, juice pouches beside them" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-55a27032e45f-640.avif 640w, /ministry-media/gallery-55a27032e45f-1200.avif 1200w, /ministry-media/gallery-55a27032e45f-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-55a27032e45f-640.webp 640w, /ministry-media/gallery-55a27032e45f-1200.webp 1200w, /ministry-media/gallery-55a27032e45f-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-55a27032e45f.jpg" alt="Young boys eating at the painted centre circle of the court, juice pouches beside them" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-55a27032e45f.jpg"></picture>
           <span class="g-cap">At the centre circle</span>
         </button>
         <button class="g-item" data-cap="Up close: rice, pancit, and chicken on every tray">
-          <img src="/ministry-media/gallery-28f3971eb296.jpg" alt="Close view of an open tray with rice, noodles and chicken, held by a child during the meal" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-28f3971eb296-640.avif 640w, /ministry-media/gallery-28f3971eb296-1200.avif 1200w, /ministry-media/gallery-28f3971eb296-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-28f3971eb296-640.webp 640w, /ministry-media/gallery-28f3971eb296-1200.webp 1200w, /ministry-media/gallery-28f3971eb296-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-28f3971eb296.jpg" alt="Close view of an open tray with rice, noodles and chicken, held by a child during the meal" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-28f3971eb296.jpg"></picture>
           <span class="g-cap">Rice, pancit, and chicken</span>
         </button>
         <button class="g-item" data-cap="Carrying his meal to his spot">
-          <img src="/ministry-media/gallery-a004021a2156.jpg" alt="A boy carrying his meal tray and juice through the seated group of children" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-a004021a2156-640.avif 640w, /ministry-media/gallery-a004021a2156-1200.avif 1200w, /ministry-media/gallery-a004021a2156-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-a004021a2156-640.webp 640w, /ministry-media/gallery-a004021a2156-1200.webp 1200w, /ministry-media/gallery-a004021a2156-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-a004021a2156.jpg" alt="A boy carrying his meal tray and juice through the seated group of children" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-a004021a2156.jpg"></picture>
           <span class="g-cap">Carrying his meal to his spot</span>
         </button>
         <button class="g-item" data-cap="Under the yellow pillars of the covered court">
-          <img src="/ministry-media/gallery-8cdd1a9547ce.jpg" alt="Children seated in a large group under the yellow pillars of the covered court" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="/ministry-media/gallery-8cdd1a9547ce-640.avif 640w, /ministry-media/gallery-8cdd1a9547ce-1200.avif 1200w, /ministry-media/gallery-8cdd1a9547ce-1600.avif 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><source type="image/webp" srcset="/ministry-media/gallery-8cdd1a9547ce-640.webp 640w, /ministry-media/gallery-8cdd1a9547ce-1200.webp 1200w, /ministry-media/gallery-8cdd1a9547ce-1600.webp 1600w" sizes="(max-width: 480px) 46vw, (max-width: 860px) 46vw, 31vw"><img src="/ministry-media/gallery-8cdd1a9547ce.jpg" alt="Children seated in a large group under the yellow pillars of the covered court" loading="lazy" decoding="async" width="1600" height="1200" data-full="/ministry-media/gallery-8cdd1a9547ce.jpg"></picture>
           <span class="g-cap">Under the yellow pillars</span>
         </button>
       </div>
@@ -419,22 +462,23 @@
   <div class="wrap">
     <div class="section-head"><p class="kicker">Watch and share</p><h2 id="ministry-media-title">Videos from the ministry</h2><p>See moments from ministry gatherings and outreach.</p></div>
     <div class="video-grid">
-      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/gallery-8cdd1a9547ce.jpg" aria-label="Mission 2026: A Community Gathering" src="/ministry-media/mission-26.mp4">Your browser does not support embedded video. <a href="/ministry-media/mission-26.mp4">Open Mission 2026: A Community Gathering</a>.</video><figcaption><strong>Mission 2026: A Community Gathering</strong><span>Children and adults gather together under a covered shelter.</span></figcaption></figure>
-      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/community-outreach.jpg" aria-label="Outreach on the Covered Court" src="/ministry-media/ministry-video-2.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-2.mp4">Open Outreach on the Covered Court</a>.</video><figcaption><strong>Outreach on the Covered Court</strong><span>A view of children and adults gathered on the court.</span></figcaption></figure>
-      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/bible-study.jpg" aria-label="Children Gather Together" src="/ministry-media/ministry-video-3.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-3.mp4">Open Children Gather Together</a>.</video><figcaption><strong>Children Gather Together</strong><span>Children gather beneath the yellow pillars of the court.</span></figcaption></figure>
-      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/group-activity.jpg" aria-label="A Gathering on the Court" src="/ministry-media/ministry-video-4.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-4.mp4">Open A Gathering on the Court</a>.</video><figcaption><strong>A Gathering on the Court</strong><span>A speaker stands before a group gathered on the covered court.</span></figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/gallery-8cdd1a9547ce-1200.webp" aria-label="Mission 2026: A Community Gathering" src="/ministry-media/mission-26.mp4">Your browser does not support embedded video. <a href="/ministry-media/mission-26.mp4">Open Mission 2026: A Community Gathering</a>.</video><figcaption><strong>Mission 2026: A Community Gathering</strong><span>Children and adults gather together under a covered shelter.</span></figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/community-outreach-1200.webp" aria-label="Outreach on the Covered Court" src="/ministry-media/ministry-video-2.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-2.mp4">Open Outreach on the Covered Court</a>.</video><figcaption><strong>Outreach on the Covered Court</strong><span>A view of children and adults gathered on the court.</span></figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/bible-study-1200.webp" aria-label="Children Gather Together" src="/ministry-media/ministry-video-3.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-3.mp4">Open Children Gather Together</a>.</video><figcaption><strong>Children Gather Together</strong><span>Children gather beneath the yellow pillars of the court.</span></figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/group-activity-1200.webp" aria-label="A Gathering on the Court" src="/ministry-media/ministry-video-4.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-4.mp4">Open A Gathering on the Court</a>.</video><figcaption><strong>A Gathering on the Court</strong><span>A speaker stands before a group gathered on the covered court.</span></figcaption></figure>
     </div>
     <p class="preview-note">Preview images are ministry outreach photos and may not appear in the videos.</p>
+    <p class="preview-note">Teaching recordings are published on the <a href="https://www.youtube.com/@voiceofjesusnetwork">Voice of Jesus Network YouTube channel</a>. This site does not list individual YouTube video addresses yet. <a href="/videos">Open the videos page</a>.</p>
     <details><summary>Explore more ministry photos</summary>
     <div class="ministry-media-grid">
-      <figure><a href="/ministry-media/students-and-founders.jpg"><img loading="lazy" decoding="async" src="/ministry-media/students-and-founders.jpg" alt="Students and founders posing together"></a><figcaption>Students and founders posing together</figcaption></figure>
-<figure><a href="/ministry-media/community-outreach.jpg"><img loading="lazy" decoding="async" src="/ministry-media/community-outreach.jpg" alt="Children gathering during community outreach"></a><figcaption>Children gathering during community outreach</figcaption></figure>
-<figure><a href="/ministry-media/bible-study.jpg"><img loading="lazy" decoding="async" src="/ministry-media/bible-study.jpg" alt="Children gathered for Bible study"></a><figcaption>Children gathered for Bible study</figcaption></figure>
-<figure><a href="/ministry-media/group-activity.jpg"><img loading="lazy" decoding="async" src="/ministry-media/group-activity.jpg" alt="Children joining a group activity on the covered court"></a><figcaption>Children joining a group activity on the covered court</figcaption></figure>
-<figure><a href="/ministry-media/feeding-1.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-1.jpg" alt="Young children eating from meal trays"></a><figcaption>Young children eating from meal trays</figcaption></figure>
-<figure><a href="/ministry-media/feeding-2.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-2.jpg" alt="Children seated together at lunchtime"></a><figcaption>Children seated together at lunchtime</figcaption></figure>
-<figure><a href="/ministry-media/feeding-3.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-3.jpg" alt="A child holding her meal tray while others eat nearby"></a><figcaption>A child holding her meal tray while others eat nearby</figcaption></figure>
-<figure><a href="/ministry-media/feeding-4.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-4.jpg" alt="Children eating together, with one flashing a peace sign"></a><figcaption>Children eating together, with one flashing a peace sign</figcaption></figure>
+      <figure><a href="/ministry-media/students-and-founders.jpg"><picture><source type="image/avif" srcset="/ministry-media/students-and-founders-640.avif 640w, /ministry-media/students-and-founders-900.avif 900w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/students-and-founders-640.webp 640w, /ministry-media/students-and-founders-900.webp 900w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/students-and-founders.jpg" alt="Students and founders posing together" width="900" height="1200" data-full="/ministry-media/students-and-founders.jpg"></picture></a><figcaption>Students and founders posing together</figcaption></figure>
+<figure><a href="/ministry-media/community-outreach.jpg"><picture><source type="image/avif" srcset="/ministry-media/community-outreach-640.avif 640w, /ministry-media/community-outreach-1200.avif 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/community-outreach-640.webp 640w, /ministry-media/community-outreach-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/community-outreach.jpg" alt="Children gathering during community outreach" width="1200" height="676" data-full="/ministry-media/community-outreach.jpg"></picture></a><figcaption>Children gathering during community outreach</figcaption></figure>
+<figure><a href="/ministry-media/bible-study.jpg"><picture><source type="image/avif" srcset="/ministry-media/bible-study-640.avif 640w, /ministry-media/bible-study-1200.avif 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/bible-study-640.webp 640w, /ministry-media/bible-study-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/bible-study.jpg" alt="Children gathered for Bible study" width="1200" height="900" data-full="/ministry-media/bible-study.jpg"></picture></a><figcaption>Children gathered for Bible study</figcaption></figure>
+<figure><a href="/ministry-media/group-activity.jpg"><picture><source type="image/avif" srcset="/ministry-media/group-activity-640.avif 640w, /ministry-media/group-activity-1200.avif 1200w, /ministry-media/group-activity-2048.avif 2048w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/group-activity-640.webp 640w, /ministry-media/group-activity-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/group-activity.jpg" alt="Children joining a group activity on the covered court" width="2048" height="1536" data-full="/ministry-media/group-activity.jpg"></picture></a><figcaption>Children joining a group activity on the covered court</figcaption></figure>
+<figure><a href="/ministry-media/feeding-1.jpg"><picture><source type="image/avif" srcset="/ministry-media/feeding-1-640.avif 640w, /ministry-media/feeding-1-1200.avif 1200w, /ministry-media/feeding-1-2048.avif 2048w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/feeding-1-640.webp 640w, /ministry-media/feeding-1-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/feeding-1.jpg" alt="Young children eating from meal trays" width="2048" height="1536" data-full="/ministry-media/feeding-1.jpg"></picture></a><figcaption>Young children eating from meal trays</figcaption></figure>
+<figure><a href="/ministry-media/feeding-2.jpg"><picture><source type="image/avif" srcset="/ministry-media/feeding-2-640.avif 640w, /ministry-media/feeding-2-1200.avif 1200w, /ministry-media/feeding-2-2048.avif 2048w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/feeding-2-640.webp 640w, /ministry-media/feeding-2-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/feeding-2.jpg" alt="Children seated together at lunchtime" width="2048" height="1536" data-full="/ministry-media/feeding-2.jpg"></picture></a><figcaption>Children seated together at lunchtime</figcaption></figure>
+<figure><a href="/ministry-media/feeding-3.jpg"><picture><source type="image/avif" srcset="/ministry-media/feeding-3-640.avif 640w, /ministry-media/feeding-3-1200.avif 1200w, /ministry-media/feeding-3-2048.avif 2048w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/feeding-3-640.webp 640w, /ministry-media/feeding-3-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/feeding-3.jpg" alt="A child holding her meal tray while others eat nearby" width="2048" height="1536" data-full="/ministry-media/feeding-3.jpg"></picture></a><figcaption>A child holding her meal tray while others eat nearby</figcaption></figure>
+<figure><a href="/ministry-media/feeding-4.jpg"><picture><source type="image/avif" srcset="/ministry-media/feeding-4-640.avif 640w, /ministry-media/feeding-4-1200.avif 1200w, /ministry-media/feeding-4-2048.avif 2048w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/feeding-4-640.webp 640w, /ministry-media/feeding-4-1200.webp 1200w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/feeding-4.jpg" alt="Children eating together, with one flashing a peace sign" width="2048" height="1536" data-full="/ministry-media/feeding-4.jpg"></picture></a><figcaption>Children eating together, with one flashing a peace sign</figcaption></figure>
     </div>
     </details>
   </div>
@@ -448,7 +492,12 @@
         <h2>Join our weekly Bible study</h2>
         <p>We meet on Messenger every Thursday at 8 p.m. Eastern Time for Scripture, prayer, and fellowship. Email the ministry or message Pastor Allen to join the group.</p>
       </div>
-      <p><a href="mailto:contact@voiceofjesusministry.net?subject=Weekly%20Bible%20study">Email the ministry</a> · <a href="https://www.facebook.com/allan.oprecina.2025?mibextid=wwXIfr">Message Pastor Allen on Facebook</a> · <a href="/bible-study">Browse free study guides</a></p>
+      <dl class="help-grid" style="margin-top:1.25rem">
+        <div class="help-card"><dt>When</dt><dd>Thursdays at 8:00 p.m. Eastern Time</dd></div>
+        <div class="help-card"><dt>Where</dt><dd>Online on Messenger</dd></div>
+        <div class="help-card"><dt>What we do</dt><dd>Scripture, prayer, and fellowship</dd></div>
+      </dl>
+      <p style="margin-top:1.25rem"><a href="/bible-study/schedule">See the weekly schedule</a> · <a href="https://m.me/cm/AbYwya7_jv6a4Y_v/?send_source=cm%3Acopy_invite_link">Join on Messenger</a> · <a href="mailto:contact@voiceofjesusministry.net?subject=Weekly%20Bible%20study">Email the ministry</a> · <a href="https://www.facebook.com/allan.oprecina.2025?mibextid=wwXIfr">Message Pastor Allen on Facebook</a> · <a href="/bible-study">Browse free study guides</a></p>
       <div class="help-grid" style="margin-top:1.5rem" aria-label="Study and play">
         <article class="help-card">
           <h3>Becoming a Neighbor</h3>
@@ -474,6 +523,17 @@
         </video>
         <p style="margin-top:1rem"><a href="/bible-study/living-according-to-gods-word">Open the lesson</a> · <a href="/bible-study">Explore more Bible studies</a></p>
       </div>
+    </div>
+  </section>
+
+  <section id="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Mission 2026</p>
+        <h2 id="impact-title">What partnership has made possible</h2>
+        <p>The ministry's Mission 2026 update reports <strong>45 students reached</strong> and <strong>more than 100 meals served</strong> so far in 2026. Ongoing needs named there include safe water, classroom solar power, and a boat motor for transportation and safety.</p>
+      </div>
+      <p><a href="/missions/2026">Read the Mission 2026 update</a> · <a href="/donate">Support the ministry</a></p>
     </div>
   </section>
 
@@ -526,6 +586,9 @@
     <span><a href="mailto:contact@voiceofjesusministry.net">contact@voiceofjesusministry.net</a> · <a href="https://www.facebook.com/allan.oprecina.2025?mibextid=wwXIfr">Message Pastor Allen</a></span>
     <nav class="footer-links" aria-label="Ministry pages">
       <a href="/bible-study">Bible studies</a>
+      <a href="/bible-study/schedule">Study schedule</a>
+      <a href="/videos">Videos</a>
+      <a href="/donate">Give</a>
       <a href="/prayer">Prayer</a>
       <a href="/team">Our team</a>
       <a href="/arcade">Arcade</a>
@@ -582,7 +645,7 @@
     idx = (i + items.length) % items.length;
     var it = items[idx];
     var img = it.querySelector('img');
-    lbImg.src = img.currentSrc || img.src;
+    lbImg.src = (img && img.getAttribute('data-full')) || (img && (img.currentSrc || img.src)) || '';
     lbImg.alt = img ? img.alt : '';
     lbCap.textContent = it.getAttribute('data-cap') || '';
     lbCount.textContent = (idx + 1) + ' / ' + items.length;
