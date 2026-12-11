@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { MissionPhoto, publicAssetSrc } from "../../../components/MissionPhoto";
 import photos from "../../../content/gallery.json";
 
 export const metadata: Metadata = {
  title: "Mission 2026: Living by Grace, Walking by Faith | Voice of Jesus Ministry",
- description: "Celebrate Mission 2026: 45 students reached, over 100 meals served, and a coastal community growing in faith and fellowship."
+ description: "Celebrate Mission 2026: 45 students reached, over 100 meals served, and a coastal community growing in faith and fellowship.",
+  alternates: { canonical: "/missions/2026" },
 };
 const groups = ["The journey of faith", "Reaching the next generation", "Inspirational moments"];
 export default function Mission2026() {
@@ -33,7 +34,7 @@ export default function Mission2026() {
   <section id="mission-gallery" className="mission-gallery" aria-labelledby="gallery-heading"><p className="eyebrow">MISSION 2026 PHOTO GALLERY</p><h2 id="gallery-heading">The people. The journey. The fellowship.</h2>
    {groups.map(group => <section key={group} className="mission-album" aria-label={group}><h3>{group}</h3><div className="mission-photo-grid">
     {photos.filter(photo => photo.category === group).map(photo => <figure key={photo.id}>
-     <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View full photo: ${photo.title}`}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 700px) 100vw, 50vw" /></a>
+     <a href={publicAssetSrc(photo.src)} target="_blank" rel="noopener noreferrer" aria-label={`View full photo: ${photo.title}`}><MissionPhoto src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></a>
      <figcaption><h4>{photo.title}</h4><p>{photo.caption}</p></figcaption>
     </figure>)}
    </div></section>)}

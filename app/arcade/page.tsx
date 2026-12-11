@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Arcade | Voice of Jesus Ministry",
   description: "Explore Scripture Trail, Bible quizzes, Star Match, Quick Click, VIM Defender, and the Matrix of Conscience campaign.",
+
+  alternates: { canonical: "/arcade" },
 };
 
 export default function Arcade() {

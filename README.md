@@ -2,11 +2,17 @@
 
 A free ministry and learning hub: Scripture practice, small games, and a local study workspace.
 
+Live site: https://www.voiceofjesusministry.net
+
 ## Site and arcade
 
 | Route | Function |
 | --- | --- |
-| `/` | Ministry introduction, games, and Bible study/recording links |
+| `/` | Ministry introduction, feeding photos, and Bible study/recording links |
+| `/bible-study/schedule` | Thursday 8 p.m. Eastern Bible study on Messenger |
+| `/videos` | On-site lesson video and the Voice of Jesus Network channel |
+| `/donate` | Giving options and Mission 2026 impact updates |
+| `/gallery` | Mission 2026 photo gallery |
 | `/arcade` | Shared guest practice dashboard |
 | `/arcade/bible-quiz` | Ten questions with answer explanations and Scripture references |
 | `/arcade/quick-click` | Twenty-second star-catching challenge with pointer and keyboard modes |

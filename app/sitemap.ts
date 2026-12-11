@@ -12,6 +12,8 @@ const pages = [
   "/gallery",
   "/missions/2026",
   "/bible-study",
+  "/bible-study/schedule",
+  "/videos",
   "/bible-study/rich-man-and-lazarus",
   "/bible-study/becoming-a-neighbor",
   "/bible-study/listening-that-leads-to-action",

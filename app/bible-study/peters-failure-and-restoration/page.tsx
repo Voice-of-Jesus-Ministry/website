@@ -5,6 +5,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Peter’s Failure and Restoration | Voice of Jesus Ministry",
   description: "From the courtyard to the shore: a Bible study on Peter’s denial, the mercy of Jesus, and a renewed calling. With Scripture, reflection questions, and prayer.",
+
+  alternates: { canonical: "/bible-study/peters-failure-and-restoration" },
 };
 
 export default function PetersRestoration() {

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
 import { donationLink } from "../../lib/donation-links";
+import { missionImpact } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
   title: "Support the ministry | Voice of Jesus Ministry",
   description: "Support Bible study, student education, and community outreach through secure Stripe donation links.",
+  alternates: { canonical: "/donate" },
 };
 
 type GiftOption = {
@@ -67,6 +69,22 @@ export default function Donate() {
         Help Voice of Jesus Ministry provide Bible study, educational supplies,
         and practical assistance to communities we serve.
       </p>
+
+      <section aria-labelledby="impact-heading">
+        <h2 id="impact-heading">Impact updates</h2>
+        <p>
+          The Mission {missionImpact.year} letter reports what partnership has already supported in the coastal community:
+        </p>
+        <ul>
+          <li><strong>{missionImpact.studentsReached} students</strong> reached</li>
+          <li><strong>{missionImpact.mealsServed} meals</strong> served so far in {missionImpact.year}</li>
+        </ul>
+        <p>That same update names work still underway:</p>
+        <ul>
+          {missionImpact.ongoingNeeds.map((need) => <li key={need}>{need}</li>)}
+        </ul>
+        <p><Link className="text-link" href={missionImpact.href}>Read the Mission {missionImpact.year} update →</Link></p>
+      </section>
 
       <h2>Choose a way to give</h2>
       <p>
