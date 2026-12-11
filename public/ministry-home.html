@@ -223,10 +223,26 @@
   @media (max-width:560px){ .lb-top{flex-wrap:wrap} .lb-caption{order:3;flex-basis:100%;text-align:left} .lb-stage{padding:0 6px 14px} }
 </style>
 <style>
-#ministry-media .ministry-media-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.25rem; margin-bottom:1.75rem; }
-#ministry-media figure { min-width:0; margin:0; }
-#ministry-media figcaption { margin:0.4rem 0; }
-#ministry-media img, #ministry-media video { display:block; width:100%; aspect-ratio:4 / 3; object-fit:contain; background:#171717; border-radius:0.75rem; }
+#ministry-media{background:#111;color:#f5f2ea}
+#ministry-media .kicker{color:#e8c77e}
+#ministry-media .section-head p{color:#d0ccc2}
+#ministry-media .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#ministry-media .video-card{margin:0;min-width:0;background:#202020;border:1px solid #46413a;border-radius:14px;overflow:hidden}
+#ministry-media .video-card video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#080808}
+#ministry-media .video-card figcaption{padding:14px 16px;color:#f5f2ea;font-weight:700}
+#ministry-media .preview-note{color:#c7c1b5;margin:16px 0 0;font-size:.9rem}
+#ministry-media details{margin-top:24px;border-top:1px solid #46413a;padding-top:20px}
+#ministry-media summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#f1d391;font-weight:700}
+#ministry-media summary:focus-visible{outline:3px solid #f1d391;outline-offset:3px}
+#ministry-media .ministry-media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+#ministry-media .ministry-media-grid figure{min-width:0;margin:0}
+#ministry-media .ministry-media-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#080808;border-radius:10px}
+#ministry-media .ministry-media-grid figcaption{margin:.4rem 0;color:#e5e0d5}
+.meal-photo{margin:22px 0 0}
+.meal-photo img{width:100%;max-width:440px;height:auto;border-radius:12px}
+.meal-photo figcaption{color:#e1ddd4;font-size:.9rem;margin-top:8px}
+@media(max-width:900px){#ministry-media .video-grid,#ministry-media .ministry-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#ministry-media .video-grid,#ministry-media .ministry-media-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -238,7 +254,7 @@
     <div class="navlinks">
       <a href="#about">About</a>
       <a href="#feeding">Feeding</a>
-      <a href="#gallery">Photos</a><a href="#ministry-media">Media</a>
+      <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
       <a href="#help">Get Involved</a>
       <a href="#bible-study">Bible Study</a>
       <a href="/resources">Resources</a>
@@ -248,7 +264,7 @@
       <div class="navlinks">
         <a href="#about">About</a>
         <a href="#feeding">Feeding</a>
-        <a href="#gallery">Photos</a><a href="#ministry-media">Media</a>
+        <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
         <a href="#help">Get Involved</a>
         <a href="#bible-study">Bible Study</a>
         <a href="/resources">Resources</a>
@@ -333,6 +349,7 @@
         <div>
           <h3>What's on the tray</h3>
           <p>At the feeding day pictured here, children shared a meal with rice, noodles, chicken, and a drink.</p>
+          <figure class="meal-photo"><img loading="lazy" decoding="async" src="/ministry-media/gallery-28f3971eb296.jpg" alt="A child holds a meal tray with rice, noodles, and chicken" /><figcaption>A meal shared at a recent feeding day.</figcaption></figure>
         </div>
         <ul class="meal-list">
           <li><b>Steamed rice</b><span>The base of every tray</span></li>
@@ -402,13 +419,15 @@
   <!-- WIDE MOMENT -->
   <section id="ministry-media" aria-labelledby="ministry-media-title">
   <div class="wrap">
-    <div class="section-head"><h2 id="ministry-media-title">Ministry photos and videos</h2></div>
-    <div class="ministry-media-grid">
-      <figure><figcaption>Mission 26</figcaption><video controls playsinline preload="none" aria-label="Mission 26" src="/ministry-media/mission-26.mp4"></video></figure>
-<figure><figcaption>Ministry outreach video 2</figcaption><video controls playsinline preload="none" aria-label="Ministry outreach video 2" src="/ministry-media/ministry-video-2.mp4"></video></figure>
-<figure><figcaption>Ministry outreach video 3</figcaption><video controls playsinline preload="none" aria-label="Ministry outreach video 3" src="/ministry-media/ministry-video-3.mp4"></video></figure>
-<figure><figcaption>Ministry outreach video 4</figcaption><video controls playsinline preload="none" aria-label="Ministry outreach video 4" src="/ministry-media/ministry-video-4.mp4"></video></figure>
+    <div class="section-head"><p class="kicker">Watch and share</p><h2 id="ministry-media-title">Videos from the ministry</h2><p>See moments from ministry gatherings and outreach.</p></div>
+    <div class="video-grid">
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/gallery-8cdd1a9547ce.jpg" aria-label="Mission 26" src="/ministry-media/mission-26.mp4">Your browser does not support embedded video. <a href="/ministry-media/mission-26.mp4">Open Mission 26</a>.</video><figcaption>Mission 26</figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/community-outreach.jpg" aria-label="Ministry outreach video 2" src="/ministry-media/ministry-video-2.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-2.mp4">Open Ministry outreach video 2</a>.</video><figcaption>Ministry outreach video 2</figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/bible-study.jpg" aria-label="Ministry outreach video 3" src="/ministry-media/ministry-video-3.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-3.mp4">Open Ministry outreach video 3</a>.</video><figcaption>Ministry outreach video 3</figcaption></figure>
+      <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/group-activity.jpg" aria-label="Ministry outreach video 4" src="/ministry-media/ministry-video-4.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-4.mp4">Open Ministry outreach video 4</a>.</video><figcaption>Ministry outreach video 4</figcaption></figure>
     </div>
+    <p class="preview-note">Preview images are ministry outreach photos and may not appear in the videos.</p>
+    <details><summary>Explore more ministry photos</summary>
     <div class="ministry-media-grid">
       <figure><a href="/ministry-media/students-and-founders.jpg"><img loading="lazy" decoding="async" src="/ministry-media/students-and-founders.jpg" alt="Students and founders posing together"></a><figcaption>Students and founders posing together</figcaption></figure>
 <figure><a href="/ministry-media/community-outreach.jpg"><img loading="lazy" decoding="async" src="/ministry-media/community-outreach.jpg" alt="Children gathering during community outreach"></a><figcaption>Children gathering during community outreach</figcaption></figure>
@@ -419,16 +438,10 @@
 <figure><a href="/ministry-media/feeding-3.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-3.jpg" alt="A child holding her meal tray while others eat nearby"></a><figcaption>A child holding her meal tray while others eat nearby</figcaption></figure>
 <figure><a href="/ministry-media/feeding-4.jpg"><img loading="lazy" decoding="async" src="/ministry-media/feeding-4.jpg" alt="Children eating together, with one flashing a peace sign"></a><figcaption>Children eating together, with one flashing a peace sign</figcaption></figure>
     </div>
+    </details>
   </div>
 </section>
-<section class="moment">
-    <div class="wrap">
-      <figure>
-        <img src="/ministry-media/gallery-2119f6edd2a1.jpg" alt="The whole feeding gathering spread across the covered court" loading="lazy" decoding="async" />
-        <figcaption>“Let the little children come to me.” — Matthew 19:14</figcaption>
-      </figure>
-    </div>
-  </section>
+
 
   <section id="bible-study" class="feeding">
     <div class="wrap">
