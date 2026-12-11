@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { QuickClick } from "../../../components/QuickClick";
+
+export const metadata: Metadata = {
+  title: "Quick Click | Voice of Jesus Ministry",
+  description: "A short star-catching challenge with pointer and keyboard modes.",
+  alternates: { canonical: "/arcade/quick-click" },
+};
+
 export default function QuickClickPage() {
   return (
     <div className="container page narrow">

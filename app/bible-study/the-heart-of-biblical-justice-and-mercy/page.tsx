@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "The Heart of Biblical Justice and Mercy | Voice of Jesus Ministry",
   description:
     "A Bible study on Exodus 22:21–25: discovering God's heart for the stranger, the vulnerable, and the oppressed. Includes reflection questions, discussion prompts, and prayer.",
+
+  alternates: { canonical: "/bible-study/the-heart-of-biblical-justice-and-mercy" },
 };
 
 export default function BiblicalJusticeAndMercyStudy() {

@@ -6,6 +6,8 @@ import styles from "./trail.module.css";
 export const metadata: Metadata = {
   title: "Scripture Trail | Voice of Jesus Ministry",
   description: "Earn seven stars by applying seven Bible passages to everyday decisions.",
+
+  alternates: { canonical: "/arcade/scripture-trail" },
 };
 
 export default function ScriptureTrailPage() {

@@ -59,6 +59,8 @@ export default function RootLayout({
           <footer className="site-footer">
             <span>Voice of Jesus Ministry</span>
             <div>
+              <Link href="/bible-study/schedule">Schedule</Link>
+              <Link href="/videos">Videos</Link>
               <Link href="/comics">Comics</Link>
               <Link href="/about">About</Link>
               <Link href="/prayer">Prayer</Link>

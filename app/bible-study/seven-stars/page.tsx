@@ -2,7 +2,7 @@ import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "The Mystery of the Seven Stars | Voice of Jesus Ministry", description: "A Scripture, astronomy, and reflection lesson for curious learners." };
+export const metadata: Metadata = { title: "The Mystery of the Seven Stars | Voice of Jesus Ministry", description: "A Scripture, astronomy, and reflection lesson for curious learners.", alternates: { canonical: "/bible-study/seven-stars" } };
 
 export default function SevenStarsLesson() {
   return <article className="container page study-article">

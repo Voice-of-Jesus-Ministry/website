@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     description: "When I am afraid or overwhelmed, I will remember Your promises and run to You.",
     type: "article",
   },
+
+  alternates: { canonical: "/prayer/god-is-my-refuge" },
 };
 
 const prayer = "God, all my hope is in You. Your Word tells me that You’ll never leave me, You’ll fight for me, and You’ll protect me. Even when I can't see it, You are at work in the details of my life. So when I’m afraid or overwhelmed, I will not lose heart. I will remember Your promises and run to You. You are my refuge and strength—the One in whom I trust. In Jesus’ name, Amen.";

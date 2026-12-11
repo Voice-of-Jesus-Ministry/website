@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     description: "God Is My Refuge — a prayer for hope, courage, and trust in God's promises.",
     type: "website",
   },
+
+  alternates: { canonical: "/prayer" },
 };
 
 const prayer = "God, all my hope is in You. Your Word tells me that You’ll never leave me, You’ll fight for me, and You’ll protect me. Even when I can't see it, You are at work in the details of my life. So when I’m afraid or overwhelmed, I will not lose heart. I will remember Your promises and run to You. You are my refuge and strength—the One in whom I trust. In Jesus’ name, Amen.";

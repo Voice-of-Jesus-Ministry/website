@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Strength for the Weary: Hope & Renewal (Isaiah 40:28–31) | Voice of Jesus Ministry",
   description:
     "A Bible study on Isaiah 40:28–31 and 2 Corinthians 4:16–18. Renewing your faith when spirit and energy run low, and learning to wait upon the Lord.",
+
+  alternates: { canonical: "/bible-study/strength-for-the-weary" },
 };
 
 export default function StrengthForTheWearyStudy() {

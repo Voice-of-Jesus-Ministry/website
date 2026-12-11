@@ -3,6 +3,8 @@ import { StudyWorkspace } from "../../components/StudyWorkspace";
 export const metadata: Metadata = {
   title: "Study Notes | Voice of Jesus Ministry",
   description: "Keep Bible study notes in your browser and download a text backup.",
+
+  alternates: { canonical: "/tools" },
 };
 
 export default function Tools() {
