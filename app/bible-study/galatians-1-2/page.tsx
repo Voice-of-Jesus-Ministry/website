@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 export const metadata: Metadata = {
  title: "Galatians 1–2: Standing Firm in the True Gospel | Voice of Jesus Ministry",
- description: "Explore grace, justification by faith, and living in Christ through Galatians 1–2, with reflection questions and prayer."
+ description: "Explore grace, justification by faith, and living in Christ through Galatians 1–2, with reflection questions and prayer.",
+  alternates: { canonical: "/bible-study/galatians-1-2" },
 };
 export default function GalatiansStudy() {
  return <article className="container page study-article">

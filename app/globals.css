@@ -1014,3 +1014,6 @@ body:has(.home-resources) .home-editorial p,
 body:has(.home-resources) .home-community p { color:#d1cdc4; }
 body:has(.home-resources) .home-community { border-color:#514a3c; }
 body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 16px; background: #111; }
+.lesson-video { display: block; width: 100%; max-width: 720px; height: auto; margin: 1rem 0; border-radius: 16px; background: #111; }

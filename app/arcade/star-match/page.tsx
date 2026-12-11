@@ -5,6 +5,8 @@ import StarMatch from "./StarMatch";
 export const metadata: Metadata = {
   title: "Star Match | Voice of Jesus Ministry",
   description: "Swap neighboring tiles and line up matching shapes in this untimed arcade puzzle.",
+
+  alternates: { canonical: "/arcade/star-match" },
 };
 
 export default function StarMatchPage() {

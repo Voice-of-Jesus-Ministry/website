@@ -4,7 +4,8 @@ import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
 import { ministryLeaders } from "../../lib/ministry-team";
 export const metadata: Metadata = {
  title: "About | Voice of Jesus Ministry",
- description: "Learn about Voice of Jesus Ministry, our Bible studies, coastal outreach, and legal organization: VOICE OF JESUS MINISTRY INC, EIN 43-2759368."
+ description: "Learn about Voice of Jesus Ministry, our Bible studies, coastal outreach, and legal organization: VOICE OF JESUS MINISTRY INC, EIN 43-2759368.",
+  alternates: { canonical: "/about" },
 };
 export default function About() {
  return <article className="container page narrow prose">
