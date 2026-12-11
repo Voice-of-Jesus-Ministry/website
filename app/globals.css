@@ -175,7 +175,7 @@ nav a:hover,
   gap: 28px;
   border: 1px solid var(--navy);
   background: var(--navy);
-  color: white;
+  color: #1a1408;
   padding: 14px 23px;
   border-radius: 8px;
   font-size: 0.86rem;
@@ -183,15 +183,25 @@ nav a:hover,
   line-height: 1.5;
 }
 .button:hover {
-  background: #22485c;
+  background: #e4c56e;
+  color: #1a1408;
 }
 .button.secondary {
   background: transparent;
-  color: var(--navy);
-  border-color: #bcc9c7;
+  color: #f0e2b4;
+  border-color: #8c7947;
 }
 .button.secondary:hover {
-  background: #e8ede7;
+  background: #2a2418;
+  color: #f7edd0;
+  border-color: #e4c56e;
+}
+.game-panel > .actions {
+  margin-bottom: 1rem;
+}
+.page > a.text-link:first-child {
+  display: inline-block;
+  margin-bottom: 0.85rem;
 }
 .text-link {
   font-size: 0.86rem;
@@ -465,9 +475,9 @@ progress {
   margin: 25px 0;
 }
 .choice {
-  border: 1px solid #ccd7cf;
+  border: 1px solid #6d7c74;
   background: #151a24;
-  color: var(--ink);
+  color: #f4efe4;
   text-align: left;
   border-radius: 9px;
   padding: 16px;
@@ -482,21 +492,37 @@ progress {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
-  background: #edf0ea;
+  background: #2a3530;
+  color: #f4efe4;
   border-radius: 6px;
   font-size: 0.7rem;
 }
 .choice:hover:not(:disabled) {
-  border-color: #59775b;
-  background: #f0f4eb;
+  border-color: #e4c56e;
+  background: #243028;
+  color: #f6f1e4;
+}
+.choice:hover:not(:disabled) > span {
+  background: #314038;
+  color: #f6f1e4;
 }
 .choice.correct {
-  border-color: #64885d;
-  background: #e7efe1;
+  border-color: #8fbf7a;
+  background: #1a3326;
+  color: #eef8e8;
+}
+.choice.correct > span {
+  background: #2c5338;
+  color: #f3fff0;
 }
 .choice.incorrect {
-  border-color: #b97963;
-  background: #f7e9e3;
+  border-color: #e09a80;
+  background: #3a2420;
+  color: #fff4ef;
+}
+.choice.incorrect > span {
+  background: #5c332b;
+  color: #fff5f1;
 }
 .choice:disabled {
   opacity: 1;
@@ -504,19 +530,24 @@ progress {
 .answer-label {
   margin-left: auto;
   font-size: 0.75rem;
+  color: #d7ecdf;
 }
 .feedback {
   padding: 20px;
-  background: #f0f3eb;
+  background: #18241f;
+  color: #f2eee4;
+  border: 1px solid #3c5047;
   border-radius: 8px;
   margin-bottom: 24px;
   font-size: 0.9rem;
 }
 .feedback p {
   margin: 8px 0;
+  color: #d5ddd6;
 }
 .feedback > span {
   font-size: 0.78rem;
+  color: #e8d7a2;
 }
 .result-number {
   font-family: Georgia, serif;
@@ -559,7 +590,7 @@ progress {
   border: 0;
   padding: 0;
   background: none;
-  color: #725d35;
+  color: #e8d7a2;
   text-decoration: underline;
   text-underline-offset: 4px;
   font-size: 0.8rem;
@@ -575,12 +606,15 @@ textarea {
   resize: vertical;
   min-height: 230px;
   padding: 20px;
-  border: 1px solid #c9d4cb;
+  border: 1px solid #3c5047;
   border-radius: 10px;
-  background: #fcfcf8;
-  color: var(--ink);
+  background: #101614;
+  color: #f2eee4;
   font-size: 0.95rem;
   line-height: 1.8;
+}
+textarea::placeholder {
+  color: #9aa79f;
 }
 .workspace-footer {
   display: flex;
