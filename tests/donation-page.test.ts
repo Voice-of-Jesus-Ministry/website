@@ -42,3 +42,17 @@ test("About and Donate use the same separately verified tax status", () => {
   assert.match(tax, /Request a donation acknowledgment/);
   assert.match(tax, /goods or services/);
 });
+
+test("the Christmas homepage action reaches a dedicated, validated Stripe option", () => {
+  const home = read("../public/ministry-home.html");
+  assert.match(home, /href="\/donate#christmas-fundraiser">Give to the Christmas Fundraiser/);
+  assert.match(home, /href="\/donate#ways-to-give">Other ways to give/);
+  assert.match(home, /href="\/bible-study\/schedule"/);
+  assert.match(source, /id="christmas-fundraiser" aria-labelledby="christmas-heading"/);
+  assert.match(source, /id="ways-to-give"/);
+  const checkout = source.match(/const christmasCheckout = donationLink\("([^"]+)"\)/)?.[1];
+  assert.ok(checkout);
+  assert.equal(donationLink(checkout), checkout);
+  assert.match(source, /href=\{christmasCheckout\}/);
+  assert.match(source, /STRIPE_DONATION_LINK_CUSTOM_ONETIME/);
+});

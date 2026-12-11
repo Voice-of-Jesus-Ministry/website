@@ -342,6 +342,10 @@ nav a:hover,
   border-color: #9a834a;
   background: #18221b;
 }
+#christmas-fundraiser,
+#ways-to-give {
+  scroll-margin-top: 6rem;
+}
 .donation-action {
   display: inline-flex;
   align-items: center;
