@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Nicholai Maro Madias | Platform Engineer",
   description: "Platform engineering, system architecture, endpoint and identity automation.",
+
+  alternates: { canonical: "/profile" },
 };
 
 const experience: [string, string, string, string[]?][] = [

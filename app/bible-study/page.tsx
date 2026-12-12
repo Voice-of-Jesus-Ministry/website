@@ -68,7 +68,11 @@ export default function BibleStudy() {
         <h1>Bible Study</h1>
         <p className="lede">Find a free guide for personal reading or group discussion. Start with a passage, talk through what it means, and choose one way to put it into practice. Each study includes a Scripture matching game and a quiz.</p>
         <p>Join our weekly online Bible study on Thursdays at 8 pm Eastern, or study here at your own pace. No account or payment is required to use these guides.</p>
-        <Link className="text-link" href="/#bible-study">How to join the weekly study →</Link>
+        <p>
+          <Link className="text-link" href="/bible-study/schedule">See the Thursday schedule →</Link>
+          {" · "}
+          <Link className="text-link" href="/videos">Watch ministry videos →</Link>
+        </p>
       </header>
       <aside className="notice" aria-labelledby="ministry-announcement">
         <h2 id="ministry-announcement">A joyful announcement</h2>

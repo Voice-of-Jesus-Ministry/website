@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy | Voice of Jesus Ministry",
+  description: "How this Voice of Jesus Ministry release stores practice results and notes in your browser.",
+  alternates: { canonical: "/privacy" },
+};
+
 export default function Privacy() {
   return (
     <div className="container page narrow prose">
@@ -19,8 +27,8 @@ export default function Privacy() {
       <p>Photo and video submissions are not available in this release.</p>
       <p>
         Following a link to Blogger, YouTube, Messenger, or GitHub opens that service,
-        which has its own privacy practices. This app does not embed their
-        players or add advertising scripts. The hosting service may
+        which has its own privacy practices. This release links to the ministry
+        YouTube channel and does not embed a YouTube player. The hosting service may
         process ordinary request information, such as IP addresses and access
         logs.
       </p>

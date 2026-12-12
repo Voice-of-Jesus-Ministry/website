@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Our Team | Voice of Jesus Ministry",
   description:
     "Meet the board and ministry leaders of Voice of Jesus Ministry and discover how to take part in Bible study and community outreach.",
+
+  alternates: { canonical: "/team" },
 };
 
 export default function TeamPage() {
