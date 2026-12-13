@@ -149,7 +149,6 @@ export default function Donate() {
         <p>VOICE OF JESUS MINISTRY INC</p>
         <MinistryTaxStatus donorPage />
       </section>
-      <p><Link className="text-link" href="/missions/2026">Read our Mission 2026 update →</Link></p>
       <p><Link className="text-link" href="/about">About the ministry →</Link></p>
     </article>
   );

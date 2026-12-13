@@ -47,7 +47,7 @@ export default function RootLayout({
                 <a href="/#ministry-media">Media</a>
                 <Link href="/arcade">Arcade</Link>
                 <Link href="/blog">Blog</Link>
-                <Link href="/donate">Give</Link>
+                <Link href="/donate">Donate</Link>
               </nav>
             </div>
           </header>
@@ -60,7 +60,6 @@ export default function RootLayout({
               <Link href="/comics">Comics</Link>
               <Link href="/about">About</Link>
               <Link href="/prayer">Prayer</Link>
-              <Link href="/donate">Support</Link>
               <Link href="/tools">Study notes</Link>
               <Link href="/privacy">Privacy</Link>
               <a href="https://github.com/Voice-of-Jesus-Ministry/website">
