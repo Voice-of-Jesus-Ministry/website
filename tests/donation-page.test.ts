@@ -45,8 +45,8 @@ test("About and Donate use the same separately verified tax status", () => {
 
 test("the Christmas homepage action reaches a dedicated, validated Stripe option", () => {
   const home = read("../public/ministry-home.html");
-  assert.match(home, /href="\/donate#christmas-fundraiser">Give to the Christmas Fundraiser/);
-  assert.match(home, /href="\/donate#ways-to-give">Other ways to give/);
+  assert.match(home, /href="\/donate#christmas-fundraiser">Donate/);
+  assert.equal([...home.matchAll(/href="\/donate(?:#[^"]*)?"/g)].length, 1);
   assert.match(home, /href="\/bible-study\/schedule"/);
   assert.match(source, /id="christmas-fundraiser" aria-labelledby="christmas-heading"/);
   assert.match(source, /id="ways-to-give"/);
@@ -84,6 +84,22 @@ test("nine new outreach photos are distributed across the homepage and fundraise
 test("fundraiser navigation excludes game progress while Arcade retains access", () => {
   const layout = read("../app/layout.tsx");
   assert.doesNotMatch(layout, /href="\/account"/);
-  assert.match(layout, /href="\/donate">Give/);
+  assert.match(layout, /href="\/donate">Donate/);
   assert.match(read("../app/arcade/page.tsx"), /href="\/account">View practice progress/);
+});
+
+test("homepage navigation is streamlined and duplicate donation buttons are removed", () => {
+  const home = read("../public/ministry-home.html");
+  const nav = home.match(/<nav class="topnav"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
+  const menus = [...nav.matchAll(/<div class="navlinks">([\s\S]*?)<\/div>/g)];
+  assert.equal(menus.length, 2);
+  for (const menu of menus) {
+    const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(destinations, ["#about", "#feeding", "#gallery", "#bible-study", "/resources"]);
+  }
+  assert.match(home, /id="help"/);
+  assert.match(home, /id="feeding"/);
+  const layout = read("../app/layout.tsx");
+  assert.equal([...layout.matchAll(/href="\/donate"/g)].length, 1);
 });
