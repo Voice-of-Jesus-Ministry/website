@@ -80,3 +80,10 @@ test("nine new outreach photos are distributed across the homepage and fundraise
     assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
   }
 });
+
+test("fundraiser navigation excludes game progress while Arcade retains access", () => {
+  const layout = read("../app/layout.tsx");
+  assert.doesNotMatch(layout, /href="\/account"/);
+  assert.match(layout, /href="\/donate">Give/);
+  assert.match(read("../app/arcade/page.tsx"), /href="\/account">View practice progress/);
+});
