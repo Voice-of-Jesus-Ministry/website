@@ -93,11 +93,14 @@ test("homepage navigation is streamlined and duplicate donation buttons are remo
   const nav = home.match(/<nav class="topnav"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const menus = [...nav.matchAll(/<div class="navlinks">([\s\S]*?)<\/div>/g)];
-  assert.equal(menus.length, 2);
+  assert.equal(menus.length, 1);
   for (const menu of menus) {
     const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(destinations, ["#about", "#feeding", "#gallery", "#bible-study", "/resources"]);
   }
+  assert.doesNotMatch(nav, /<details|mobile-sections/);
+  assert.match(nav, /ministry-mark-144\.png/);
+  assert.match(home, /\.navlinks\{[^}]*flex-wrap:nowrap/);
   assert.match(home, /id="help"/);
   assert.match(home, /id="feeding"/);
   const layout = read("../app/layout.tsx");
