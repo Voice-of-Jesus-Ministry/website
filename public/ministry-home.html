@@ -163,9 +163,7 @@
   .hero-actions a:hover{text-decoration:underline}
   .hero-actions a:focus-visible{outline-color:#f7ecd4}
   .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .hero-meta a{display:inline-flex;align-items:center;min-height:44px;background:#202020;border:1px solid #777;padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:600;line-height:1.4;color:#fff;text-decoration:none}
-  .hero-meta a:hover{background:#333;border-color:#e8c77e;text-decoration:underline;text-underline-offset:3px}
-  .hero-meta a:focus-visible{outline-color:#e8c77e}
+  .hero-meta span{display:inline-flex;align-items:center;min-height:44px;background:#202020;border:1px solid #777;padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:600;line-height:1.4;color:#fff;text-decoration:none}
   @media (max-width:760px){
     .hero-layout{grid-template-columns:1fr;gap:26px;margin-top:22px}
     .hero h1{font-size:clamp(2.1rem,8vw,3.5rem)}
@@ -297,22 +295,18 @@
     <a class="brand" href="#top">Voice of Jesus Ministry<small>Weekly Bible Study &amp; Feeding Outreach</small></a>
     <div class="navlinks">
       <a href="#about">About</a>
-      <a href="#feeding">Feeding</a>
-      <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
-      <a href="#help">Get Involved</a>
+      <a href="#feeding">Outreach</a>
+      <a href="#gallery">Media</a>
       <a href="#bible-study">Bible Study</a>
-      <a href="/donate">Give</a>
       <a href="/resources">Resources</a>
     </div>
     <details class="mobile-sections" id="mobile-sections">
       <summary>Explore</summary>
       <div class="navlinks">
         <a href="#about">About</a>
-        <a href="#feeding">Feeding</a>
-        <a href="#gallery">Photos</a><a href="#ministry-media">Videos</a>
-        <a href="#help">Get Involved</a>
+        <a href="#feeding">Outreach</a>
+        <a href="#gallery">Media</a>
         <a href="#bible-study">Bible Study</a>
-        <a href="/donate">Give</a>
         <a href="/resources">Resources</a>
       </div>
     </details>
@@ -327,8 +321,7 @@
       <div class="hero-copy">
     <p class="hero-sub">Sharing faith, food, and fellowship through weekly Bible study and feeding outreach on a small island and at a jail in Iloilo.</p>
     <div class="hero-actions">
-      <a href="/donate#christmas-fundraiser">Give to the Christmas Fundraiser</a>
-      <a href="/donate#ways-to-give">Other ways to give</a>
+      <a href="/donate#christmas-fundraiser">Donate</a>
     </div>
     <div class="hero-verse">
       <blockquote>“For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink.”</blockquote>
@@ -338,9 +331,9 @@
       <figure class="hero-media"><picture><source type="image/avif" srcset="/ministry-media/gallery-ca23027e2295-640.avif 640w, /ministry-media/gallery-ca23027e2295-1200.avif 1200w, /ministry-media/gallery-ca23027e2295-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="/ministry-media/gallery-ca23027e2295-640.webp 640w, /ministry-media/gallery-ca23027e2295-1200.webp 1200w, /ministry-media/gallery-ca23027e2295-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img fetchpriority="high" decoding="async" src="/ministry-media/gallery-ca23027e2295.jpg" alt="A young girl laughing over lunch with other children at a ministry outreach in Iloilo" width="1600" height="1200" data-full="/ministry-media/gallery-ca23027e2295.jpg"></picture></figure>
     </div>
     <div class="hero-meta">
-      <a href="#feeding">Over 100 children and two dozen prisoners served across Iloilo</a>
-      <a href="#bible-study">Dozens of children in each Bible study</a>
-      <a href="#about">Serving in Iloilo</a>
+      <span>Over 100 children and two dozen prisoners served across Iloilo</span>
+      <span>Dozens of children in each Bible study</span>
+      <span>Serving in Iloilo</span>
     </div>
   </div>
 </header>
@@ -442,7 +435,7 @@
           <span class="g-cap">Carrying his meal to his spot</span>
         </button>
       </div>
-      <p class="gallery-note">Explore more outreach photos and help support the ministry in our <a href="/donate#christmas-fundraiser">Christmas fundraiser</a>.</p>
+      <p class="gallery-note">More outreach photos are available on the donation page.</p>
     </div>
   </section>
 
@@ -510,7 +503,7 @@
           <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm">
           Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
         </video>
-        <p style="margin-top:1rem"><a href="/bible-study/living-according-to-gods-word">Open the lesson</a> · <a href="/bible-study">Explore more Bible studies</a></p>
+        <p style="margin-top:1rem"><a href="/bible-study/living-according-to-gods-word">Open the lesson</a></p>
       </div>
     </div>
   </section>
@@ -522,7 +515,7 @@
         <h2 id="impact-title">What partnership has made possible</h2>
         <p>The ministry's Mission 2026 update reports <strong>45 students reached</strong> and <strong>more than 100 meals served</strong> so far in 2026. Ongoing needs named there include safe water, classroom solar power, and a boat motor for transportation and safety.</p>
       </div>
-      <p><a href="/missions/2026">Read the Mission 2026 update</a> · <a href="/donate">Support the ministry</a></p>
+      <p><a href="/missions/2026">Read the Mission 2026 update</a></p>
     </div>
   </section>
 
@@ -547,7 +540,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
           <h3>Share food &amp; supplies</h3>
-          <p>Help provide food and supplies for outreach in Iloilo.</p><p><a href="mailto:contact@voiceofjesusministry.net?subject=Outreach%20support">Ask how to help</a> · <a href="/donate">Support the ministry</a></p>
+          <p>Help provide food and supplies for outreach in Iloilo.</p><p><a href="mailto:contact@voiceofjesusministry.net?subject=Outreach%20support">Ask how to help</a></p>
         </article>
         <article class="help-card">
           <div class="icon" aria-hidden="true">
@@ -574,10 +567,6 @@
     <span><b>Voice of Jesus Ministry</b> — Weekly Bible Study &amp; Feeding Outreach</span>
     <span><a href="mailto:contact@voiceofjesusministry.net">contact@voiceofjesusministry.net</a> · <a href="https://www.facebook.com/allan.oprecina.2025?mibextid=wwXIfr">Message Pastor Allen</a></span>
     <nav class="footer-links" aria-label="Ministry pages">
-      <a href="/bible-study">Bible studies</a>
-      <a href="/bible-study/schedule">Study schedule</a>
-      <a href="/videos">Videos</a>
-      <a href="/donate">Give</a>
       <a href="/prayer">Prayer</a>
       <a href="/team">Our team</a>
       <a href="/arcade">Arcade</a>
