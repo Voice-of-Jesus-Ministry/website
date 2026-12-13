@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FundraiserPhotos } from "../../components/FundraiserPhotos";
 import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
 import { donationLink } from "../../lib/donation-links";
 import { missionImpact } from "../../lib/ministry-public";
@@ -80,6 +81,7 @@ export default function Donate() {
           <a className="donation-action" href={christmasCheckout}>
             Give to the Christmas Fundraiser on Stripe
           </a>
+          <FundraiserPhotos />
         </section>
       )}
 

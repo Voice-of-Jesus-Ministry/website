@@ -56,3 +56,19 @@ test("the Christmas homepage action reaches a dedicated, validated Stripe option
   assert.match(source, /href=\{christmasCheckout\}/);
   assert.match(source, /STRIPE_DONATION_LINK_CUSTOM_ONETIME/);
 });
+
+
+test("Christmas fundraiser gallery contains nine local photos and accessible captions", () => {
+  assert.match(source, /<FundraiserPhotos \/>/);
+  const gallery = read("../components/FundraiserPhotos.tsx");
+  const files = [...gallery.matchAll(/file: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(files.length, 9);
+  assert.equal(new Set(files).size, 9);
+  assert.equal([...gallery.matchAll(/alt: "[^"]+"/g)].length, 9);
+  assert.match(gallery, /<figcaption/);
+  for (const file of files) {
+    const bytes = readFileSync(new URL("../public/images/fundraiser/christmas-2026/" + file + ".webp", import.meta.url));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  }
+});
