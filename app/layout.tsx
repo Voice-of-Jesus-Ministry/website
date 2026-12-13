@@ -48,11 +48,7 @@ export default function RootLayout({
                 <Link href="/arcade">Arcade</Link>
                 <Link href="/blog">Blog</Link>
                 <Link href="/donate">Give</Link>
-                <Link href="/account" className="nav-mobile-progress">Progress</Link>
               </nav>
-              <Link href="/account" className="guest-badge">
-                Progress
-              </Link>
             </div>
           </header>
           <main id="main" tabIndex={-1}>{children}</main>

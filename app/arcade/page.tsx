@@ -19,6 +19,7 @@ export default function Arcade() {
       </p>
       <p><Link className="text-link" href="/tools">Open your study notes →</Link></p>
       <PracticeSummary />
+      <p><Link className="text-link" href="/account">View practice progress →</Link></p>
       <div className="card-grid two section">
         <Link className="feature-card" href="/arcade/scripture-trail">
           <span className="card-icon gold" aria-hidden="true">✦</span>
