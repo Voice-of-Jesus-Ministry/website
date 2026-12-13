@@ -56,3 +56,27 @@ test("the Christmas homepage action reaches a dedicated, validated Stripe option
   assert.match(source, /href=\{christmasCheckout\}/);
   assert.match(source, /STRIPE_DONATION_LINK_CUSTOM_ONETIME/);
 });
+
+
+test("nine new outreach photos are distributed across the homepage and fundraiser without duplicates", () => {
+  assert.match(source, /<FundraiserPhotos \/>/);
+  const gallery = read("../components/FundraiserPhotos.tsx");
+  const home = read("../public/ministry-home.html");
+  const grid = home.match(/<div class="gallery-grid" id="galleryGrid">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(grid);
+  const fundraiser = [...gallery.matchAll(/file: "([^"]+)"/g)].map((match) => match[1]);
+  const homepage = [...grid.matchAll(/src="\/images\/fundraiser\/christmas-2026\/([^"]+)\.webp"/g)].map((match) => match[1]);
+  assert.equal(fundraiser.length, 6);
+  assert.equal(homepage.length, 3);
+  assert.equal(new Set([...fundraiser, ...homepage]).size, 9);
+  assert.equal([...gallery.matchAll(/alt: "[^"]+"/g)].length, 6);
+  assert.equal([...grid.matchAll(/<button class="g-item/g)].length, 6);
+  assert.doesNotMatch(grid, /gallery-ca23027e2295|gallery-28f3971eb296/);
+  assert.match(gallery, /<figcaption/);
+  assert.match(gallery, /<details/);
+  for (const file of [...fundraiser, ...homepage]) {
+    const bytes = readFileSync(new URL("../public/images/fundraiser/christmas-2026/" + file + ".webp", import.meta.url));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  }
+});
