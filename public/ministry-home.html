@@ -147,7 +147,7 @@
   .hero{background:#101010;color:#fff;overflow:hidden}
   .hero-content{padding:clamp(32px,5vw,64px) 0}
   .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
-  .hero h1{font-size:clamp(2.25rem,5.5vw,4.6rem);font-weight:700;margin-top:18px;line-height:1.12;text-wrap:balance}
+  .hero h1{font-size:clamp(2.25rem,5.5vw,4.6rem);font-weight:700;margin-top:0;line-height:1.12;text-wrap:balance}
   .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:28px}
   .hero-copy{min-width:0}
   .hero-media{margin:0;min-width:0}
@@ -165,7 +165,7 @@
   .hero-meta span{display:inline-flex;align-items:center;min-height:44px;background:#202020;border:1px solid #777;padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:600;line-height:1.4;color:#fff;text-decoration:none}
   @media (max-width:760px){
     .hero-layout{grid-template-columns:1fr;gap:26px;margin-top:22px}
-    .hero h1{font-size:clamp(2.1rem,8vw,3.5rem)}
+    .hero h1{font-size:clamp(1.45rem,6.4vw,3rem);text-wrap:wrap}
     .hero-media{max-width:640px}
   }
 
@@ -260,6 +260,10 @@
   #lbPrev{left:12px}
   #lbNext{right:12px}
   @media (max-width:560px){ .lb-top{flex-wrap:wrap} .lb-caption{order:3;flex-basis:100%;text-align:left} .lb-stage{padding:0 6px 14px} }
+@media (max-width:760px){
+  .section-head h2,.intro-copy h2{font-size:clamp(1.15rem,5.2vw,1.9rem);text-wrap:wrap}
+  .step h3,.help-card h3,.meal-band h3,#lesson-video-title{font-size:clamp(1rem,4.4vw,1.3rem)}
+}
 </style>
 <style>
 #ministry-media{background:#111;color:#f5f2ea}
@@ -309,7 +313,6 @@
 
 <header class="hero" id="top">
   <div class="wrap hero-content">
-    <span class="hero-eyebrow">✦ &nbsp;Weekly Bible Study &amp; Feeding Outreach</span>
     <h1>Voice of Jesus Ministry</h1>
     <div class="hero-layout">
       <div class="hero-copy">
@@ -336,7 +339,7 @@
       <div class="intro-copy">
         <div class="section-head" style="margin-bottom:18px">
           <p class="kicker">Welcome</p>
-          <h2>Feeding children, gathering a community</h2>
+          <h2>Feeding our community</h2>
         </div>
         <p><strong>Voice of Jesus Ministry</strong> shares the love of Jesus through prayer, Bible study, and practical care. Our feeding outreach serves people on a small island and at a jail in Iloilo.</p>
         <p>The photos below share moments from feeding days, learning activities, and community fellowship. To learn about upcoming outreach or help with food and supplies, <a href="mailto:contact@voiceofjesusministry.net">email the ministry</a>.</p>
@@ -353,7 +356,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The Feeding Program</p>
-        <h2>How a feeding day unfolds</h2>
+        <h2>A feeding day</h2>
         <p>These photos show a children’s feeding day. Our outreach also serves a jail in Iloilo. Contact us for upcoming dates and ways to help.</p>
       </div>
 
@@ -396,7 +399,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">From Our Outreach</p>
-        <h2>Faith, fellowship, and practical care</h2>
+        <h2>Faith and fellowship</h2>
         <p>Six moments from our outreach — sharing meals, learning together, gathering in fellowship, and preparing refreshments. Tap any photo to see it larger.</p>
       </div>
 
@@ -433,7 +436,7 @@
   <!-- WIDE MOMENT -->
   <section id="ministry-media" aria-labelledby="ministry-media-title">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Watch and share</p><h2 id="ministry-media-title">Videos from the ministry</h2><p>See moments from ministry gatherings and outreach.</p></div>
+    <div class="section-head"><p class="kicker">Watch and share</p><h2 id="ministry-media-title">Ministry videos</h2><p>See moments from ministry gatherings and outreach.</p></div>
     <div class="video-grid">
       <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/gallery-8cdd1a9547ce-1200.webp" aria-label="Mission 2026: A Community Gathering" src="/ministry-media/mission-26.mp4">Your browser does not support embedded video. <a href="/ministry-media/mission-26.mp4">Open Mission 2026: A Community Gathering</a>.</video><figcaption><strong>Mission 2026: A Community Gathering</strong><span>Children and adults gather together under a covered shelter.</span></figcaption></figure>
       <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/community-outreach-1200.webp" aria-label="Outreach on the Covered Court" src="/ministry-media/ministry-video-2.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-2.mp4">Open Outreach on the Covered Court</a>.</video><figcaption><strong>Outreach on the Covered Court</strong><span>A view of children and adults gathered on the court.</span></figcaption></figure>
@@ -462,7 +465,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Grow together</p>
-        <h2>Join our weekly Bible study</h2>
+        <h2>Weekly Bible study</h2>
         <p>We meet on Messenger every Thursday at 8 p.m. Eastern Time for Scripture, prayer, and fellowship. Email the ministry or message Pastor Allen to join the group.</p>
       </div>
       <dl class="help-grid" style="margin-top:1.25rem">
@@ -478,7 +481,7 @@
           <p><a href="/bible-study/becoming-a-neighbor">Open the Luke 10 study</a></p>
         </article>
         <article class="help-card">
-          <h3>Listening That Leads to Action</h3>
+          <h3>Listening and action</h3>
           <p>Explore James 1:19–27 with questions to discuss and a simple next step for the week.</p>
           <p><a href="/bible-study/listening-that-leads-to-action">Open the James 1 study</a></p>
         </article>
@@ -489,7 +492,7 @@
         </article>
       </div>
       <div style="margin-top:2rem">
-        <h3 id="lesson-video-title">Living According to God's Word</h3>
+        <h3 id="lesson-video-title">Living by God's Word</h3>
         <video controls playsinline preload="none" poster="/ministry-media/living-according-to-gods-word-poster.webp" aria-labelledby="lesson-video-title" style="display:block;width:100%;max-width:720px;margin-top:1rem;border-radius:18px;background:#171717">
           <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm">
           Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
@@ -503,7 +506,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Mission 2026</p>
-        <h2 id="impact-title">What partnership has made possible</h2>
+        <h2 id="impact-title">Our shared impact</h2>
         <p>The ministry's Mission 2026 update reports <strong>45 students reached</strong> and <strong>more than 100 meals served</strong> so far in 2026. Ongoing needs named there include safe water, classroom solar power, and a boat motor for transportation and safety.</p>
       </div>
       <p><a href="/missions/2026">Read the Mission 2026 update</a></p>
@@ -515,7 +518,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Get Involved</p>
-        <h2>Three ways to be part of it</h2>
+        <h2>Three ways to help</h2>
         <p>A feeding day runs on ordinary kindness — hands to serve, food to share, and people who pray. However you can help, there is a place for you.</p>
       </div>
       <div class="help-grid">
