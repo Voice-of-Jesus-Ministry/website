@@ -96,7 +96,7 @@ test("homepage navigation is streamlined and duplicate donation buttons are remo
   assert.equal(menus.length, 1);
   for (const menu of menus) {
     const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(destinations, ["#about", "#feeding", "#gallery", "#bible-study", "/resources"]);
+    assert.deepEqual(destinations, ["/donate#christmas-fundraiser", "#feeding", "#gallery", "#bible-study", "/resources"]);
   }
   assert.doesNotMatch(nav, /<details|mobile-sections/);
   assert.match(nav, /ministry-mark-144\.png/);
