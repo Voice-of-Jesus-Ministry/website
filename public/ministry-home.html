@@ -194,12 +194,12 @@
   .step h3{font-size:1.22rem;margin-top:12px}
   .step p{margin-top:8px;color:var(--ink-soft);font-size:.98rem}
 
-  .meal-band{margin-top:22px;background:var(--green-deep);color:#f2eee2;border-radius:var(--radius);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  @media (prefers-color-scheme: dark){ .meal-band{background:#0d1a15} }
+  .meal-band{margin-top:22px;background:#1c1c1c;color:#f2eee2;border-radius:var(--radius);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (prefers-color-scheme: dark){ .meal-band{background:#1c1c1c} }
   @media (max-width:760px){ .meal-band{grid-template-columns:1fr} }
   .meal-band h3{font-size:1.45rem;color:#fff}
   .meal-band p{margin-top:10px;color:rgba(242,238,226,.85)}
-  .meal-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .meal-list{list-style:none;margin:0;padding:0;display:grid;align-content:start;gap:0}
   .meal-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16)}
   .meal-list li:last-child{border-bottom:0}
   .meal-list b{color:#fff;font-weight:700}
@@ -271,7 +271,9 @@
 #ministry-media .video-card figcaption{padding:14px 16px;color:#f5f2ea}
 #ministry-media .video-card figcaption strong{display:block;font-weight:700}
 #ministry-media .video-card figcaption span{display:block;margin-top:6px;color:#d3cec4;font-size:.9rem;line-height:1.45}
-#ministry-media .preview-note{color:#c7c1b5;margin:16px 0 0;font-size:.9rem}
+#ministry-media .preview-note{color:#d5d0c6;margin:16px 0 0;font-size:.9rem}
+#ministry-media .preview-note a{color:#f1d391;text-underline-offset:3px}
+#ministry-media .preview-note a:focus-visible{outline-color:#f1d391}
 #ministry-media details{margin-top:24px;border-top:1px solid #46413a;padding-top:20px}
 #ministry-media summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#f1d391;font-weight:700}
 #ministry-media summary:focus-visible{outline:3px solid #f1d391;outline-offset:3px}
@@ -296,7 +298,7 @@
       <span>Voice of Jesus Ministry<small>Hear His voice. Follow His Word.</small></span>
     </a>
     <div class="navlinks">
-      <a href="#about">About</a>
+      <a href="/donate#christmas-fundraiser">Donate</a>
       <a href="#feeding">Outreach</a>
       <a href="#gallery">Media</a>
       <a href="#bible-study"><span class="nav-wide">Bible Study</span><span class="nav-short">Study</span></a>
@@ -442,7 +444,7 @@
       <figure class="video-card"><video controls playsinline preload="none" poster="/ministry-media/group-activity-1200.webp" aria-label="A Gathering on the Court" src="/ministry-media/ministry-video-4.mp4">Your browser does not support embedded video. <a href="/ministry-media/ministry-video-4.mp4">Open A Gathering on the Court</a>.</video><figcaption><strong>A Gathering on the Court</strong><span>A speaker stands before a group gathered on the covered court.</span></figcaption></figure>
     </div>
     <p class="preview-note">Preview images are ministry outreach photos and may not appear in the videos.</p>
-    <p class="preview-note">Teaching recordings are published on the <a href="https://www.youtube.com/@voiceofjesusnetwork">Voice of Jesus Network YouTube channel</a>. This site does not list individual YouTube video addresses yet. <a href="/videos">Open the videos page</a>.</p>
+    <p class="preview-note">Watch teaching recordings on the <a href="https://www.youtube.com/@voiceofjesusnetwork">Voice of Jesus Network YouTube channel</a> or <a href="/videos">explore more videos</a>.</p>
     <details><summary>Explore more ministry photos</summary>
     <div class="ministry-media-grid">
       <figure><a href="/ministry-media/students-and-founders.jpg"><picture><source type="image/avif" srcset="/ministry-media/students-and-founders-640.avif 640w, /ministry-media/students-and-founders-900.avif 900w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><source type="image/webp" srcset="/ministry-media/students-and-founders-640.webp 640w, /ministry-media/students-and-founders-900.webp 900w" sizes="(max-width: 480px) 100vw, (max-width: 900px) 46vw, 30vw"><img loading="lazy" decoding="async" src="/ministry-media/students-and-founders.jpg" alt="Students and founders posing together" width="900" height="1200" data-full="/ministry-media/students-and-founders.jpg"></picture></a><figcaption>Students and founders posing together</figcaption></figure>
