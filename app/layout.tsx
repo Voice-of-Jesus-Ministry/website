@@ -42,12 +42,11 @@ export default function RootLayout({
                 </span>
               </a>
               <nav aria-label="Main navigation">
-                <Link href="/team"><span className="nav-wide">Our Team</span><span className="nav-short">Team</span></Link>
-                <Link href="/bible-study"><span className="nav-wide">Bible Study</span><span className="nav-short">Study</span></Link>
-                <a href="/#ministry-media">Media</a>
-                <Link href="/arcade">Arcade</Link>
-                <Link href="/blog">Blog</Link>
                 <Link href="/donate">Donate</Link>
+                <a href="/#feeding">Outreach</a>
+                <a href="/#gallery">Media</a>
+                <a href="/#bible-study"><span className="nav-wide">Bible Study</span><span className="nav-short">Study</span></a>
+                <Link href="/resources"><span className="nav-wide">Resources</span><span className="nav-short">Resources</span></Link>
               </nav>
             </div>
           </header>
