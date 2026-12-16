@@ -54,6 +54,11 @@ test("the Christmas homepage action reaches a dedicated, validated Stripe option
   assert.ok(checkout);
   assert.equal(donationLink(checkout), checkout);
   assert.match(source, /href=\{christmasCheckout\}/);
+  assert.match(source, /Give a one-time Christmas gift on Stripe/);
+  assert.match(source, /href="#impact-heading"/);
+  const mission = read("../app/missions/2026/page.tsx");
+  assert.match(mission, /href="\/donate#christmas-fundraiser"/);
+  assert.doesNotMatch(mission, /gofundme|gofund\.me/i);
   assert.match(source, /STRIPE_DONATION_LINK_CUSTOM_ONETIME/);
 });
 
