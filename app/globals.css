@@ -343,8 +343,20 @@ nav a:hover,
   background: #18221b;
 }
 #christmas-fundraiser,
+#impact-heading,
 #ways-to-give {
   scroll-margin-top: 6rem;
+}
+.feature-card.christmas-feature {
+  padding: clamp(18px, 5vw, 36px);
+  background: #171715;
+}
+.christmas-intro {
+  max-width: 58ch;
+  font-size: 1.1rem;
+}
+.christmas-checkout-note {
+  margin-top: .75rem;
 }
 .donation-action {
   display: inline-flex;

@@ -74,13 +74,20 @@ export default function Donate() {
       </p>
 
       {christmasCheckout && (
-        <section className="feature-card donation-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
+        <section className="feature-card donation-feature christmas-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
           <p className="eyebrow">CHRISTMAS 2026</p>
           <h2 id="christmas-heading">Christmas Fundraiser</h2>
-          <p>Make a one-time Christmas gift to support Voice of Jesus Ministry’s outreach.</p>
+          <p className="christmas-intro">
+            Help provide meals, Bible study materials, and educational supplies for children and families
+            in the coastal community we serve.
+          </p>
           <a className="donation-action" href={christmasCheckout}>
-            Give to the Christmas Fundraiser on Stripe
+            Give a one-time Christmas gift on Stripe
           </a>
+          <p className="quiet christmas-checkout-note">
+            Give directly to Voice of Jesus Ministry. Review your gift amount in Stripe before you pay.
+          </p>
+          <p><a className="text-link" href="#impact-heading">See what your support has helped make possible ↓</a></p>
           <FundraiserPhotos />
         </section>
       )}
