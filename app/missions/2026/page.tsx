@@ -28,8 +28,8 @@ export default function Mission2026() {
    <p>Under Pastor Allan's leadership, the ministry is working to sustain coastal operations, strengthen community resilience, and expand outreach. The shelters where children gather provide a foundation for nourishment, youth summer camps, Bible teaching, and fellowship.</p>
    <div className="mission-priorities"><div><h3>Safe water</h3><p>A dependable water supply for daily community needs.</p></div><div><h3>Classroom solar power</h3><p>Reliable power to support teaching and learning.</p></div><div><h3>A lifeline boat motor</h3><p>A robust marine engine to maintain essential transportation and support community safety.</p></div></div>
    <p>These are ongoing needs. Thank you for being the hands and feet of Jesus with us.</p>
-   <a className="text-link" href="https://gofund.me/6a70a3e0f" target="_blank" rel="noopener noreferrer">Support Pastor Allan's village ministry ↗</a>
-   <p className="quiet">Visit the fundraiser for operational updates, infrastructure goals, and donations.</p>
+   <Link className="donation-action" href="/donate#christmas-fundraiser">Give to the ministry on Stripe</Link>
+   <p className="quiet">See the Christmas fundraiser and other ways to give directly to Voice of Jesus Ministry.</p>
   </section>
   <section id="mission-gallery" className="mission-gallery" aria-labelledby="gallery-heading"><p className="eyebrow">MISSION 2026 PHOTO GALLERY</p><h2 id="gallery-heading">The people. The journey. The fellowship.</h2>
    {groups.map(group => <section key={group} className="mission-album" aria-label={group}><h3>{group}</h3><div className="mission-photo-grid">
