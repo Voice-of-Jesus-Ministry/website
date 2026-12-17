@@ -52,7 +52,7 @@ export default function RootLayout({
           </header>
           <main id="main" tabIndex={-1}>{children}</main>
           <footer className="site-footer">
-            <span>Voice of Jesus Ministry</span>
+            <span>Voice of Jesus Ministry Inc. · EIN 43-2759368</span>
             <div>
               <Link href="/bible-study/schedule">Schedule</Link>
               <Link href="/videos">Videos</Link>

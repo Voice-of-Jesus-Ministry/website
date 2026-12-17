@@ -153,7 +153,7 @@ export default function Donate() {
       )}
       <section className="notice" aria-labelledby="tax-heading">
         <h2 id="tax-heading">Tax status and acknowledgments</h2>
-        <p>VOICE OF JESUS MINISTRY INC</p>
+        <p>VOICE OF JESUS MINISTRY INC · EIN 43-2759368</p>
         <MinistryTaxStatus donorPage />
       </section>
       <p><Link className="text-link" href="/about">About the ministry →</Link></p>
