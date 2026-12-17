@@ -48,7 +48,7 @@ test("About and Donate use the same separately verified tax status", () => {
   }
 });
 
-test("the Christmas homepage action reaches a dedicated, validated Stripe option", () => {
+test("the Christmas homepage action reaches PayPal and a validated Stripe alternative", () => {
   const home = read("../public/ministry-home.html");
   assert.match(home, /href="\/donate#christmas-fundraiser">Donate/);
   assert.equal([...home.matchAll(/href="\/donate(?:#[^"]*)?"/g)].length, 1);
@@ -59,7 +59,9 @@ test("the Christmas homepage action reaches a dedicated, validated Stripe option
   assert.ok(checkout);
   assert.equal(donationLink(checkout), checkout);
   assert.match(source, /href=\{christmasCheckout\}/);
-  assert.match(source, /Give a one-time Christmas gift on Stripe/);
+  assert.match(source, /href="https:\/\/www\.paypal\.com\/ncp\/payment\/PLB-FP3CMEY565P6">\s*Donate \$5 with PayPal/);
+  assert.match(source, /PayPal gifts are \$5 each/);
+  assert.match(source, /Choose a different gift amount on Stripe/);
   assert.match(source, /href="#impact-heading"/);
   const mission = read("../app/missions/2026/page.tsx");
   assert.match(mission, /href="\/donate#christmas-fundraiser"/);
