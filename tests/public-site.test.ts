@@ -58,7 +58,7 @@ test("schedule, videos, and donation impact use details already published in the
   assert.match(config, /8:00 p\.m\. Eastern Time/);
   assert.match(config, /m\.me\/cm\/AbYwya7_jv6a4Y_v/);
   assert.match(config, /youtubeVideos: readonly \{ id: string; title: string \}\[\] = \[\]/);
-  assert.match(config, /https:\/\/www\.youtube\.com\/@voiceofjesusnetwork/);
+  assert.match(config, /https:\/\/www\.youtube\.com\/@VoiceofJesusMinistry/);
   assert.match(videos, /youtubeChannel\.url/);
   assert.match(videos, /Living According to God's Word/);
   assert.match(donate, /missionImpact\.studentsReached/);

@@ -10,7 +10,7 @@ Live site: https://www.voiceofjesusministry.net
 | --- | --- |
 | `/` | Ministry introduction, feeding photos, and Bible study/recording links |
 | `/bible-study/schedule` | Thursday 8 p.m. Eastern Bible study on Messenger |
-| `/videos` | On-site lesson video and the Voice of Jesus Network channel |
+| `/videos` | On-site lesson video and the Voice of Jesus Ministry YouTube channel |
 | `/donate` | Giving options and Mission 2026 impact updates |
 | `/gallery` | Mission 2026 photo gallery |
 | `/arcade` | Shared guest practice dashboard |
@@ -61,7 +61,7 @@ The [Matrix campaign guide](docs/matrix-campaign.md) describes missions, quiz po
 ## Ministry links
 
 - Intended ministry domain: https://voiceofjesusministry.net
-- Recordings: https://youtube.com/@voiceofjesusnetwork
+- Recordings: https://www.youtube.com/@VoiceofJesusMinistry
 - Bible study: Thursdays at 8 pm Eastern
 - Community: https://m.me/cm/AbYwya7_jv6a4Y_v/?send_source=cm%3Acopy_invite_link
 

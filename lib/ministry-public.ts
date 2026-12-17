@@ -14,8 +14,8 @@ export const weeklyBibleStudy = {
 } as const;
 
 export const youtubeChannel = {
-  name: "Voice of Jesus Network",
-  url: "https://www.youtube.com/@voiceofjesusnetwork",
+  name: "Voice of Jesus Ministry on YouTube",
+  url: "https://www.youtube.com/@VoiceofJesusMinistry",
 } as const;
 
 /**

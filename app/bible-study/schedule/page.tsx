@@ -46,7 +46,7 @@ export default function BibleStudySchedule() {
       <p>
         <Link className="text-link" href="/bible-study">Browse Bible study guides →</Link>
         {" · "}
-        <a className="text-link" href={youtubeChannel.url}>Voice of Jesus Network on YouTube ↗</a>
+        <a className="text-link" href={youtubeChannel.url}>Voice of Jesus Ministry on YouTube ↗</a>
         {" · "}
         <Link className="text-link" href="/videos">Ministry videos →</Link>
       </p>
