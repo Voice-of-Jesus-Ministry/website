@@ -1,6 +1,6 @@
 # Voice of Jesus Ministry
 
-A free ministry and learning hub: Scripture practice, small games, and a local study workspace.
+Voice of Jesus Ministry is a registered nonprofit offering Bible study, outreach, and learning resources.
 
 Live site: https://www.voiceofjesusministry.net
 
@@ -45,7 +45,7 @@ npm start
 
 ## Deployment
 
-See [deployment instructions](docs/deployment.md). The repository is linked to the Vercel `website` project in the `amazinggrace` team. Pull requests produce preview deployments. Preview failures do not by themselves establish production downtime. Check production status and the domain separately before announcing a release.
+See [deployment instructions](docs/deployment.md). Repository documentation identifies a Vercel `website` project in the `amazinggrace` team. The ministry also has a published [ChatGPT Site](https://voice-of-jesus-ministry.gulfnexus.chatgpt.site). Confirm the active deployment and domain settings before changing hosting or DNS.
 
 No environment variables, paid API services, auth backend, or payment provider are needed for this guest release. Before enabling real integrations, add authenticated server endpoints, encrypted token storage, revocable authorization, provider allowlists, usage controls, and server-owned scores/rewards. Never collect provider keys in browser storage.
 
@@ -60,7 +60,7 @@ The [Matrix campaign guide](docs/matrix-campaign.md) describes missions, quiz po
 
 ## Ministry links
 
-- Intended ministry domain: https://voiceofjesusministry.net
+- Website: https://voiceofjesusministry.net
 - Recordings: https://www.youtube.com/@VoiceofJesusMinistry
 - Bible study: Thursdays at 8 pm Eastern
 - Community: https://m.me/cm/AbYwya7_jv6a4Y_v/?send_source=cm%3Acopy_invite_link
