@@ -90,13 +90,13 @@ export default function Donate() {
         </ul>
         <p>Give what you can, or share this fundraiser with friends and family. Thank you for your prayers and support.</p>
         <a className="donation-action" href="https://www.paypal.com/ncp/payment/PLB-FP3CMEY565P6">
-          Donate with PayPal
+          Donate $5 with PayPal
         </a>
         {christmasCheckout && (
           <p><a className="text-link" href={christmasCheckout}>Prefer Stripe? Give a one-time Christmas gift →</a></p>
         )}
         <p className="quiet christmas-checkout-note">
-          Review your gift amount on PayPal or Stripe before confirming.
+          PayPal gifts are $5 each. Change the quantity for a larger gift, and review your total before confirming.
         </p>
         <p><a className="text-link" href="#impact-heading">See what your support has helped make possible ↓</a></p>
         <FundraiserPhotos />
