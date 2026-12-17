@@ -65,7 +65,7 @@ export default function RootLayout({
               <a href="https://github.com/Voice-of-Jesus-Ministry/website">
                 Source & credits
               </a>
-              <a href="https://youtube.com/@voiceofjesusnetwork">YouTube ↗</a>
+              <a href="https://www.youtube.com/@VoiceofJesusMinistry">YouTube ↗</a>
             </div>
           </footer>
         </ProgressProvider>

@@ -4,7 +4,7 @@ import { lessonVideo, youtubeChannel, youtubeVideos } from "../../lib/ministry-p
 
 export const metadata: Metadata = {
   title: "Ministry Videos | Voice of Jesus Ministry",
-  description: "Watch the Living According to God's Word lesson and find the Voice of Jesus Network channel. Individual YouTube embeds appear here only when a video address is published in the site configuration.",
+  description: "Watch the Living According to God's Word lesson and find the Voice of Jesus Ministry YouTube channel. Individual YouTube embeds appear here only when a video address is published in the site configuration.",
   alternates: { canonical: "/videos" },
 };
 
@@ -22,7 +22,7 @@ export default function VideosPage() {
             <p>
               Teaching videos are published on the ministry YouTube channel. This page links to that channel. A lesson is embedded here only after its video address is added to the site.
             </p>
-        <p><a className="text-link" href={youtubeChannel.url}>Open {youtubeChannel.name} on YouTube ↗</a></p>
+        <p><a className="text-link" href={youtubeChannel.url}>Open the channel on YouTube ↗</a></p>
         {youtubeVideos.length > 0 ? (
           <div className="card-grid">
             {youtubeVideos.map((video) => (
