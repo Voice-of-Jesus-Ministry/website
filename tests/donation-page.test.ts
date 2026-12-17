@@ -43,6 +43,9 @@ test("About and Donate use the same separately verified tax status", () => {
   assert.match(tax, /received notice of tax-exempt approval/);
   assert.match(tax, /Request a donation acknowledgment/);
   assert.match(tax, /goods or services/);
+  for (const page of [source, read("../app/layout.tsx"), read("../public/ministry-home.html")]) {
+    assert.match(page, /EIN 43-2759368/);
+  }
 });
 
 test("the Christmas homepage action reaches a dedicated, validated Stripe option", () => {
