@@ -4,6 +4,7 @@ import "./globals.css";
 
 import Link from "next/link";
 import { ProgressProvider } from "../components/ProgressProvider";
+import { MobileNav } from "../components/MobileNav";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.voiceofjesusministry.net"),
@@ -41,13 +42,13 @@ export default function RootLayout({
                   <small>Hear His voice. Follow His Word.</small>
                 </span>
               </a>
-              <nav aria-label="Main navigation">
+              <MobileNav label="Main navigation">
                 <Link href="/donate">Donate</Link>
                 <a href="/#feeding">Outreach</a>
                 <a href="/#gallery">Media</a>
                 <a href="/#bible-study"><span className="nav-wide">Bible Study</span><span className="nav-short">Study</span></a>
                 <Link href="/resources"><span className="nav-wide">Resources</span><span className="nav-short">Resources</span></Link>
-              </nav>
+              </MobileNav>
             </div>
           </header>
           <main id="main" tabIndex={-1}>{children}</main>
