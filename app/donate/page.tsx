@@ -7,7 +7,7 @@ import { missionImpact } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
   title: "Support the ministry | Voice of Jesus Ministry",
-  description: "Support Bible study, student education, and community outreach through secure Stripe donation links.",
+  description: "Support the Christmas fundraiser and the ministry’s community outreach. Give with PayPal or Stripe.",
   alternates: { canonical: "/donate" },
 };
 
@@ -76,24 +76,31 @@ export default function Donate() {
         and practical assistance to communities we serve.
       </p>
 
-      {christmasCheckout && (
-        <section className="feature-card donation-feature christmas-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
-          <p className="eyebrow">CHRISTMAS 2026</p>
-          <h2 id="christmas-heading">Christmas Fundraiser</h2>
-          <p className="christmas-intro">
-            Help provide meals, Bible study materials, and educational supplies for children and families
-            in the coastal community we serve.
-          </p>
-          <a className="donation-action" href={christmasCheckout}>
-            Give a one-time Christmas gift on Stripe
-          </a>
-          <p className="quiet christmas-checkout-note">
-            Give directly to Voice of Jesus Ministry. Review your gift amount in Stripe before you pay.
-          </p>
-          <p><a className="text-link" href="#impact-heading">See what your support has helped make possible ↓</a></p>
-          <FundraiserPhotos />
-        </section>
-      )}
+      <section className="feature-card donation-feature christmas-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
+        <p className="eyebrow">CHRISTMAS 2026</p>
+        <h2 id="christmas-heading">Share hope and clean water this Christmas</h2>
+        <p className="christmas-intro">
+          Join Voice of Jesus Ministry in sharing God’s love with our neighbors this Christmas.
+          Your gift helps support:
+        </p>
+        <ul>
+          <li><strong>Community Christmas Party:</strong> food, fellowship, and gifts for local families.</li>
+          <li><strong>Water Treatment Center:</strong> filtration supplies, equipment, and maintenance to help provide clean drinking water.</li>
+          <li><strong>Weekly Bible Study:</strong> study materials and outreach for our Thursday gatherings at 8 p.m. Eastern with Pastor Allen and Sister Lea.</li>
+        </ul>
+        <p>Give what you can, or share this fundraiser with friends and family. Thank you for your prayers and support.</p>
+        <a className="donation-action" href="https://www.paypal.com/ncp/payment/PLB-FP3CMEY565P6">
+          Donate with PayPal
+        </a>
+        {christmasCheckout && (
+          <p><a className="text-link" href={christmasCheckout}>Prefer Stripe? Give a one-time Christmas gift →</a></p>
+        )}
+        <p className="quiet christmas-checkout-note">
+          Review your gift amount on PayPal or Stripe before confirming.
+        </p>
+        <p><a className="text-link" href="#impact-heading">See what your support has helped make possible ↓</a></p>
+        <FundraiserPhotos />
+      </section>
 
       <section aria-labelledby="impact-heading">
         <h2 id="impact-heading">Impact updates</h2>
