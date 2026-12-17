@@ -93,7 +93,7 @@ export default function Donate() {
           Donate $5 with PayPal
         </a>
         {christmasCheckout && (
-          <p><a className="text-link" href={christmasCheckout}>Prefer Stripe? Give a one-time Christmas gift →</a></p>
+          <p><a className="text-link" href={christmasCheckout}>Choose a different gift amount on Stripe →</a></p>
         )}
         <p className="quiet christmas-checkout-note">
           PayPal gifts are $5 each. Change the quantity for a larger gift, and review your total before confirming.
