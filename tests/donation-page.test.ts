@@ -19,7 +19,7 @@ test("only stable live Stripe links pass the payment and portal shape checks", (
   ]) assert.equal(donationLink(value), null, value);
 });
 
-test("all four donation tiers retain explicit links and helpful fallback", () => {
+test("donation tiers render only when their Stripe link is configured", () => {
   assert.doesNotMatch(source, /gofundme|gofund\.me|lemonsqueezy/i);
   for (const variable of [
     "STRIPE_DONATION_LINK_STUDENT_MONTHLY",
@@ -28,7 +28,9 @@ test("all four donation tiers retain explicit links and helpful fallback", () =>
     "STRIPE_DONATION_LINK_FOUNDER_MONTHLY",
   ]) assert.ok(source.includes(variable), `missing tier: ${variable}`);
   assert.match(source, /href: donationLink\(process\.env\[gift\.variable\]\)/);
-  assert.match(source, /Stripe checkout link being finalized/);
+  assert.match(source, /\.filter\([^\n]*Boolean\(gift\.href\)\)/);
+  assert.match(source, /options\.length > 0 &&/);
+  assert.doesNotMatch(source, /being finalized|still being set up/i);
   assert.match(source, /donorPortal \?/);
   assert.match(source, /To change or cancel a recurring gift/);
 });

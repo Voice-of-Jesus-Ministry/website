@@ -60,9 +60,12 @@ const gifts: GiftOption[] = [
 const christmasCheckout = donationLink("https://buy.stripe.com/00waEWeIAbQkfcrg0I48002");
 
 export default function Donate() {
-  const options = gifts.map((gift) => ({ ...gift, href: donationLink(process.env[gift.variable]) }));
+  // Only tiers with a configured, validated Stripe link are shown. Unset tiers stay hidden
+  // until their STRIPE_DONATION_LINK_* variable is added in Vercel and the site is redeployed.
+  const options = gifts
+    .map((gift) => ({ ...gift, href: donationLink(process.env[gift.variable]) }))
+    .filter((gift): gift is GiftOption & { href: string } => Boolean(gift.href));
   const donorPortal = donationLink(process.env.STRIPE_DONATION_PORTAL, "portal");
-  const anyCheckoutReady = options.some((gift) => Boolean(gift.href));
 
   return (
     <article className="container page narrow prose">
@@ -108,39 +111,35 @@ export default function Donate() {
         <p><Link className="text-link" href={missionImpact.href}>Read the Mission {missionImpact.year} update →</Link></p>
       </section>
 
-      <h2 id="ways-to-give">Choose a way to give</h2>
-      <p>
-        {anyCheckoutReady
-          ? "Available checkout options are hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment."
-          : "The general checkout links below are still being set up. Contact the ministry to ask about other ways to give."}
-      </p>
-      <div className="card-grid two" aria-label="Donation options">
-        {options.map((gift) => (
-          <section className={`feature-card${gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? " donation-feature" : ""}`} key={gift.variable} aria-label={gift.title}>
-            <h3>{gift.title}</h3>
-            <p><strong>{gift.amount}</strong> {gift.cadence}</p>
-            <p>{gift.description}</p>
-            {gift.href ? (
-              <a
-                className={gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? "donation-action" : "text-link"}
-                href={gift.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Continue to secure Stripe checkout ↗
-              </a>
-            ) : (
-              <p className="quiet" role="status">Stripe checkout link being finalized.</p>
-            )}
-          </section>
-        ))}
-      </div>
-      {!anyCheckoutReady && (
-        <p className="notice">
-          The general checkout links are being finalized. No payment will be requested on this page.{' '}
-          <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry about ways to help →</a>
-        </p>
+      {options.length > 0 && (
+        <section aria-labelledby="ways-to-give">
+          <h2 id="ways-to-give">More ways to give</h2>
+          <p>
+            Checkout is hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment.
+          </p>
+          <div className="card-grid two" aria-label="Donation options">
+            {options.map((gift) => (
+              <section className={`feature-card${gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? " donation-feature" : ""}`} key={gift.variable} aria-label={gift.title}>
+                <h3>{gift.title}</h3>
+                <p><strong>{gift.amount}</strong> {gift.cadence}</p>
+                <p>{gift.description}</p>
+                <a
+                  className={gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? "donation-action" : "text-link"}
+                  href={gift.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Continue to secure Stripe checkout ↗
+                </a>
+              </section>
+            ))}
+          </div>
+        </section>
       )}
+      <p>
+        Questions about giving or other ways to help?{" "}
+        <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry →</a>
+      </p>
       {donorPortal ? (
         <p><a className="text-link" href={donorPortal}>Manage or cancel a recurring gift in Stripe →</a></p>
       ) : (
