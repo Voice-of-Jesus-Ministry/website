@@ -39,7 +39,7 @@ export default function Resources() {
             </Link>
             <a
               className="text-link"
-              href="https://youtube.com/@voiceofjesusnetwork"
+              href="https://www.youtube.com/@VoiceofJesusMinistry"
             >
               Watch our teachings ↗
             </a>
@@ -110,7 +110,7 @@ export default function Resources() {
           </a>
           <a
             className="text-link"
-            href="https://youtube.com/@voiceofjesusnetwork"
+            href="https://www.youtube.com/@VoiceofJesusMinistry"
           >
             Watch recordings ↗
           </a>
