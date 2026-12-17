@@ -44,7 +44,7 @@ export default function Blog() {
       <section className="section">
         <h2>Read, reflect, and pray</h2>
         <p>Explore more <Link href="/bible-study">Bible studies</Link>, use our <Link href="/tools">study workspace</Link> to save notes, or visit the <Link href="/prayer">prayer page</Link>.</p>
-        <a className="text-link" href="https://youtube.com/@voiceofjesusnetwork">Watch our teaching videos ↗</a>
+        <a className="text-link" href="https://www.youtube.com/@VoiceofJesusMinistry">Watch our teaching videos ↗</a>
       </section>
     </div>
   );
