@@ -5,6 +5,7 @@ const siteUrl = "https://www.voiceofjesusministry.net";
 const pages = [
   "/",
   "/resources",
+  "/resources/music",
   "/about",
   "/team",
   "/prayer",
