@@ -34,7 +34,7 @@ export default function Resources() {
             <Link className="text-link" href="/bible-study">
               Explore free Bible studies <span aria-hidden="true">→</span>
             </Link>
-            <Link className="text-link" href="/arcade/bible-quiz">
+            <Link className="text-link" href="/resources/music">\n              Listen to instrumental music <span aria-hidden="true">→</span>\n            </Link>\n            <Link className="text-link" href="/arcade/bible-quiz">
               Try a Bible quiz <span aria-hidden="true">→</span>
             </Link>
             <a
