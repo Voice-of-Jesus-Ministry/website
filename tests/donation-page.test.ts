@@ -50,7 +50,7 @@ test("About and Donate use the same separately verified tax status", () => {
 
 test("the Christmas homepage action reaches PayPal and a validated Stripe alternative", () => {
   const home = read("../public/ministry-home.html");
-  assert.match(home, /href="\/donate#christmas-fundraiser">Donate/);
+  assert.match(home, /href="\/donate">Donate/);
   assert.equal([...home.matchAll(/href="\/donate(?:#[^"]*)?"/g)].length, 1);
   assert.match(home, /href="\/bible-study\/schedule"/);
   assert.match(source, /id="christmas-fundraiser" aria-labelledby="christmas-heading"/);
@@ -108,7 +108,7 @@ test("homepage navigation is streamlined and duplicate donation buttons are remo
   assert.equal(menus.length, 1);
   for (const menu of menus) {
     const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(destinations, ["/donate#christmas-fundraiser", "#feeding", "#gallery", "#bible-study", "/resources"]);
+    assert.deepEqual(destinations, ["/donate", "#feeding", "#gallery", "#bible-study", "/resources"]);
   }
   assert.doesNotMatch(nav, /<details|mobile-sections/);
   assert.match(nav, /ministry-mark-144\.png/);
