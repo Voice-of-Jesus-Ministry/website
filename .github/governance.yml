@@ -18,6 +18,13 @@ governance:
       Electra: 1     # Performance & logic agent
       Ella: 1        # Content, accessibility & UX agent
 
+    # GitHub review identities for agent roles must be explicitly configured
+    # using repository variables GOVERNANCE_GUARDIAN_LOGIN,
+    # GOVERNANCE_ELECTRA_LOGIN, and GOVERNANCE_ELLA_LOGIN. Empty roles do not
+    # vote. Each login must be unique and distinct from NicholaiMadias.
+    # Approvals count only on the current PR head; rejections remain active
+    # until changed or dismissed.
+
   rules:
     # 1. Zero-Rejection Fast-Path:
     #    If rejects == 0 and approvals >= 1 (User or any 1 Agent), status = PASSED.

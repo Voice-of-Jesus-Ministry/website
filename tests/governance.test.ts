@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { evaluateVotes } from "../lib/governance.ts";
 
+test("Unknown voters cannot approve or override an owner rejection", () => {
+  assert.equal(evaluateVotes([{ voter: "stranger", decision: "approve" }]).passed, false);
+  assert.equal(evaluateVotes([{ voter: "user", decision: "reject" }, ...["one", "two", "three", "four", "five"].map(voter => ({ voter, decision: "approve" as const }))]).passed, false);
+});
+
 test("Uncontested: 1 AI agent approval passes if nobody else rejects", () => {
   const result = evaluateVotes([{ voter: "Guardian", decision: "approve" }]);
   assert.equal(result.passed, true);

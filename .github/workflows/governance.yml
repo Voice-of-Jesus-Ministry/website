@@ -1,8 +1,10 @@
 name: Agent Governance Review
 
 on:
+  pull_request:
+    types: [opened, reopened, synchronize]
   pull_request_review:
-    types: [submitted]
+    types: [submitted, dismissed]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -14,12 +16,13 @@ on:
 
 permissions:
   pull-requests: write
-  contents: write
+  issues: write
+  contents: read
 
 jobs:
   tally-governance:
     runs-on: ubuntu-latest
-    if: github.event.pull_request != null || github.event_name == 'workflow_dispatch'
+    if: github.event.pull_request != null || github.event_name == 'workflow_dispatch' || (github.event.issue.pull_request != null && github.event.comment.user.type != 'Bot')
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -31,11 +34,14 @@ jobs:
 
       - name: Evaluate Governance Tally
         uses: actions/github-script@v9
+        env:
+          GUARDIAN_LOGIN: ${{ vars.GOVERNANCE_GUARDIAN_LOGIN }}
+          ELECTRA_LOGIN: ${{ vars.GOVERNANCE_ELECTRA_LOGIN }}
+          ELLA_LOGIN: ${{ vars.GOVERNANCE_ELLA_LOGIN }}
         with:
           script: |
-            const prNumber = context.payload.pull_request
-              ? context.payload.pull_request.number
-              : parseInt(context.payload.inputs.pr_number, 10);
+            const prNumber = context.payload.pull_request?.number ?? context.payload.issue?.number ?? Number(context.payload.inputs?.pr_number);
+            if (!Number.isInteger(prNumber) || prNumber < 1) throw new Error('Invalid PR number');
 
             const weights = {
               user: 4,
@@ -44,8 +50,26 @@ jobs:
               Ella: 1,
             };
 
+            // Agent roles are not GitHub identities. Only explicitly configured
+            // logins may vote; the repository owner is an organization.
+            const voters = new Map([['nicholaimadias', 'user']]);
+            for (const [login, role] of [
+              [process.env.GUARDIAN_LOGIN, 'Guardian'],
+              [process.env.ELECTRA_LOGIN, 'Electra'],
+              [process.env.ELLA_LOGIN, 'Ella'],
+            ]) {
+              if (!login) continue;
+              const normalized = login.trim().toLowerCase();
+              if (!normalized || voters.has(normalized)) throw new Error('Invalid or duplicate governance voter login');
+              voters.set(normalized, role);
+            }
+            const pr = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: prNumber,
+            });
+            const headSha = pr.data.head.sha;
+
             // Fetch reviews
-            const reviews = await github.rest.pulls.listReviews({
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               pull_number: prNumber,
@@ -53,10 +77,13 @@ jobs:
 
             // Map latest state per user/agent
             const latestReviews = new Map();
-            for (const r of reviews.data) {
-              const username = r.user.login;
+            for (const r of reviews) {
+              const username = r.user?.login?.toLowerCase();
+              if (!voters.has(username)) continue;
               if (r.state === 'APPROVED' || r.state === 'CHANGES_REQUESTED') {
-                latestReviews.set(username, r.state);
+                latestReviews.set(username, {state: r.state, commit: r.commit_id});
+              } else if (r.state === 'DISMISSED') {
+                latestReviews.delete(username);
               }
             }
 
@@ -65,14 +92,12 @@ jobs:
             let approveCount = 0;
             let rejectCount = 0;
 
-            for (const [author, state] of latestReviews.entries()) {
-              // Determine voter key (owner vs AI agents)
-              let voterKey = author;
-              if (author === context.repo.owner || author === 'NicholaiMadias') {
-                voterKey = 'user';
-              }
-
-              const weight = weights[voterKey] ?? 1;
+            for (const [author, review] of latestReviews.entries()) {
+              const {state, commit} = review;
+              // A stale approval cannot approve new code; retain rejections until
+              // the voter changes or dismisses them, regardless of commit.
+              if (state === 'APPROVED' && commit !== headSha) continue;
+              const weight = weights[voters.get(author)];
 
               if (state === 'APPROVED') {
                 approveScore += weight;
@@ -82,6 +107,11 @@ jobs:
                 rejectCount += 1;
               }
             }
+
+            const current = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: prNumber,
+            });
+            if (current.data.head.sha !== headSha) throw new Error('PR head changed during governance tally; retry');
 
             console.log(`Tally for PR #${prNumber}: Approvals: ${approveCount} (Score: ${approveScore}), Rejections: ${rejectCount} (Score: ${rejectScore})`);
 
@@ -115,6 +145,6 @@ jobs:
               body: `### ⚖️ Multi-Agent Governance Tally\n\n- **Status:** ${passed ? '✅ PASSED' : '⏳ PENDING / REJECTED'}\n- **Summary:** ${reason}\n- **Scores:** Approve: ${approveScore} | Reject: ${rejectScore}`,
             });
 
-            if (!passed && rejectCount > 0) {
+            if (!passed) {
               core.setFailed(`Governance vote failed: ${reason}`);
             }

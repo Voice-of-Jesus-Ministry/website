@@ -43,7 +43,8 @@ export function evaluateVotes(
   let rejectCount = 0;
 
   for (const vote of votes) {
-    const weight = config.weights[vote.voter] ?? 1;
+    if (!Object.hasOwn(config.weights, vote.voter)) continue;
+    const weight = config.weights[vote.voter];
     if (vote.decision === "approve") {
       approveScore += weight;
       approveCount += 1;
