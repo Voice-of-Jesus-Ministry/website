@@ -4,9 +4,14 @@ import { lessonVideo, youtubeChannel, youtubeVideos } from "../../lib/ministry-p
 
 export const metadata: Metadata = {
   title: "Ministry Videos | Voice of Jesus Ministry",
-  description: "Watch the Living According to God's Word lesson and find the Voice of Jesus Ministry YouTube channel. Individual YouTube embeds appear here only when a video address is published in the site configuration.",
+  description: "Watch Voice of Jesus Ministry Bible study recordings, mission videos, and the Living According to God's Word lesson.",
   alternates: { canonical: "/videos" },
 };
+
+const videoGroups = [
+  { category: "bible-study", heading: "Bible study recordings" },
+  { category: "outreach", heading: "Mission and outreach" },
+] as const;
 
 export default function VideosPage() {
   return (
@@ -14,35 +19,48 @@ export default function VideosPage() {
       <p className="eyebrow">WATCH AND STUDY</p>
       <h1>Ministry videos</h1>
       <p className="lede">
-        Lesson recordings from Voice of Jesus Ministry, plus the teaching channel the site already links to.
+        Bible study recordings, mission videos, and lessons from Voice of Jesus Ministry.
       </p>
 
       <section aria-labelledby="youtube-heading">
         <h2 id="youtube-heading">{youtubeChannel.name}</h2>
-            <p>
-              Teaching videos are published on the ministry YouTube channel. This page links to that channel. A lesson is embedded here only after its video address is added to the site.
-            </p>
+        <p>
+          Bible study recordings and mission videos from the ministry YouTube channel. Each video plays here; YouTube sets its cookies only after you press play.
+        </p>
         <p><a className="text-link" href={youtubeChannel.url}>Open the channel on YouTube ↗</a></p>
-        {youtubeVideos.length > 0 ? (
-          <div className="card-grid">
-            {youtubeVideos.map((video) => (
-              <figure className="feature-card" key={video.id}>
-                <h3>{video.title}</h3>
-                <div className="video-frame">
-                  <iframe
-                    title={video.title}
-                    src={`https://www.youtube.com/embed/${encodeURIComponent(video.id)}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <p className="notice">Individual lesson embeds will appear here when a specific video address from the channel is published on this site. Until then, use the channel link above.</p>
-        )}
+        {videoGroups.map((group) => (
+          <section key={group.category} aria-labelledby={`${group.category}-heading`}>
+            <h3 id={`${group.category}-heading`}>{group.heading}</h3>
+            <div className="youtube-grid">
+              {youtubeVideos
+                .filter((video) => video.category === group.category)
+                .map((video) => (
+                  <figure className="youtube-card" key={video.id}>
+                    <div className="video-frame">
+                      <iframe
+                        title={`${video.title} (YouTube video)`}
+                        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?rel=0`}
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption>
+                      <strong>{video.title}</strong>{" "}
+                      <a
+                        className="text-link"
+                        href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`}
+                        aria-label={`Watch ${video.title} on YouTube`}
+                      >
+                        Watch on YouTube ↗
+                      </a>
+                    </figcaption>
+                  </figure>
+                ))}
+            </div>
+          </section>
+        ))}
       </section>
 
       <section aria-labelledby="lesson-heading">

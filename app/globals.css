@@ -1066,6 +1066,11 @@ body:has(.home-resources) .home-community { border-color:#514a3c; }
 body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0; }
 .video-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 16px; background: #111; }
+.youtube-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0.5rem 0 2rem; }
+.youtube-card { margin: 0; min-width: 0; padding: 12px; background: #141414; border: 1px solid #2e2b26; border-radius: 16px; }
+.youtube-card .video-frame { width: 100%; margin: 0 0 12px; }
+.youtube-card figcaption { display: flex; flex-direction: column; gap: 6px; color: #f3efdf; line-height: 1.4; }
+@media (max-width: 640px) { .youtube-grid { grid-template-columns: 1fr; } }
 .lesson-video { display: block; width: 100%; max-width: 720px; height: auto; margin: 1rem 0; border-radius: 16px; background: #111; }
 
 /* Main navigation: inline links on wide screens, a menu button on phones. */

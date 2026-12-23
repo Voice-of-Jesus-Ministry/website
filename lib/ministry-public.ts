@@ -19,11 +19,23 @@ export const youtubeChannel = {
 } as const;
 
 /**
- * Individual YouTube video IDs published for this site.
- * The repository currently links only the channel, so this list stays empty
- * until a real watch or embed URL is added here.
+ * YouTube videos from the ministry channel featured on /videos.
+ * Chosen by the ministry in December 2026. IDs are the part after watch?v=.
  */
-export const youtubeVideos: readonly { id: string; title: string }[] = [];
+export type YoutubeVideo = {
+  id: string;
+  title: string;
+  category: "bible-study" | "outreach";
+};
+
+export const youtubeVideos: readonly YoutubeVideo[] = [
+  { id: "STS1U18Gls4", title: "Bible Study: Galatians 5 (March 17, 2024)", category: "bible-study" },
+  { id: "EmgZH4LAAmY", title: "Bible Study: Matthew 6:24", category: "bible-study" },
+  { id: "bsVI3Q6Wg_w", title: "Voice of Jesus Bible Study (April 28, 2024)", category: "bible-study" },
+  { id: "Gi4or6Xs6dU", title: "Voice of Jesus Bible Study (March 3, 2024)", category: "bible-study" },
+  { id: "YCeyrWqWXjo", title: "Voice of Jesus Mission 2019", category: "outreach" },
+  { id: "4ujrCg_5FN8", title: "On the Way to Iloilo: Mission 2023", category: "outreach" },
+];
 
 export const lessonVideo = {
   title: "Living According to God's Word",
