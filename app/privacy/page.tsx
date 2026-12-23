@@ -27,8 +27,10 @@ export default function Privacy() {
       <p>Photo and video submissions are not available in this release.</p>
       <p>
         Following a link to Blogger, YouTube, Messenger, or GitHub opens that service,
-        which has its own privacy practices. This release links to the ministry
-        YouTube channel and does not embed a YouTube player. The hosting service may
+        which has its own privacy practices. The Videos page embeds
+        selected ministry videos using YouTube’s privacy-enhanced mode
+        (youtube-nocookie.com): YouTube does not set cookies until you press play,
+        and playing a video is subject to Google’s privacy policy. The hosting service may
         process ordinary request information, such as IP addresses and access
         logs.
       </p>

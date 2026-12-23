@@ -57,7 +57,9 @@ test("schedule, videos, and donation impact use details already published in the
   assert.match(schedule, /weeklyBibleStudy\.timeLabel/);
   assert.match(config, /8:00 p\.m\. Eastern Time/);
   assert.match(config, /m\.me\/cm\/AbYwya7_jv6a4Y_v/);
-  assert.match(config, /youtubeVideos: readonly \{ id: string; title: string \}\[\] = \[\]/);
+  assert.match(config, /youtubeVideos: readonly YoutubeVideo\[\] = \[/);
+  assert.match(config, /id: "STS1U18Gls4"/);
+  assert.match(videos, /youtube-nocookie\.com\/embed/);
   assert.match(config, /https:\/\/www\.youtube\.com\/@VoiceofJesusMinistry/);
   assert.match(videos, /youtubeChannel\.url/);
   assert.match(videos, /Living According to God's Word/);
