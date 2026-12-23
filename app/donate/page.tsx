@@ -7,7 +7,7 @@ import { missionImpact } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
   title: "Support the ministry | Voice of Jesus Ministry",
-  description: "Support the Christmas fundraiser and the ministry’s community outreach. Give with PayPal or Stripe.",
+  description: "Support the ministry’s Bible study and community outreach. Explore giving options and current campaigns.",
   alternates: { canonical: "/donate" },
 };
 
@@ -76,6 +76,32 @@ export default function Donate() {
         and practical assistance to communities we serve.
       </p>
 
+      {options.length > 0 && (
+        <section aria-labelledby="ways-to-give">
+          <h2 id="ways-to-give">Ways to give</h2>
+          <p>
+            Checkout is hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment.
+          </p>
+          <div className="card-grid two" aria-label="Donation options">
+            {options.map((gift) => (
+              <section className={`feature-card${gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? " donation-feature" : ""}`} key={gift.variable} aria-label={gift.title}>
+                <h3>{gift.title}</h3>
+                <p><strong>{gift.amount}</strong> {gift.cadence}</p>
+                <p>{gift.description}</p>
+                <a
+                  className={gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? "donation-action" : "text-link"}
+                  href={gift.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Continue to secure Stripe checkout ↗
+                </a>
+              </section>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="feature-card donation-feature christmas-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
         <p className="eyebrow">CHRISTMAS 2026</p>
         <h2 id="christmas-heading">Share hope and clean water this Christmas</h2>
@@ -118,31 +144,7 @@ export default function Donate() {
         <p><Link className="text-link" href={missionImpact.href}>Read the Mission {missionImpact.year} update →</Link></p>
       </section>
 
-      {options.length > 0 && (
-        <section aria-labelledby="ways-to-give">
-          <h2 id="ways-to-give">More ways to give</h2>
-          <p>
-            Checkout is hosted by Stripe. The amount and whether your gift repeats are shown before you confirm payment.
-          </p>
-          <div className="card-grid two" aria-label="Donation options">
-            {options.map((gift) => (
-              <section className={`feature-card${gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? " donation-feature" : ""}`} key={gift.variable} aria-label={gift.title}>
-                <h3>{gift.title}</h3>
-                <p><strong>{gift.amount}</strong> {gift.cadence}</p>
-                <p>{gift.description}</p>
-                <a
-                  className={gift.variable === "STRIPE_DONATION_LINK_CUSTOM_ONETIME" ? "donation-action" : "text-link"}
-                  href={gift.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Continue to secure Stripe checkout ↗
-                </a>
-              </section>
-            ))}
-          </div>
-        </section>
-      )}
+
       <p>
         Questions about giving or other ways to help?{" "}
         <a className="text-link" href="mailto:contact@voiceofjesusministry.net?subject=Supporting%20the%20ministry">Email the ministry →</a>
