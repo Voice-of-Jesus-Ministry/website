@@ -16,7 +16,7 @@ const tracks = [
   { title: "Golden Hour", style: "Acoustic", file: "golden-hour" },
 ];
 
-const audioOrigin = "https://amazing-grace-music-center.gulfnexus.chatgpt.site/assets";
+const audioOrigin = "/music";
 
 export default async function MusicPage({
   searchParams,
@@ -82,7 +82,7 @@ export default async function MusicPage({
           })}
           {filtered.length === 0 && <p>No tracks match those filters.</p>}
         </div>
-        <p className="quiet">Audio files are currently served from the original music app while the library is hosted here.</p>
+        <p className="quiet">Audio files are hosted with the ministry website.</p>
       </section>
     </main>
   );
