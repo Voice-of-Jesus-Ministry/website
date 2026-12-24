@@ -3,10 +3,10 @@ import Link from "next/link";
 import styles from "./prayer.module.css";
 
 export const metadata: Metadata = {
-  title: "God Is My Refuge | Today's Prayer | Voice of Jesus Ministry",
+  title: "God Is My Refuge | A Prayer for Courage | Voice of Jesus Ministry",
   description: "A prayer for courage, peace, and trust in God's promises. God is our refuge and strength.",
   openGraph: {
-    title: "God Is My Refuge — Today's Prayer",
+    title: "God Is My Refuge: A Prayer for Courage",
     description: "When I am afraid or overwhelmed, I will remember Your promises and run to You.",
     type: "article",
   },
@@ -22,8 +22,8 @@ export default function RefugePrayerPage() {
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.content}>
         <a href="/" className={styles.back}>← Voice of Jesus Ministry</a>
-        <p className={styles.kicker}>A MOMENT IN HIS PRESENCE · NOVEMBER 16, 2026</p>
-        <p className={styles.introduction}>I’d love to share today’s prayer with you!</p>
+        <p className={styles.kicker}>A MOMENT IN HIS PRESENCE</p>
+        <p className={styles.introduction}>A prayer for when you feel afraid or overwhelmed</p>
         <h1>God Is <em>My Refuge</em></h1>
         <div className={styles.rule} aria-hidden="true"><span>✦</span></div>
         <div className={styles.prayer} aria-label="God Is My Refuge prayer">
@@ -35,8 +35,8 @@ export default function RefugePrayerPage() {
           <cite>PSALM 46:1 · KJV</cite>
         </section>
         <div className={styles.actions}>
-          <a href="https://wa.me/?text=God%20Is%20My%20Refuge%20%E2%80%94%20Today%27s%20Prayer%20https%3A%2F%2Fvoiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvoiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a>
+          <a href="https://wa.me/?text=God%20Is%20My%20Refuge%20https%3A%2F%2Fwww.voiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.voiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a>
         </div>
         <p className={styles.closing}>May God’s peace and strength be with you today.</p>
         <Link className={styles.home} href="/bible-study">Explore more Scripture and Bible studies →</Link>

@@ -4,10 +4,10 @@ import { PrayerRequest } from "./PrayerRequest";
 import styles from "./prayer.module.css";
 
 export const metadata: Metadata = {
-  title: "Daily Prayers & Prayer Requests | Voice of Jesus Ministry",
-  description: "Find strength in today's prayer, God Is My Refuge, and connect with our prayer community.",
+  title: "Prayers & Prayer Requests | Voice of Jesus Ministry",
+  description: "Read our featured prayer, God Is My Refuge, and share a prayer request with our community.",
   openGraph: {
-    title: "Daily Prayers & Prayer Requests",
+    title: "Prayers & Prayer Requests",
     description: "God Is My Refuge — a prayer for hope, courage, and trust in God's promises.",
     type: "website",
   },
@@ -22,16 +22,16 @@ export default function PrayerHome() {
     <div className={styles.container}>
       <div className={styles.hero}>
         <p className={styles.eyebrow}>VOICE OF JESUS MINISTRY · PRAYER & FELLOWSHIP</p>
-        <h1>Daily Prayers <span>& Prayer Requests</span></h1>
+        <h1>Prayers <span>& Prayer Requests</span></h1>
         <p>Come as you are. Find a quiet moment with God, rest in His promises, and pray with our community.</p>
         <div className={styles.heroActions}>
-          <a href="#todays-prayer" className={styles.primary}>Read today’s prayer ↓</a>
+          <a href="#featured-prayer" className={styles.primary}>Read the featured prayer ↓</a>
           <a href="#request" className={styles.secondary}>Request prayer ↓</a>
         </div>
       </div>
-      <section id="todays-prayer" className={styles.card} aria-labelledby="featured-title">
-        <span className={styles.number}>01 / FEATURED PRAYER · NOVEMBER 16, 2026</span>
-        <p className={styles.preTitle}>I’d love to share today’s prayer with you!</p>
+      <section id="featured-prayer" className={styles.card} aria-labelledby="featured-title">
+        <span className={styles.number}>01 / FEATURED PRAYER</span>
+        <p className={styles.preTitle}>A prayer for when you feel afraid or overwhelmed</p>
         <h2 id="featured-title">God Is My Refuge</h2>
         <p className={styles.prayerText}>{prayer}</p>
         <div className={styles.verse}>
@@ -41,8 +41,8 @@ export default function PrayerHome() {
         </div>
         <div className={styles.share}>
           <a href="/prayer/god-is-my-refuge">Open the prayer by itself →</a>
-          <a href="https://wa.me/?text=God%20Is%20My%20Refuge%20https%3A%2F%2Fvoiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvoiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a href="https://wa.me/?text=God%20Is%20My%20Refuge%20https%3A%2F%2Fwww.voiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.voiceofjesusministry.net%2Fprayer%2Fgod-is-my-refuge" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
         </div>
       </section>
       <section className={styles.card} aria-labelledby="promise-title">
