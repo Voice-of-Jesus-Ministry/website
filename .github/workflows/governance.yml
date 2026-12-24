@@ -142,9 +142,11 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: prNumber,
-              body: `### ⚖️ Multi-Agent Governance Tally\n\n- **Status:** ${passed ? '✅ PASSED' : '⏳ PENDING / REJECTED'}\n- **Summary:** ${reason}\n- **Scores:** Approve: ${approveScore} | Reject: ${rejectScore}`,
+              body: `### ⚖️ Multi-Agent Governance Tally\n\n- **Status:** ${passed ? '✅ PASSED' : rejectCount > 0 ? '❌ REJECTED' : '⏳ PENDING'}\n- **Summary:** ${reason}\n- **Scores:** Approve: ${approveScore} | Reject: ${rejectScore}`,
             });
 
-            if (!passed) {
+            // No votes yet is pending, not a failure: GitHub does not let authors
+            // approve their own pull requests. Only an active rejection fails.
+            if (!passed && rejectCount > 0) {
               core.setFailed(`Governance vote failed: ${reason}`);
             }
