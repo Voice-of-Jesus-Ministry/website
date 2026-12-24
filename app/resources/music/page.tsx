@@ -32,7 +32,7 @@ export default async function MusicPage({
   );
 
   return (
-    <main className="container">
+    <div className="container">
       <section className="hero">
         <div>
           <p className="eyebrow">VOICE OF JESUS MINISTRY · MUSIC</p>
@@ -84,6 +84,6 @@ export default async function MusicPage({
         </div>
         <p className="quiet">Audio files are hosted with the ministry website.</p>
       </section>
-    </main>
+    </div>
   );
 }

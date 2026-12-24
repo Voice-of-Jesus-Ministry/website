@@ -6,7 +6,7 @@ import { donationLink } from "../../lib/donation-links";
 import { missionImpact } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
-  title: "Support the ministry | Voice of Jesus Ministry",
+  title: "Donate & Support Our Outreach | Voice of Jesus Ministry",
   description: "Support the ministry’s Bible study and community outreach. Explore giving options and current campaigns.",
   alternates: { canonical: "/donate" },
 };

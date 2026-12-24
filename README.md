@@ -47,7 +47,7 @@ npm start
 
 See [deployment instructions](docs/deployment.md). Repository documentation identifies a Vercel `website` project in the `amazinggrace` team. The ministry also has a published [ChatGPT Site](https://voice-of-jesus-ministry.gulfnexus.chatgpt.site). Confirm the active deployment and domain settings before changing hosting or DNS.
 
-No environment variables, paid API services, auth backend, or payment provider are needed for this guest release. Before enabling real integrations, add authenticated server endpoints, encrypted token storage, revocable authorization, provider allowlists, usage controls, and server-owned scores/rewards. Never collect provider keys in browser storage.
+The site runs without environment variables. Giving options on `/donate` appear when their `STRIPE_DONATION_LINK_*` variable is set in Vercel; checkout happens on Stripe or PayPal, and no payment details reach this site. `MINISTRY_IRS_501C3_VERIFIED` controls the tax-exempt wording. Before enabling real integrations, add authenticated server endpoints, encrypted token storage, revocable authorization, provider allowlists, usage controls, and server-owned scores/rewards. Never collect provider keys in browser storage.
 
 ## Audit and next steps
 
