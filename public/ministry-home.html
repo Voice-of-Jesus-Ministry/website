@@ -159,6 +159,10 @@
   .hero-media{margin:0;min-width:0}
   .hero-media img{width:100%;height:auto;border-radius:14px}
   .hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.6;max-width:56ch;color:#e8e6e0}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
+  .hero-actions a{display:inline-flex;align-items:center;min-height:48px}
+  .hero-button{background:var(--gold);color:#1a1509;font-weight:700;text-decoration:none;padding:10px 22px;border-radius:10px}
+  .hero-button:hover{background:#f1d391}
   .hero-verse{margin-top:24px;max-width:52ch;border-left:3px solid #d9ab5e;padding-left:16px}
   .hero-verse blockquote{margin:0;font-family:"Lora",Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.55}
   .hero-verse cite{display:block;margin-top:6px;font-style:normal;font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#e9cf9a}
@@ -318,7 +322,7 @@
     <div class="hero-layout">
       <div class="hero-copy">
     <p class="hero-sub">Sharing faith, food, and fellowship through weekly Bible study and feeding outreach on a small island and at a jail in Iloilo.</p>
-    <p><a href="/bible-study/schedule">Join our weekly Bible study →</a></p>
+    <p class="hero-actions"><a class="hero-button" href="/bible-study/schedule">Join our weekly Bible study</a><a href="#help">See ways to help</a></p>
     <div class="hero-verse">
       <blockquote>“For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink.”</blockquote>
       <cite>Matthew 25:35</cite>
@@ -366,7 +370,7 @@
         <article class="step">
           <div class="step-num">1</div>
           <h3>Everyone gathers</h3>
-          <p>Children settle onto the covered court in one big group — the youngest in front, older kids mixed in beside them, babies carried in by mums and carers.</p>
+          <p>Children settle onto the covered court in one big group — the youngest in front, older kids mixed in beside them, babies carried in by moms and caregivers.</p>
         </article>
         <article class="step">
           <div class="step-num">2</div>
@@ -389,7 +393,7 @@
         <ul class="meal-list">
           <li><b>Steamed rice</b><span>The base of every tray</span></li>
           <li><b>Pancit noodles</b><span>Served alongside the rice</span></li>
-          <li><b>Chicken</b><span>In a savoury sauce</span></li>
+          <li><b>Chicken</b><span>In a savory sauce</span></li>
           <li><b>Juice pouch</b><span>One for every child</span></li>
         </ul>
       </div>
@@ -431,7 +435,7 @@
           <span class="g-cap">Carrying his meal to his spot</span>
         </button>
       </div>
-      <p class="gallery-note">More outreach photos are available on the donation page.</p>
+      <p class="gallery-note"><a href="/gallery">See the full Mission 2026 photo gallery</a></p>
     </div>
   </section>
 
@@ -493,7 +497,7 @@
         </article>
       </div>
       <div style="margin-top:2rem">
-        <h3 id="lesson-video-title">Living by God's Word</h3>
+        <h3 id="lesson-video-title">Living According to God's Word</h3>
         <video controls playsinline preload="none" poster="/ministry-media/living-according-to-gods-word-poster.webp" aria-labelledby="lesson-video-title" style="display:block;width:100%;max-width:720px;margin-top:1rem;border-radius:18px;background:#171717">
           <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm">
           Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
@@ -542,7 +546,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
           <h3>Pray with us</h3>
-          <p>Hold the children, their families, and the volunteers in prayer — for full stomachs, good health, and the joy that fills the court on feeding days to keep growing.</p>
+          <p>Hold the children, their families, and the volunteers in prayer — for full stomachs, good health, and the joy that fills the court on feeding days to keep growing.</p><p><a href="/prayer">Read a prayer or share a request</a></p>
         </article>
       </div>
     </div>
@@ -563,10 +567,14 @@
     <span>Voice of Jesus Ministry Inc. · EIN 43-2759368</span>
     <span><a href="mailto:contact@voiceofjesusministry.net">contact@voiceofjesusministry.net</a> · <a href="https://www.facebook.com/allan.oprecina.2025?mibextid=wwXIfr">Message Pastor Allen</a></span>
     <nav class="footer-links" aria-label="Ministry pages">
-      <a href="/prayer">Prayer</a>
+      <a href="/about">About</a>
       <a href="/team">Our team</a>
+      <a href="/gallery">Photo gallery</a>
+      <a href="/videos">Videos</a>
+      <a href="/prayer">Prayer</a>
       <a href="/arcade">Arcade</a>
       <a href="/blog">Blog</a>
+      <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>

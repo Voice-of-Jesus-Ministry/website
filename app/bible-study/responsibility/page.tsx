@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Quiz from "./quiz";
-export const metadata: Metadata = {title:"Responsibility: Faithfulness in Action",description:"A free Bible study by Pastor Lincoln on stewardship, accountability, service and integrity.",alternates:{canonical:"/bible-study/responsibility"}};
+export const metadata: Metadata = {title:"Responsibility: Faithfulness in Action | Voice of Jesus Ministry",description:"A free Bible study by Pastor Lincoln on stewardship, accountability, service and integrity.",alternates:{canonical:"/bible-study/responsibility"}};
 const sections=[
 ["Stewardship — Honor what God has given you","1 Peter 4:10","God entrusts us with time, talents, family, work, ministry and resources. Do not compare your blessings with those of others. Use what you have, begin where you are, and serve with a willing heart."],
 ["Accountability — Take responsibility for your choices","2 Corinthians 5:10; Romans 14:12","Our choices matter. Christian maturity includes admitting mistakes, accepting correction, keeping commitments and making things right. Choose what is right even when it is difficult."],

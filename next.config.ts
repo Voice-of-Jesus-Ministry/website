@@ -11,11 +11,19 @@ const nextConfig: NextConfig = {
     return [{ source: "/", destination: "/ministry-home.html" }];
   },
   async redirects() {
-    return [{
-      source: "/connections",
-      destination: "https://voiceofjesusnet.blogspot.com/",
-      permanent: false,
-    }];
+    return [
+      {
+        source: "/connections",
+        destination: "https://voiceofjesusnet.blogspot.com/",
+        permanent: false,
+      },
+      {
+        // The portfolio lives on Open Doors Digital; the old copy here had out-of-date job dates.
+        source: "/profile",
+        destination: "https://opendoorsdigital.org/about",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
