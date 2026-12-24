@@ -29,7 +29,7 @@ export default function Resources() {
           </p>
           <div className="actions">
             <Link className="text-link" href="/prayer">
-              Today’s prayer <span aria-hidden="true">→</span>
+              Read our featured prayer <span aria-hidden="true">→</span>
             </Link>
             <Link className="text-link" href="/bible-study">
               Explore free Bible studies <span aria-hidden="true">→</span>
@@ -123,7 +123,7 @@ export default function Resources() {
         <h2 id="ministry-photos">More from the ministry</h2>
         <div className="resources-gallery">
           <figure className="ministry-photo">
-            <img src="/media/photos/2026/mission/Allan.jpg" alt="Allan" width="320" height="240" loading="lazy" decoding="async" />
+            <img src="/media/photos/2026/mission/Allan.jpg" alt="Pastor Allen speaking with children in an open-air shelter" width="320" height="240" loading="lazy" decoding="async" />
           </figure>
           <figure className="ministry-photo">
             <img src="/media/photos/2026/mission/study.jpg" alt="Bible study gathering" width="320" height="240" loading="lazy" decoding="async" />

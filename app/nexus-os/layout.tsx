@@ -1,6 +1,13 @@
 import React, { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import styles from './nexus.module.css';
+
+// A fictional game interface, kept out of search results for the ministry.
+export const metadata: Metadata = {
+  title: 'Nexus OS story world | Voice of Jesus Ministry',
+  robots: { index: false, follow: true },
+};
 
 export default function NexusLayout({ children }: { children: ReactNode }) {
   return (

@@ -59,6 +59,8 @@ export default function RootLayout({
               <Link href="/videos">Videos</Link>
               <Link href="/comics">Comics</Link>
               <Link href="/about">About</Link>
+              <Link href="/team">Team</Link>
+              <Link href="/gallery">Photos</Link>
               <Link href="/prayer">Prayer</Link>
               <Link href="/tools">Study notes</Link>
               <Link href="/privacy">Privacy</Link>
