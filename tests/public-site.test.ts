@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
 
@@ -72,4 +72,19 @@ test("replaced logo files are sized for the web", () => {
   assert.ok(statSync(new URL("../public/favicon.png", import.meta.url)).size < 80_000);
   assert.ok(statSync(new URL("../public/icon.png", import.meta.url)).size < 80_000);
   assert.ok(statSync(new URL("../public/logo.png", import.meta.url)).size < 400_000);
+});
+
+test("every image and media file named in site code exists", () => {
+  const root = new URL("../", import.meta.url);
+  const missing: string[] = [];
+  for (const dir of ["app", "components", "lib", "content"]) {
+    for (const entry of readdirSync(new URL(dir, root), { recursive: true, encoding: "utf8" })) {
+      if (!/\.(tsx?|json)$/.test(entry)) continue;
+      const file = `${dir}/${entry}`;
+      for (const [, path] of read(`../${file}`).matchAll(/["'](\/(?:media|ministry-media|images|music)\/[^"'$?#]+\.\w+)["']/g)) {
+        if (!existsSync(new URL("public" + encodeURI(decodeURI(path)), root))) missing.push(`${file}: ${path}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
 });
