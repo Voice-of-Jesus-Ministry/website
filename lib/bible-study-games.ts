@@ -51,6 +51,18 @@ export const studyGames = {
       ['Who are heirs according to the promise in Galatians 3:29?', ['Those who belong to Christ', 'Only those from one nation', 'Only those who held public office'], 0, 'Paul says those who belong to Christ are Abraham’s offspring and heirs.'],
     ],
   },
+  'galatians-4-6': {
+    matches: [
+      ['Galatians 4:4–7', 'God sent His Son to redeem those under the law, so that believers receive adoption and the Spirit cries “Abba, Father” in their hearts.'],
+      ['Galatians 5:22–23', 'Paul lists love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, and temperance as the fruit of the Spirit.'],
+      ['Galatians 6:2', 'Believers are told to carry one another\'s burdens and so fulfill the law of Christ.'],
+    ],
+    quiz: [
+      ['What does Paul say God sent into believers\' hearts in Galatians 4:6?', ['A list of new rules', 'The Spirit of his Son, crying, “Abba, Father”', 'A reminder of their former bondage'], 1, 'Galatians 4:6 says that because believers are sons, God sent the Spirit of his Son into their hearts, crying, “Abba, Father.”'],
+      ['According to Galatians 5:13, how should believers use their liberty?', ['As an occasion to the flesh', 'To judge those who are weaker', 'To serve one another by love'], 2, 'Galatians 5:13 says believers were called to liberty, but should not use it as an occasion to the flesh; instead, by love they should serve one another.'],
+      ['What does Paul say matters in Galatians 6:15?', ['Being circumcised', 'A new creature', 'Being uncircumcised'], 1, 'Galatians 6:15 says that in Christ Jesus neither circumcision nor uncircumcision avails anything, but a new creature.'],
+    ],
+  },
   'living-according-to-gods-word': {
     matches: [
       ['Psalm 119:105', 'God’s word is compared to a lamp for your feet and a light for your path.'],

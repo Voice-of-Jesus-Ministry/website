@@ -26,6 +26,7 @@ const pages = [
   "/comics/responsibility-faithfulness-in-action",
   "/bible-study/galatians-1-2",
   "/bible-study/galatians-3",
+  "/bible-study/galatians-4-6",
   "/bible-study/peters-failure-and-restoration",
   "/bible-study/strength-for-the-weary",
   "/bible-study/the-heart-of-biblical-justice-and-mercy",

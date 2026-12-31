@@ -135,7 +135,7 @@ export default function BibleStudy() {
 
       <section className="section" aria-labelledby="galatians">
         <h2 className={styles.sectionHeading} id="galatians">Galatians: Grace, faith, and life in Christ</h2>
-        <p>Read Paul’s letter in order. Start with the gospel of grace, then consider God’s promise and what it means to belong to Christ.</p>
+        <p>Read Paul’s letter in order. Start with the gospel of grace, then consider God’s promise, what it means to belong to Christ, and how freedom is lived by the Spirit.</p>
         <div className="card-grid two">
           <StudyCard
             href="/bible-study/galatians-1-2"
@@ -150,6 +150,13 @@ export default function BibleStudy() {
             title="Saved by Faith, Living as God’s Family"
             summary="Explore Abraham, the purpose of the law, and our identity in Christ. Includes a five-day reading plan and group questions."
             action="Study Galatians 3"
+          />
+          <StudyCard
+            href="/bible-study/galatians-4-6"
+            label="Part three · Galatians 4–6 · 30–40 minutes"
+            title="Free to Love, Led by the Spirit"
+            summary="Explore adoption as God’s children, freedom that serves in love, the fruit of the Spirit, and new creation. Includes a five-day reading plan and group questions."
+            action="Study Galatians 4–6"
           />
         </div>
       </section>

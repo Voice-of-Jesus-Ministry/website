@@ -38,6 +38,25 @@ test("the study hub plays the lesson audio and keeps the Pastor Lincoln study an
   assert.match(hub, /href="\/arcade\/scripture-trail"/);
   assert.match(article, /href="\/arcade\/scripture-trail"/);
   assert.ok(hub.indexOf('href="/bible-study/galatians-1-2"') < hub.indexOf('href="/bible-study/galatians-3"'));
+  assert.ok(hub.indexOf('href="/bible-study/galatians-3"') < hub.indexOf('href="/bible-study/galatians-4-6"'));
+});
+
+test("Galatians 4–6 is published with a matching game, quiz, sitemap route, and a forward link from Part Two", () => {
+  const page = source("app/bible-study/galatians-4-6/page.tsx");
+  const partTwo = source("app/bible-study/galatians-3/page.tsx");
+  const sitemap = source("app/sitemap.ts");
+  const { matches, quiz } = studyGames["galatians-4-6"];
+  assert.ok(existsSync(new URL("app/bible-study/galatians-4-6/page.tsx", root)));
+  assert.match(page, /Galatians 4–6: Free to Love, Led by the Spirit/);
+  assert.match(page, /Practice this week/);
+  assert.match(page, /<BibleStudyGame lesson="galatians-4-6"\/>/);
+  assert.doesNotMatch(page, /Private draft|Notes for review|implementation notes/i);
+  assert.match(partTwo, /href="\/bible-study\/galatians-4-6"/);
+  assert.ok(sitemap.includes("/bible-study/galatians-4-6"));
+  assert.equal(matches.length, 3);
+  assert.equal(quiz.length, 3);
+  assert.ok(matches.every(([reference]) => reference.startsWith("Galatians")));
+  assert.ok(quiz.every(([, choices, answer, explanation]) => Boolean(choices[answer]) && explanation.includes("Galatians")));
 });
 
 
