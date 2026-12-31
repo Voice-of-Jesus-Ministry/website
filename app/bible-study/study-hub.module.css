@@ -27,12 +27,3 @@
 .practice p {
   margin-bottom: 8px;
 }
-
-.video {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block: 16px;
-  border-radius: 12px;
-  background: #0d0d0d;
-}

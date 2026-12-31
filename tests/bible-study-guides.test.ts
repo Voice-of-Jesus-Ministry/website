@@ -24,13 +24,17 @@ test("the original study guides include sourced readings, group discussion, prac
   }
 });
 
-test("the study hub keeps the existing video, Pastor Lincoln study and a path to Scripture Trail", () => {
+test("the study hub plays the lesson audio and keeps the Pastor Lincoln study and a path to Scripture Trail", () => {
   const hub = source("app/bible-study/page.tsx");
   const article = source("app/bible-study/StudyGuideArticle.tsx");
   assert.match(hub, /Pastor Lincoln/);
   assert.match(hub, /href="\/bible-study\/responsibility"/);
-  assert.ok(existsSync(new URL("public/ministry-media/living-according-to-gods-word-poster.webp", root)));
-  assert.match(hub, /living-according-to-gods-word-poster\.webp/);
+  const config = source("lib/ministry-public.ts");
+  for (const [, path] of config.matchAll(/(?:src|artwork): "(\/ministry-media\/living-[^"]+)"/g)) {
+    assert.ok(existsSync(new URL(`public${path}`, root)), path);
+  }
+  assert.match(config, /living-according-to-gods-word\.mp3/);
+  assert.match(hub, /<audio[^>]*lessonAudio\.src/);
   assert.match(hub, /href="\/arcade\/scripture-trail"/);
   assert.match(article, /href="\/arcade\/scripture-trail"/);
   assert.ok(hub.indexOf('href="/bible-study/galatians-1-2"') < hub.indexOf('href="/bible-study/galatians-3"'));

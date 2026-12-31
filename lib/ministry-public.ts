@@ -45,10 +45,11 @@ export const youtubeVideos: readonly YoutubeVideo[] = [
   { id: "4ujrCg_5FN8", title: "On the Way to Iloilo: Mission 2023", category: "outreach" },
 ];
 
-export const lessonVideo = {
+export const lessonAudio = {
   title: "Living According to God's Word",
-  src: "/media/Bible Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm",
-  poster: "/ministry-media/living-according-to-gods-word-poster.webp",
+  src: "/ministry-media/living-according-to-gods-word.mp3",
+  artwork: "/ministry-media/living-according-to-gods-word-poster.webp",
+  length: "about 15 minutes",
   href: "/bible-study/living-according-to-gods-word",
 } as const;
 
