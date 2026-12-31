@@ -34,7 +34,7 @@ export default function Mission2026() {
   <section id="mission-gallery" className="mission-gallery" aria-labelledby="gallery-heading"><p className="eyebrow">MISSION 2026 PHOTO GALLERY</p><h2 id="gallery-heading">The people. The journey. The fellowship.</h2>
    {groups.map(group => <section key={group} className="mission-album" aria-label={group}><h3>{group}</h3><div className="mission-photo-grid">
     {photos.filter(photo => photo.category === group).map(photo => <figure key={photo.id}>
-     <a href={publicAssetSrc(photo.src)} target="_blank" rel="noopener noreferrer" aria-label={`View full photo: ${photo.title}`}><MissionPhoto src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} /></a>
+     <a href={publicAssetSrc(photo.src)} target="_blank" rel="noopener noreferrer" aria-label={`View full photo: ${photo.title}`}><MissionPhoto src={photo.src} preview={photo.preview} alt={photo.alt} width={photo.width} height={photo.height} /></a>
      <figcaption><h4>{photo.title}</h4><p>{photo.caption}</p></figcaption>
     </figure>)}
    </div></section>)}

@@ -1119,3 +1119,19 @@ body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
 @media (prefers-reduced-motion: reduce) {
   .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; }
 }
+
+/* Footer wraps on every width, and standalone links get a comfortable tap height on phones. */
+.site-footer > div { flex-wrap: wrap; gap: 8px 22px; }
+.site-footer > div a { display: inline-block; padding: 5px 0; }
+@media (max-width: 700px) {
+  .text-link { display: inline-block; padding-block: 7px; }
+}
+
+.schedule-facts { margin: 0; }
+.schedule-facts dt { color: #f3efdf; font-size: 1.4rem; margin-bottom: 8px; }
+.schedule-facts dd { color: #d1cdc4; margin: 0; }
+
+.comic-cover { float: right; width: min(38%, 220px); height: auto; margin: 0 0 10px 22px; border-radius: 12px; }
+@media (max-width: 620px) {
+  .comic-cover { float: none; display: block; width: 100%; margin: 0 0 18px; }
+}
