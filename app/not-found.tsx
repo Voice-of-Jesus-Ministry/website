@@ -18,7 +18,7 @@ export default function NotFound() {
         <Link className="text-link" href="/prayer">Prayer →</Link>
         <Link className="text-link" href="/missions/2026">Mission 2026 →</Link>
       </div>
-      <p>Still can&apos;t find it? <a className="text-link" href="mailto:contact@voiceofjesusministry.net">Email the ministry</a>.</p>
+      <p className="section">Still can&apos;t find it? <a className="text-link" href="mailto:contact@voiceofjesusministry.net">Email the ministry</a>.</p>
     </div>
   );
 }
