@@ -1071,7 +1071,8 @@ body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
 .youtube-card .video-frame { width: 100%; margin: 0 0 12px; }
 .youtube-card figcaption { display: flex; flex-direction: column; gap: 6px; color: #f3efdf; line-height: 1.4; }
 @media (max-width: 640px) { .youtube-grid { grid-template-columns: 1fr; } }
-.lesson-video { display: block; width: 100%; max-width: 720px; height: auto; margin: 1rem 0; border-radius: 16px; background: #111; }
+.lesson-art { display: block; width: 100%; max-width: 720px; height: auto; margin: 1rem 0 0; border-radius: 16px; }
+.lesson-audio { display: block; width: 100%; max-width: 720px; margin: 1rem 0; }
 
 /* Main navigation: inline links on wide screens, a menu button on phones. */
 .site-header { position: relative; z-index: 40; }

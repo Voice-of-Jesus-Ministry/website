@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
+import { lessonAudio } from "../../lib/ministry-public";
 import { originalStudyGuides } from "../../lib/bible-study-guides";
 import styles from "./study-hub.module.css";
 
 export const metadata: Metadata = {
   title: "Bible Study | Voice of Jesus Ministry",
-  description: "Free Bible study guides for personal reading or groups. Explore the Good Samaritan, James, and Galatians, watch a lesson, or practice with Scripture Trail.",
+  description: "Free Bible study guides for personal reading or groups. Explore the Good Samaritan, James, and Galatians, listen to a lesson, or practice with Scripture Trail.",
   alternates: { canonical: "/bible-study" },
 };
 
@@ -84,7 +85,7 @@ export default function BibleStudy() {
       </aside>
       <nav className={styles.pathways} aria-label="Bible Study sections">
         <a href="#start-here">Start here</a>
-        <a href="#watch-and-study">Watch and study</a>
+        <a href="#listen-and-study">Listen and study</a>
         <a href="#galatians">Galatians series</a>
         <a href="#more-studies">More studies</a>
       </nav>
@@ -111,23 +112,14 @@ export default function BibleStudy() {
         </aside>
       </section>
 
-      <section className="section" aria-labelledby="watch-and-study">
-        <h2 className={styles.sectionHeading} id="watch-and-study">Watch and study</h2>
+      <section className="section" aria-labelledby="listen-and-study">
+        <h2 className={styles.sectionHeading} id="listen-and-study">Listen and study</h2>
         <div className="card-grid two">
           <article className="feature-card">
-            <span className="tag">Bible study video</span>
-            <h3 id="study-video-title">Living According to God&apos;s Word</h3>
-            <video
-              className={styles.video}
-              controls
-              playsInline
-              preload="none"
-              poster="/ministry-media/living-according-to-gods-word-poster.webp"
-              aria-labelledby="study-video-title"
-            >
-              <source src="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm" type="video/webm" />
-              Your browser does not support embedded video. <a href="/media/Bible%20Study/google_screen_recording_2025-02-03T12-51_47.803Z.webm">Download the video</a>.
-            </video>
+            <span className="tag">Bible study audio</span>
+            <h3 id="study-audio-title">Living According to God&apos;s Word</h3>
+            <img className="lesson-art" src={lessonAudio.artwork} alt="" width={1200} height={675} loading="lazy" />
+            <audio className="lesson-audio" controls preload="none" src={lessonAudio.src} aria-labelledby="study-audio-title" />
             <Link className="text-link" href="/bible-study/living-according-to-gods-word">Open the lesson →</Link>
           </article>
           <StudyCard

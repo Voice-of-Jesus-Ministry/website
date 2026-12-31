@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { lessonVideo, youtubeChannel, youtubeVideos } from "../../lib/ministry-public";
+import { lessonAudio, youtubeChannel, youtubeVideos } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
   title: "Ministry Videos | Voice of Jesus Ministry",
-  description: "Watch Voice of Jesus Ministry Bible study recordings, mission videos, and the Living According to God's Word lesson.",
+  description: "Watch Voice of Jesus Ministry Bible study recordings, mission videos, and listen to the Living According to God's Word lesson.",
   alternates: { canonical: "/videos" },
 };
 
@@ -64,20 +64,11 @@ export default function VideosPage() {
       </section>
 
       <section aria-labelledby="lesson-heading">
-        <h2 id="lesson-heading">{lessonVideo.title}</h2>
-        <p>This lesson is hosted on the ministry site.</p>
-        <video
-          className="lesson-video"
-          controls
-          playsInline
-          preload="none"
-          poster={lessonVideo.poster}
-          aria-labelledby="lesson-heading"
-        >
-          <source src={lessonVideo.src} type="video/webm" />
-          Your browser does not support embedded video. <a href={lessonVideo.src}>Download the lesson</a>.
-        </video>
-        <p><Link className="text-link" href={lessonVideo.href}>Open the written lesson →</Link></p>
+        <h2 id="lesson-heading">{lessonAudio.title}</h2>
+        <p>Listen to this Bible study here on the ministry site.</p>
+        <img className="lesson-art" src={lessonAudio.artwork} alt="" width={1200} height={675} loading="lazy" />
+        <audio className="lesson-audio" controls preload="none" src={lessonAudio.src} aria-labelledby="lesson-heading" />
+        <p><Link className="text-link" href={lessonAudio.href}>Open the lesson →</Link></p>
       </section>
 
       <p>
