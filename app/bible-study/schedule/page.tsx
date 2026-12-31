@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudyNotice } from "../../../components/StudyNotice";
 import { ministryStructuredData, weeklyBibleStudy, youtubeChannel } from "../../../lib/ministry-public";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function BibleStudySchedule() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <p className="eyebrow">WEEKLY GATHERING</p>
       <h1>Bible study schedule</h1>
+      <StudyNotice />
       <p className="lede">
         The ministry meets online every {weeklyBibleStudy.day} at {weeklyBibleStudy.timeLabel} for {weeklyBibleStudy.summary.toLowerCase()}
       </p>
