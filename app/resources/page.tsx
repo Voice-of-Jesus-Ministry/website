@@ -74,10 +74,10 @@ export default function Resources() {
           <Link className="text-link" href="/bible-study">Explore the studies →</Link>
         </div>
         <article className="home-editorial">
-          <span className="tag">NEW · GALATIANS 3 BIBLE STUDY</span>
+          <span className="tag">GALATIANS SERIES · CHAPTER 3</span>
           <h3><Link href="/bible-study/galatians-3">Saved by Faith, Living as God's Family</Link></h3>
           <p>Explore God's promise to Abraham, why the law matters, and how we belong in Christ. Includes discussion questions, a five-day reading plan, and a closing prayer.</p>
-          <Link className="text-link" href="/bible-study/galatians-3">Read the new study →</Link>
+          <Link className="text-link" href="/bible-study/galatians-3">Read the study →</Link>
         </article>
         <article className="home-editorial">
           <span className="tag">GRACE &amp; DISCIPLESHIP</span>

@@ -18,18 +18,18 @@ export default function BibleStudySchedule() {
       <p className="lede">
         The ministry meets online every {weeklyBibleStudy.day} at {weeklyBibleStudy.timeLabel} for {weeklyBibleStudy.summary.toLowerCase()}
       </p>
-      <dl className="card-grid">
+      <dl className="card-grid schedule-facts">
         <div className="feature-card">
-          <h3>When</h3>
-          <p>{weeklyBibleStudy.day}s at {weeklyBibleStudy.timeLabel}</p>
+          <dt>When</dt>
+          <dd>{weeklyBibleStudy.day}s at {weeklyBibleStudy.timeLabel}</dd>
         </div>
         <div className="feature-card">
-          <h3>Where</h3>
-          <p>Online on {weeklyBibleStudy.place}</p>
+          <dt>Where</dt>
+          <dd>Online on {weeklyBibleStudy.place}</dd>
         </div>
         <div className="feature-card">
-          <h3>What we do</h3>
-          <p>{weeklyBibleStudy.summary}</p>
+          <dt>What we do</dt>
+          <dd>{weeklyBibleStudy.summary}</dd>
         </div>
       </dl>
       <h2>How to join</h2>

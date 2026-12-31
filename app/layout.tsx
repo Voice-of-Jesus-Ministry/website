@@ -59,6 +59,7 @@ export default function RootLayout({
           <footer className="site-footer">
             <span>Voice of Jesus Ministry Inc. · EIN 43-2759368</span>
             <div>
+              <Link href="/bible-study">Bible studies</Link>
               <Link href="/bible-study/schedule">Schedule</Link>
               <Link href="/videos">Videos</Link>
               <Link href="/comics">Comics</Link>
@@ -66,8 +67,11 @@ export default function RootLayout({
               <Link href="/team">Team</Link>
               <Link href="/gallery">Photos</Link>
               <Link href="/prayer">Prayer</Link>
+              <Link href="/arcade">Games</Link>
+              <Link href="/blog">Blog</Link>
               <Link href="/tools">Study notes</Link>
               <Link href="/privacy">Privacy</Link>
+              <a href="mailto:contact@voiceofjesusministry.net">Email us</a>
               <a href="https://github.com/Voice-of-Jesus-Ministry/website">
                 Source & credits
               </a>

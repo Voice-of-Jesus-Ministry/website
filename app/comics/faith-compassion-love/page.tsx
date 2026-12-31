@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Activities from "./activities";
 const art="/media/Team/618EEFC5-71A3-4AB6-91AD-C454A38DEFBF.png";
-export const metadata: Metadata={title:"Faith, Compassion & Love in Action | Voice of Jesus Ministry",description:"Chapter 2: bring hope to children, families and communities through compassionate service. Includes a free Bible quiz and family mission.",alternates:{canonical:"/comics/faith-compassion-love"},openGraph:{images:[art]}};
+export const metadata: Metadata={title:"Faith, Compassion & Love in Action | Voice of Jesus Ministry",description:"Chapter 2: bring hope to children, families and communities through compassionate service. Includes a free Bible quiz and family mission.",alternates:{canonical:"/comics/faith-compassion-love"},openGraph:{images:[{url:"/media/Team/comic-2-love-in-action-share.jpg",width:1200,height:1200,alt:"Ministry comic: faith, compassion, and love in action"}]}};
 export default function LoveInAction(){return <div className="container page narrow">
 <Link href="/comics">← All comics</Link>
 <p className="eyebrow">FAITH IN ACTION · CHAPTER 2</p>

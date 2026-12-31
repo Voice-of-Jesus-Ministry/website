@@ -97,3 +97,20 @@ test("every page has a share picture", () => {
     if (/openGraph:/.test(source)) assert.match(source, /images:/, entry);
   }
 });
+
+test("portraits, gallery previews, and comic share pictures stay light", () => {
+  const files = [...read("../lib/ministry-team.ts").matchAll(/image: "([^"]+)"/g)].map((match) => match[1]);
+  for (const photo of JSON.parse(read("../content/gallery.json"))) if (photo.preview) files.push(photo.preview);
+  for (const page of ["responsibility-faithfulness-in-action", "faith-compassion-love"]) {
+    files.push(read(`../app/comics/${page}/page.tsx`).match(/images:\[\{url:"([^"]+)"/)![1]);
+  }
+  assert.equal(files.length, 9);
+  for (const file of files) {
+    assert.ok(statSync(new URL("../public" + file, import.meta.url)).size < 600_000, file);
+  }
+});
+
+test("visitors who reach a missing page get links back into the site", () => {
+  const page = read("../app/not-found.tsx");
+  for (const href of ["/", "/bible-study", "/prayer"]) assert.ok(page.includes(`href="${href}"`), href);
+});

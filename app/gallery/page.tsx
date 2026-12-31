@@ -33,7 +33,7 @@ export default function Gallery() {
               {photos.filter((photo) => photo.category === group).map((photo) => (
                 <figure key={photo.id}>
                   <a href={publicAssetSrc(photo.src)} target="_blank" rel="noopener noreferrer" aria-label={`View full photo: ${photo.title}`}>
-                    <MissionPhoto src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />
+                    <MissionPhoto src={photo.src} preview={photo.preview} alt={photo.alt} width={photo.width} height={photo.height} />
                   </a>
                   <figcaption>
                     <h4>{photo.title}</h4>

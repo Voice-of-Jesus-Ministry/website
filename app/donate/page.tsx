@@ -104,7 +104,7 @@ export default function Donate() {
         <p className="eyebrow">ONGOING OUTREACH</p>
         <h2 id="outreach-heading">Share hope and clean water</h2>
         <p className="outreach-intro">
-          Thank you for your prayers and support this Christmas season. The work goes on through the year,
+          Thank you for your prayers and support. The work goes on through the year,
           and your gift helps support:
         </p>
         <ul>
