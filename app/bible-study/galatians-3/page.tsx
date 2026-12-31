@@ -154,7 +154,8 @@ export default function GalatiansThreeStudy() {
           <strong>Continue learning</strong>
           <p>
             Start with <Link href="/bible-study/galatians-1-2">Galatians 1–2</Link> if you missed
-            the background. Our online Bible study meets Thursdays at 8 pm Eastern.
+            the background. Continue with <Link href="/bible-study/galatians-4-6">Galatians 4–6</Link>.
+            Our online Bible study meets Thursdays at 8 pm Eastern.
             Browse <Link href="/bible-study">all Bible studies</Link> or
             <a href="https://www.youtube.com/@VoiceofJesusMinistry"> watch ministry teaching videos</a>.
           </p>
