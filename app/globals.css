@@ -1135,3 +1135,5 @@ body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
 @media (max-width: 620px) {
   .comic-cover { float: none; display: block; width: 100%; margin: 0 0 18px; }
 }
+.feature-card:has(.comic-cover) { display: flow-root; margin-bottom: 22px; }
+.site-footer > span { flex: none; }
