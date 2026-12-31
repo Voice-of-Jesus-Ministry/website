@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FacebookReel } from "../../components/FacebookReel";
 import { lessonVideo, youtubeChannel, youtubeVideos } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
@@ -21,6 +22,8 @@ export default function VideosPage() {
       <p className="lede">
         Bible study recordings, mission videos, and lessons from Voice of Jesus Ministry.
       </p>
+
+      <FacebookReel />
 
       <section aria-labelledby="youtube-heading">
         <h2 id="youtube-heading">{youtubeChannel.name}</h2>
