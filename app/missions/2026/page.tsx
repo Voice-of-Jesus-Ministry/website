@@ -22,14 +22,14 @@ export default function Mission2026() {
   <section className="mission-letter prose" aria-labelledby="mission-thanks"><h2 id="mission-thanks">Dear ministry family and friends,</h2>
    <p>Grace and peace to you in the name of our Lord Jesus Christ. As we look back on the journey of Mission 2026, our hearts overflow with gratitude for your prayers, encouragement, and faithful partnership.</p>
    <p>Your shared heart for the Gospel helps us reach remote coastal communities with the light of Christ. Please take a moment to explore this gallery and celebrate the joy, nourishment, and fellowship your generosity has made possible. We are blessed to walk this path of faith together.</p>
-   <p>Because of your prayers, generosity, and faith, we have reached <strong>45 students and served over 100 meals so far in 2026</strong>. Your partnership supports faith-based community outreach dedicated to serving and sustaining an isolated coastal settlement.</p>
+   <p>Because of your prayers, generosity, and faith, we have reached <strong>45 students and served over 100 meals in 2026</strong>. Your partnership supports faith-based community outreach dedicated to serving and sustaining an isolated coastal settlement.</p>
   </section>
   <section className="mission-support" aria-labelledby="support-heading"><p className="eyebrow">SUPPORT OUR VILLAGE OPERATIONS</p><h2 id="support-heading">Strengthening the lifelines of community.</h2>
    <p>Under Pastor Allen's leadership, the ministry is working to sustain coastal operations, strengthen community resilience, and expand outreach. The shelters where children gather provide a foundation for nourishment, youth summer camps, Bible teaching, and fellowship.</p>
    <div className="mission-priorities"><div><h3>Safe water</h3><p>A dependable water supply for daily community needs.</p></div><div><h3>Classroom solar power</h3><p>Reliable power to support teaching and learning.</p></div><div><h3>A lifeline boat motor</h3><p>A robust marine engine to maintain essential transportation and support community safety.</p></div></div>
    <p>These are ongoing needs. Thank you for being the hands and feet of Jesus with us.</p>
-   <Link className="donation-action" href="/donate#christmas-fundraiser">See ways to give</Link>
-   <p className="quiet">See the Christmas fundraiser and other ways to give directly to Voice of Jesus Ministry.</p>
+   <Link className="donation-action" href="/donate#ways-to-give">See ways to give</Link>
+   <p className="quiet">See the ways to give directly to Voice of Jesus Ministry.</p>
   </section>
   <section id="mission-gallery" className="mission-gallery" aria-labelledby="gallery-heading"><p className="eyebrow">MISSION 2026 PHOTO GALLERY</p><h2 id="gallery-heading">The people. The journey. The fellowship.</h2>
    {groups.map(group => <section key={group} className="mission-album" aria-label={group}><h3>{group}</h3><div className="mission-photo-grid">

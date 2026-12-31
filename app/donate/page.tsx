@@ -7,7 +7,7 @@ import { missionImpact } from "../../lib/ministry-public";
 
 export const metadata: Metadata = {
   title: "Donate & Support Our Outreach | Voice of Jesus Ministry",
-  description: "Support the ministry’s Bible study and community outreach. Explore giving options and current campaigns.",
+  description: "Support the ministry’s Bible study and community outreach. Give once or monthly toward Bible study, clean water, and practical care.",
   alternates: { canonical: "/donate" },
 };
 
@@ -57,8 +57,6 @@ const gifts: GiftOption[] = [
   },
 ];
 
-const christmasCheckout = donationLink("https://buy.stripe.com/00waEWeIAbQkfcrg0I48002");
-
 export default function Donate() {
   // Only tiers with a configured, validated Stripe link are shown. Unset tiers stay hidden
   // until their STRIPE_DONATION_LINK_* variable is added in Vercel and the site is redeployed.
@@ -102,26 +100,25 @@ export default function Donate() {
         </section>
       )}
 
-      <section className="feature-card donation-feature christmas-feature" id="christmas-fundraiser" aria-labelledby="christmas-heading">
-        <p className="eyebrow">CHRISTMAS 2026</p>
-        <h2 id="christmas-heading">Share hope and clean water this Christmas</h2>
-        <p className="christmas-intro">
-          Join Voice of Jesus Ministry in sharing God’s love with our neighbors this Christmas.
-          Your gift helps support:
+      <section className="feature-card donation-feature outreach-feature" id="outreach-fundraiser" aria-labelledby="outreach-heading">
+        <p className="eyebrow">ONGOING OUTREACH</p>
+        <h2 id="outreach-heading">Share hope and clean water</h2>
+        <p className="outreach-intro">
+          Thank you for your prayers and support this Christmas season. The work goes on through the year,
+          and your gift helps support:
         </p>
         <ul>
-          <li><strong>Community Christmas Party:</strong> food, fellowship, and gifts for local families.</li>
           <li><strong>Water Treatment Center:</strong> filtration supplies, equipment, and maintenance to help provide clean drinking water.</li>
           <li><strong>Weekly Bible Study:</strong> study materials and outreach for our Thursday gatherings at 8 p.m. Eastern with Pastor Allen and Sister Lea.</li>
         </ul>
-        <p>Give what you can, or share this fundraiser with friends and family. Thank you for your prayers and support.</p>
+        <p>Give what you can, or share this page with friends and family.</p>
         <a className="donation-action" href="https://www.paypal.com/ncp/payment/PLB-FP3CMEY565P6">
           Donate $5 with PayPal
         </a>
-        {christmasCheckout && (
-          <p><a className="text-link" href={christmasCheckout}>Choose a different gift amount on Stripe →</a></p>
+        {options.length > 0 && (
+          <p><a className="text-link" href="#ways-to-give">Choose a different gift amount on Stripe ↑</a></p>
         )}
-        <p className="quiet christmas-checkout-note">
+        <p className="quiet outreach-checkout-note">
           PayPal gifts are $5 each. Change the quantity for a larger gift, and review your total before confirming.
         </p>
         <p><a className="text-link" href="#impact-heading">See what your support has helped make possible ↓</a></p>
@@ -135,7 +132,7 @@ export default function Donate() {
         </p>
         <ul>
           <li><strong>{missionImpact.studentsReached} students</strong> reached</li>
-          <li><strong>{missionImpact.mealsServed} meals</strong> served so far in {missionImpact.year}</li>
+          <li><strong>{missionImpact.mealsServed} meals</strong> served in {missionImpact.year}</li>
         </ul>
         <p>That same update names work still underway:</p>
         <ul>

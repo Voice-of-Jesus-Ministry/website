@@ -31,6 +31,7 @@ const pages = [
   "/bible-study/the-heart-of-biblical-justice-and-mercy",
   "/bible-study/seven-stars",
   "/arcade",
+  "/matrix/index.html",
   "/arcade/bible-quiz",
   "/arcade/scripture-trail",
   "/arcade/star-match",

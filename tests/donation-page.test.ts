@@ -48,23 +48,28 @@ test("About and Donate use the same separately verified tax status", () => {
   }
 });
 
-test("the Christmas homepage action reaches PayPal and a validated Stripe alternative", () => {
+test("Bible study pages follow the same tax status setting", () => {
+  for (const file of ["../app/bible-study/page.tsx", "../app/bible-study/rich-man-and-lazarus/page.tsx"]) {
+    assert.match(read(file), /<MinistryTaxStatus \/>/, file);
+    assert.doesNotMatch(read(file), /received (notice of )?tax-exempt approval/, file);
+  }
+});
+
+test("the outreach section stays current and offers PayPal and the main Stripe options", () => {
   const home = read("../public/ministry-home.html");
   assert.match(home, /href="\/donate">Donate/);
   assert.equal([...home.matchAll(/href="\/donate(?:#[^"]*)?"/g)].length, 1);
   assert.match(home, /href="\/bible-study\/schedule"/);
-  assert.match(source, /id="christmas-fundraiser" aria-labelledby="christmas-heading"/);
+  assert.match(source, /id="outreach-fundraiser" aria-labelledby="outreach-heading"/);
   assert.match(source, /id="ways-to-give"/);
-  const checkout = source.match(/const christmasCheckout = donationLink\("([^"]+)"\)/)?.[1];
-  assert.ok(checkout);
-  assert.equal(donationLink(checkout), checkout);
-  assert.match(source, /href=\{christmasCheckout\}/);
+  assert.match(source, /href="#ways-to-give"/);
+  assert.doesNotMatch(source, /CHRISTMAS 2026|this fundraiser|so far in/);
   assert.match(source, /href="https:\/\/www\.paypal\.com\/ncp\/payment\/PLB-FP3CMEY565P6">\s*Donate \$5 with PayPal/);
   assert.match(source, /PayPal gifts are \$5 each/);
   assert.match(source, /Choose a different gift amount on Stripe/);
   assert.match(source, /href="#impact-heading"/);
   const mission = read("../app/missions/2026/page.tsx");
-  assert.match(mission, /href="\/donate#christmas-fundraiser"/);
+  assert.match(mission, /href="\/donate#ways-to-give"/);
   assert.doesNotMatch(mission, /gofundme|gofund\.me/i);
   assert.match(source, /STRIPE_DONATION_LINK_CUSTOM_ONETIME/);
 });

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MinistryTaxStatus } from "../../../components/MinistryTaxStatus";
 
 export const metadata: Metadata = {
   title: "The Rich Man and Lazarus | Voice of Jesus Ministry",
@@ -55,8 +56,9 @@ export default function RichManAndLazarus() {
         <p>The rich man’s tragedy is not that he was wealthy. It is that he never used his wealth to love anyone. His torment was not inevitable. It was preventable. It was the result of a lifetime of small refusals.</p>
         <p>The parable calls us to live differently: to notice, to care, to act, to share, to build systems of generosity, and to make compassion automatic, not optional. Because in Jesus’ teaching, the measure of a life is not wealth but mercy.</p>
         <aside className="notice">
-          <h2>Our tax-exempt approval</h2>
-          <p>We are grateful to announce that Voice of Jesus Ministry Inc. has received tax-exempt approval. Thank you for supporting our Bible studies, education, and community outreach.</p>
+          <h2>Our tax-exempt status</h2>
+          <MinistryTaxStatus />
+          <p>Thank you for supporting our Bible studies, education, and community outreach.</p>
           <p>Keep your donation receipt or bank record showing the organization’s name, the date, and the amount. For a gift of $250 or more, request a written acknowledgment that states whether you received goods or services in return. Obtain it before filing your return or the filing deadline, including extensions, whichever comes first.</p>
           <p>Eligibility and deduction limits depend on your circumstances and the tax year. Consult a tax professional and review the <a href="https://www.irs.gov/taxtopics/tc506">IRS guidance on charitable contributions</a>.</p>
           <p><a href="mailto:contact@voiceofjesusministry.net?subject=Donation%20acknowledgment">Request a donation acknowledgment</a> · <Link href="/donate">Support the ministry</Link></p>

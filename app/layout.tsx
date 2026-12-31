@@ -5,6 +5,7 @@ import "./globals.css";
 import Link from "next/link";
 import { ProgressProvider } from "../components/ProgressProvider";
 import { MobileNav } from "../components/MobileNav";
+import { shareImage } from "../lib/ministry-public";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.voiceofjesusministry.net"),
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
     "Prayer",
     "Discipleship",
   ],
+  // Title and description come from each page; pages that set their own openGraph add shareImage themselves.
+  openGraph: { type: "website", siteName: "Voice of Jesus Ministry", locale: "en_US", images: [shareImage] },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/ministry-media/ministry-mark-144.png", apple: "/icon.png" },
 };
 

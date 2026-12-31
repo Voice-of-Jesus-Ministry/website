@@ -30,8 +30,7 @@ export default function Privacy() {
         WhatsApp, or GitHub opens that service, which has its own privacy practices. The Videos page embeds
         selected ministry videos using YouTube’s privacy-enhanced mode
         (youtube-nocookie.com): YouTube does not set cookies until you press play,
-        and playing a video is subject to Google’s privacy policy. The hosting service may
-        process ordinary request information, such as IP addresses and access
+        and playing a video is subject to Google’s privacy policy. The home page loads its fonts from Google Fonts, so your browser sends Google an ordinary request that includes your IP address. The hosting service may process ordinary request information, such as IP addresses and access
         logs.
       </p>
       <h2>Visitor analytics</h2>

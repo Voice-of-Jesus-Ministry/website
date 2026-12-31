@@ -342,20 +342,20 @@ nav a:hover,
   border-color: #9a834a;
   background: #17150f;
 }
-#christmas-fundraiser,
+#outreach-fundraiser,
 #impact-heading,
 #ways-to-give {
   scroll-margin-top: 6rem;
 }
-.feature-card.christmas-feature {
+.feature-card.outreach-feature {
   padding: clamp(18px, 5vw, 36px);
   background: #171715;
 }
-.christmas-intro {
+.outreach-intro {
   max-width: 58ch;
   font-size: 1.1rem;
 }
-.christmas-checkout-note {
+.outreach-checkout-note {
   margin-top: .75rem;
 }
 .donation-action {

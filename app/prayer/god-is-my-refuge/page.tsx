@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "../../../lib/ministry-public";
 import Link from "next/link";
 import styles from "./prayer.module.css";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "God Is My Refuge | A Prayer for Courage | Voice of Jesus Ministry",
   description: "A prayer for courage, peace, and trust in God's promises. God is our refuge and strength.",
   openGraph: {
+    images: [shareImage],
     title: "God Is My Refuge: A Prayer for Courage",
     description: "When I am afraid or overwhelmed, I will remember Your promises and run to You.",
     type: "article",
