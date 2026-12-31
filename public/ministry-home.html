@@ -158,6 +158,8 @@
   .hero-copy{min-width:0}
   .hero-media{margin:0;min-width:0}
   .hero-media img{width:100%;height:auto;border-radius:14px}
+  .study-notice{margin:0 0 24px;padding:16px 20px;background:#202020;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.5}
+  .study-notice[hidden]{display:none}
   .hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.6;max-width:56ch;color:#e8e6e0}
   .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
   .hero-actions a{display:inline-flex;align-items:center;min-height:48px}
@@ -318,6 +320,8 @@
 
 <header class="hero" id="top">
   <div class="wrap hero-content">
+    <p class="study-notice" id="study-notice" role="status" data-until="2027-01-01T05:00:00Z" hidden>No Bible study tonight, December 31. We meet again Thursday, January 7, at 8 PM Eastern.</p>
+    <script>(function(){var n=document.getElementById("study-notice"),c=function(){n.hidden=!(Date.now()<Date.parse(n.dataset.until))};c();setInterval(c,60000)})()</script>
     <h1>Voice of Jesus Ministry</h1>
     <div class="hero-layout">
       <div class="hero-copy">

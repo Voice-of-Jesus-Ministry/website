@@ -1137,3 +1137,4 @@ body:has(a[href="#start-here"]) nav a[href^="#"] { border-color:#756a52; }
 }
 .feature-card:has(.comic-cover) { display: flow-root; margin-bottom: 22px; }
 .site-footer > span { flex: none; }
+.study-notice { margin: 20px 0; font-size: 1.05rem; font-weight: 700; border-left-color: #e8c77e; }
