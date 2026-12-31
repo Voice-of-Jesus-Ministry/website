@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MinistryTaxStatus } from "../../components/MinistryTaxStatus";
 import { originalStudyGuides } from "../../lib/bible-study-guides";
 import styles from "./study-hub.module.css";
 
@@ -76,7 +77,8 @@ export default function BibleStudy() {
       </header>
       <aside className="notice" aria-labelledby="ministry-announcement">
         <h2 id="ministry-announcement">A joyful announcement</h2>
-        <p>Voice of Jesus Ministry has received notice of tax-exempt approval. Thank you for helping us share God&apos;s Word and support education and community outreach.</p>
+        <MinistryTaxStatus />
+        <p>Thank you for helping us share God&apos;s Word and support education and community outreach.</p>
         <p>Keep your donation receipt for your records. To request an acknowledgment or the ministry&apos;s current tax-exemption documentation, visit our donation page. Deductibility depends on applicable law and your circumstances.</p>
         <Link className="text-link" href="/donate">Support the ministry and learn about donation acknowledgments →</Link>
       </aside>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "../../lib/ministry-public";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   description: "Explore free Bible studies, prayer, and Scripture-based learning with Voice of Jesus Ministry. Join our Thursday 8 pm Eastern Bible study or learn at your own pace.",
   alternates: { canonical: "/resources" },
   openGraph: {
+    images: [shareImage],
     title: "Voice of Jesus Ministry | Bible Study, Prayer & Discipleship",
     description: "Read, reflect, and grow in faith with free Bible studies and Christian resources.",
     type: "website",

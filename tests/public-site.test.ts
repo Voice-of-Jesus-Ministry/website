@@ -88,3 +88,12 @@ test("every image and media file named in site code exists", () => {
   }
   assert.deepEqual(missing, []);
 });
+
+test("every page has a share picture", () => {
+  assert.match(read("../app/layout.tsx"), /images: \[shareImage\]/);
+  for (const entry of readdirSync(new URL("../app", import.meta.url), { recursive: true, encoding: "utf8" })) {
+    if (!entry.endsWith("page.tsx")) continue;
+    const source = read(`../app/${entry}`);
+    if (/openGraph:/.test(source)) assert.match(source, /images:/, entry);
+  }
+});

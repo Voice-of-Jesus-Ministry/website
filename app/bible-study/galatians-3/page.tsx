@@ -1,3 +1,4 @@
+import { shareImage } from "../../../lib/ministry-public";
 import BibleStudyGame from "../../../components/BibleStudyGame";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     "Study Galatians 3 verse by verse: Abraham's faith, the purpose of the law, God's promise, and our identity in Christ. Includes questions, prayer, and a 5-day reading plan.",
   alternates: { canonical: "/bible-study/galatians-3" },
   openGraph: {
+    images: [shareImage],
     title: "Galatians 3 Bible Study: Faith, Promise, and Belonging",
     description: "A guided Galatians 3 study with Scripture, practical application, discussion questions, and prayer.",
     type: "article",

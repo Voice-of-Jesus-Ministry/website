@@ -1,5 +1,13 @@
 export const siteUrl = "https://www.voiceofjesusministry.net";
 
+/** Picture shown when a page is shared on Facebook, Messenger, or WhatsApp. */
+export const shareImage = {
+  url: "/ministry-media/outreach-hero-1600.webp",
+  width: 1600,
+  height: 1200,
+  alt: "Children sharing a meal during a Voice of Jesus Ministry feeding outreach in Iloilo",
+} as const;
+
 export const weeklyBibleStudy = {
   name: "Weekly Bible Study",
   day: "Thursday",
