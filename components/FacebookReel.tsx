@@ -19,7 +19,7 @@ export function FacebookReel() {
         {loaded ? (
           <div className="video-frame" style={{ aspectRatio: "9 / 16" }}>
             <iframe
-              title="Ministry Facebook reel"
+              title="Facebook reel by Gabe Poirot"
               src={playerUrl.toString()}
               allow="encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
@@ -35,6 +35,7 @@ export function FacebookReel() {
           </div>
         )}
         <figcaption>
+          <strong>Gabe Poirot · Facebook</strong>
           <a className="text-link" href={reelUrl}>Watch on Facebook ↗</a>
           <small>If the embedded player is unavailable, use this link.</small>
         </figcaption>
