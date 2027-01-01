@@ -1,6 +1,23 @@
 type Match = readonly [reference: string, clue: string];
 type Question = readonly [prompt: string, choices: readonly [string, string, string], answer: 0 | 1 | 2, explanation: string];
-type StudyGame = { matches: readonly Match[]; quiz: readonly Question[] };
+export type StudyGame = { matches: readonly Match[]; quiz: readonly Question[]; passPercent?: number };
+
+export function quizScorePercent(score: number, total: number) {
+  return total === 0 ? 0 : Math.round((score / total) * 100);
+}
+
+export function quizMeetsPassThreshold(score: number, total: number, passPercent: number) {
+  return total > 0 && score * 100 >= passPercent * total;
+}
+
+export function quizResultMessage(score: number, total: number, passPercent?: number) {
+  if (passPercent == null) return `Quiz complete: ${score} of ${total} correct.`;
+  const percent = quizScorePercent(score, total);
+  if (quizMeetsPassThreshold(score, total, passPercent)) {
+    return `You passed! ${score} of ${total} correct (${percent}%).`;
+  }
+  return `${score} of ${total} correct (${percent}%). You need ${passPercent}% to pass. Review the references and try again.`;
+}
 
 export const studyGames = {
   'becoming-a-neighbor': {
@@ -57,9 +74,17 @@ export const studyGames = {
       ['Galatians 5:22–23', 'Paul lists love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, and temperance as the fruit of the Spirit.'],
       ['Galatians 6:2', 'Believers are told to carry one another\'s burdens and so fulfill the law of Christ.'],
     ],
+    passPercent: 70,
     quiz: [
       ['What does Paul say God sent into believers\' hearts in Galatians 4:6?', ['A list of new rules', 'The Spirit of his Son, crying, “Abba, Father”', 'A reminder of their former bondage'], 1, 'Galatians 4:6 says that because believers are sons, God sent the Spirit of his Son into their hearts, crying, “Abba, Father.”'],
+      ['What does Galatians 4:7 say a believer is?', ['Still a servant under guardians', 'No more a servant, but a son, and an heir of God through Christ', 'A stranger who must earn adoption'], 1, 'Galatians 4:7 says, “Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ.”'],
+      ['According to Galatians 4:28, whose children are believers?', ['Children of the bondwoman', 'Children of promise, as Isaac was', 'Children who must first keep the whole law'], 1, 'Galatians 4:28 says, “Now we, brethren, as Isaac was, are the children of promise.”'],
+      ['What does Paul urge believers to do in Galatians 5:1?', ['Return to the yoke of bondage', 'Stand fast in the liberty wherewith Christ hath made us free', 'Seek a new religious marker'], 1, 'Galatians 5:1 says, “Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.”'],
       ['According to Galatians 5:13, how should believers use their liberty?', ['As an occasion to the flesh', 'To judge those who are weaker', 'To serve one another by love'], 2, 'Galatians 5:13 says believers were called to liberty, but should not use it as an occasion to the flesh; instead, by love they should serve one another.'],
+      ['How does Galatians 5:14 say all the law is fulfilled?', ['By circumcision', 'Thou shalt love thy neighbour as thyself', 'By avoiding every Gentile custom'], 1, 'Galatians 5:14 says, “For all the law is fulfilled in one word, even in this; Thou shalt love thy neighbour as thyself.”'],
+      ['What does Paul tell believers to do in Galatians 5:16?', ['Walk in the Spirit', 'Fulfil the lust of the flesh', 'Wait until the law is abolished'], 0, 'Galatians 5:16 says, “This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.”'],
+      ['What does Galatians 6:2 tell believers to do?', ['Bear ye one another\'s burdens', 'Ignore those who are struggling', 'Boast in outward marks'], 0, 'Galatians 6:2 says, “Bear ye one another\'s burdens, and so fulfil the law of Christ.”'],
+      ['What does Galatians 6:7 teach about sowing?', ['God overlooks what a person sows', 'Whatsoever a man soweth, that shall he also reap', 'Sowing has no connection to reaping'], 1, 'Galatians 6:7 says, “Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.”'],
       ['What does Paul say matters in Galatians 6:15?', ['Being circumcised', 'A new creature', 'Being uncircumcised'], 1, 'Galatians 6:15 says that in Christ Jesus neither circumcision nor uncircumcision avails anything, but a new creature.'],
     ],
   },

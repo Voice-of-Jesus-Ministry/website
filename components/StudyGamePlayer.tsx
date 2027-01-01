@@ -1,13 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { studyGames } from "../lib/bible-study-games";
+import { quizResultMessage, type StudyGame } from "../lib/bible-study-games";
 import styles from "./StudyGamePlayer.module.css";
 
-type Game = (typeof studyGames)[keyof typeof studyGames];
-
-export default function StudyGamePlayer({ game }: { game: Game }) {
-  const { matches, quiz } = game;
+export default function StudyGamePlayer({ game }: { game: StudyGame }) {
+  const { matches, quiz, passPercent } = game;
   const [matched, setMatched] = useState(0);
   const [matchMessage, setMatchMessage] = useState("");
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -71,7 +69,10 @@ export default function StudyGamePlayer({ game }: { game: Game }) {
           result.current?.focus();
         }}>
           <h3 id="study-quiz-title">Lesson quiz</h3>
-          <p>Choose one answer per question, then check your score and review the references.</p>
+          <p>
+            Choose one answer per question, then check your score and review the references.
+            {passPercent != null ? ` Score ${passPercent}% or higher to pass.` : ""}
+          </p>
           {quiz.map(([prompt, choices, correct, explanation], index) => (
             <fieldset key={prompt} className={styles.question} disabled={finished}>
               <legend>{index + 1}. {prompt}</legend>
@@ -88,8 +89,8 @@ export default function StudyGamePlayer({ game }: { game: Game }) {
               </p>}
             </fieldset>
           ))}
-          <p ref={result} tabIndex={-1} role="status">
-            {finished ? `Quiz complete: ${score} of ${quiz.length} correct.` : `${Object.keys(answers).length} of ${quiz.length} answered.`}
+          <p ref={result} tabIndex={-1} role="status" aria-live="polite">
+            {finished ? quizResultMessage(score, quiz.length, passPercent) : `${Object.keys(answers).length} of ${quiz.length} answered.`}
           </p>
           {finished ? (
             <button type="button" className="button" onClick={() => {
