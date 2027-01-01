@@ -17,6 +17,7 @@ const pages = [
   "/bible-study/schedule",
   "/videos",
   "/bible-study/rich-man-and-lazarus",
+  "/bible-study/pressing-forward",
   "/bible-study/becoming-a-neighbor",
   "/bible-study/listening-that-leads-to-action",
   "/bible-study/living-according-to-gods-word",

@@ -50,6 +50,18 @@ export function quizResultMessage(score: number, total: number, passPercent?: nu
 }
 
 export const studyGames = {
+  'pressing-forward': {
+    matches: [
+      ['Philippians 3:12', 'Paul says he has not arrived, and presses on because Christ took hold of him.'],
+      ['Philippians 3:13–14', 'Paul leaves what is behind and stretches toward the goal ahead.'],
+      ['Philippians 3:15–16', 'Believers are asked to live up to what they have already learned.'],
+    ],
+    quiz: [
+      ['What does Paul say about himself in Philippians 3:12?', ['He has already reached the goal', 'He has not yet arrived, but he presses on', 'He has decided to stop running'], 1, 'In Philippians 3:12, Paul says he has not already obtained the goal, yet he presses on.'],
+      ['Why does Paul keep pressing on?', ['Christ Jesus has taken hold of him', 'He wants to outrun other believers', 'He hopes to win back his old achievements'], 0, 'Philippians 3:12 says Paul presses on to take hold of that for which Christ Jesus took hold of him.'],
+      ['What does Paul ask believers to do in Philippians 3:16?', ['Wait until they understand everything', 'Start over with a new teaching', 'Live by what they have already attained'], 2, 'Philippians 3:16 calls believers to keep walking by what they have already attained.'],
+    ],
+  },
   'becoming-a-neighbor': {
     matches: [
       ['Luke 10:25–29', 'A question about eternal life leads to a question about who counts as a neighbor.'],
