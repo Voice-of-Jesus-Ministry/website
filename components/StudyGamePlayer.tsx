@@ -1,14 +1,34 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { quizMeetsPassThreshold, quizResultMessage, type StudyGame } from "../lib/bible-study-games";
+import { quizMeetsPassThreshold, quizResultMessage, type StudyGame, type StudyGameId } from "../lib/bible-study-games";
+import { lessonRewardUnlocked, type StudyBonusConfig } from "../lib/study-certificate";
+import { bonusForLesson, certificateForLesson } from "../lib/study-rewards";
 import StudyPractice, { type StudyMode } from "./StudyPractice";
 import StudyCertificate from "./StudyCertificate";
 import FruitSortGame from "./FruitSortGame";
+import BonusActivity from "./BonusActivity";
 import styles from "./StudyGamePlayer.module.css";
 
-export default function StudyGamePlayer({ game }: { game: StudyGame }) {
+function BonusGame({ bonus, unlocked }: { bonus: StudyBonusConfig; unlocked: boolean }) {
+  switch (bonus.id) {
+    case "fruit-sort":
+      return (
+        <BonusActivity unlocked={unlocked} title={bonus.title} lockedMessage={bonus.lockedMessage}>
+          <FruitSortGame unlocked={unlocked} />
+        </BonusActivity>
+      );
+    default: {
+      const exhaustive: never = bonus.id;
+      return exhaustive;
+    }
+  }
+}
+
+export default function StudyGamePlayer({ game, lesson }: { game: StudyGame; lesson: StudyGameId }) {
   const { matches, quiz, passPercent, studyPractice } = game;
+  const certificate = certificateForLesson(lesson);
+  const bonus = bonusForLesson(lesson);
   const [matched, setMatched] = useState(0);
   const [matchMessage, setMatchMessage] = useState("");
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -20,6 +40,7 @@ export default function StudyGamePlayer({ game }: { game: StudyGame }) {
   const clue = matches[matched];
   const score = quiz.filter(([, , answer], index) => answers[index] === answer).length;
   const passed = passPercent == null || quizMeetsPassThreshold(score, quiz.length, passPercent);
+  const rewardsUnlocked = lessonRewardUnlocked(finished, score, quiz.length, passPercent);
 
   function retryQuiz() {
     setAnswers({});
@@ -165,8 +186,16 @@ export default function StudyGamePlayer({ game }: { game: StudyGame }) {
           }}
         />
       )}
-      {studyPractice && finished && passed && <StudyCertificate score={score} total={quiz.length} />}
-      {studyPractice && <FruitSortGame unlocked={finished && passed} />}
+      {certificate && rewardsUnlocked && (
+        <StudyCertificate
+          lessonTitle={certificate.lessonTitle}
+          fileStem={certificate.fileStem}
+          score={score}
+          total={quiz.length}
+          verse={certificate.verse}
+        />
+      )}
+      {bonus && <BonusGame bonus={bonus} unlocked={rewardsUnlocked} />}
     </section>
   );
 }

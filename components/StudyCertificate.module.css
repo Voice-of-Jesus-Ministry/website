@@ -2,6 +2,10 @@
   margin-top: 2rem;
 }
 
+.privacy {
+  margin: 0.4rem 0 0.8rem;
+}
+
 .nameField {
   display: grid;
   gap: 0.4rem;
@@ -9,13 +13,45 @@
   max-width: 28rem;
 }
 
-.nameField input {
+.nameField input,
+.paperField input {
   min-height: 2.75rem;
+}
+
+.nameField input {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--line, #2e2b26);
   border-radius: 8px;
   background: #1a1a1a;
   color: inherit;
+}
+
+.nameField input:focus-visible,
+.paperField input:focus-visible {
+  outline: 3px solid #98752b;
+  outline-offset: 3px;
+}
+
+.paperField {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line, #2e2b26);
+  max-width: 28rem;
+}
+
+.paperField legend {
+  padding-inline: 0.3rem;
+  font-weight: 600;
+}
+
+.paperField label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
 }
 
 .certificate {
@@ -24,6 +60,7 @@
   border: 3px solid #d8b85d;
   border-radius: 12px;
   background: #111111;
+  color: #f2eee4;
   text-align: center;
 }
 
@@ -45,6 +82,12 @@
 .certificate blockquote {
   margin: 1rem auto 0;
   max-width: 36rem;
+  color: #f2eee4;
+}
+
+.certificate footer {
+  margin-top: 0.5rem;
+  color: #d8b85d;
 }
 
 .actions {
@@ -67,9 +110,39 @@
     position: absolute;
     inset: 0;
     width: 100%;
+    min-height: 0;
     border-color: #8a6d2f;
     background: white;
     color: #1a1408;
+    box-shadow: none;
+  }
+
+  :global(body.printing-certificate) .ministry,
+  :global(body.printing-certificate) .learner,
+  :global(body.printing-certificate) .certificate footer {
+    color: #6b5318;
+  }
+
+  :global(body.printing-certificate) .certificate blockquote {
+    color: #1a1408;
+  }
+
+  :global(body.printing-certificate[data-certificate-paper="letter"]) .letter {
+    page: letter-landscape;
+  }
+
+  :global(body.printing-certificate[data-certificate-paper="a4"]) .a4 {
+    page: a4-landscape;
+  }
+
+  @page letter-landscape {
+    size: letter landscape;
+    margin: 0.5in;
+  }
+
+  @page a4-landscape {
+    size: A4 landscape;
+    margin: 12mm;
   }
 
   @page {

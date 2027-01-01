@@ -1,4 +1,10 @@
-import { quizMeetsPassThreshold, quizScorePercent } from "./bible-study-games.ts";
+import {
+  certificateDisplayName,
+  certificateScoreLabel,
+  lessonRewardUnlocked,
+} from "./study-certificate.ts";
+
+export { certificateDisplayName, certificateScoreLabel };
 
 export const certificateVerse = {
   reference: "Galatians 6:9",
@@ -34,16 +40,7 @@ export const worksOfTheFlesh = [
 export type SortKind = "fruit" | "flesh";
 
 export function certificateUnlocked(finished: boolean, score: number, total: number, passPercent = 70) {
-  return finished && quizMeetsPassThreshold(score, total, passPercent);
-}
-
-export function certificateDisplayName(name: string) {
-  const trimmed = name.trim().replace(/\s+/g, " ");
-  return trimmed || "Faithful Student";
-}
-
-export function certificateScoreLabel(score: number, total: number) {
-  return `${score} of ${total}, ${quizScorePercent(score, total)}%`;
+  return lessonRewardUnlocked(finished, score, total, passPercent);
 }
 
 export function sortKindForWord(word: string): SortKind | null {
