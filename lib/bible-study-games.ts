@@ -1,6 +1,36 @@
 type Match = readonly [reference: string, clue: string];
-type Question = readonly [prompt: string, choices: readonly [string, string, string], answer: 0 | 1 | 2, explanation: string];
-export type StudyGame = { matches: readonly Match[]; quiz: readonly Question[]; passPercent?: number };
+export type Question = readonly [prompt: string, choices: readonly [string, string, string], answer: 0 | 1 | 2, explanation: string];
+export type StudyVerse = { reference: string; text: string };
+export type FillInBlank = {
+  reference: string;
+  before: string;
+  answer: string;
+  after: string;
+  choices: readonly [string, string, string];
+};
+export type StudyPractice = {
+  verses: readonly StudyVerse[];
+  fillIns: readonly FillInBlank[];
+};
+export type StudyGame = {
+  matches: readonly Match[];
+  quiz: readonly Question[];
+  passPercent?: number;
+  studyPractice?: StudyPractice;
+};
+
+export function missedQuizQuestions(quiz: readonly Question[], answers: Readonly<Record<number, number>>) {
+  return quiz.flatMap((question, index) => (
+    answers[index] === question[2]
+      ? []
+      : [{
+          index,
+          prompt: question[0],
+          correct: question[1][question[2]],
+          explanation: question[3],
+        }]
+  ));
+}
 
 export function quizScorePercent(score: number, total: number) {
   return total === 0 ? 0 : Math.round((score / total) * 100);
@@ -70,11 +100,76 @@ export const studyGames = {
   },
   'galatians-4-6': {
     matches: [
-      ['Galatians 4:4–7', 'God sent His Son to redeem those under the law, so that believers receive adoption and the Spirit cries “Abba, Father” in their hearts.'],
-      ['Galatians 5:22–23', 'Paul lists love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, and temperance as the fruit of the Spirit.'],
-      ['Galatians 6:2', 'Believers are told to carry one another\'s burdens and so fulfill the law of Christ.'],
+      ['Galatians 4:6', 'And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father.'],
+      ['Galatians 4:7', 'Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ.'],
+      ['Galatians 4:28', 'Now we, brethren, as Isaac was, are the children of promise.'],
+      ['Galatians 5:1', 'Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.'],
+      ['Galatians 5:13', 'For, brethren, ye have been called unto liberty; only use not liberty for an occasion to the flesh, but by love serve one another.'],
+      ['Galatians 5:14', 'For all the law is fulfilled in one word, even in this; Thou shalt love thy neighbour as thyself.'],
+      ['Galatians 5:16', 'This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.'],
+      ['Galatians 6:2', 'Bear ye one another\'s burdens, and so fulfil the law of Christ.'],
+      ['Galatians 6:7', 'Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.'],
+      ['Galatians 6:15', 'For in Christ Jesus neither circumcision availeth any thing, nor uncircumcision, but a new creature.'],
     ],
     passPercent: 70,
+    studyPractice: {
+      verses: [
+        { reference: 'Galatians 4:6', text: 'And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father.' },
+        { reference: 'Galatians 4:7', text: 'Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ.' },
+        { reference: 'Galatians 4:28', text: 'Now we, brethren, as Isaac was, are the children of promise.' },
+        { reference: 'Galatians 5:1', text: 'Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.' },
+        { reference: 'Galatians 5:13', text: 'For, brethren, ye have been called unto liberty; only use not liberty for an occasion to the flesh, but by love serve one another.' },
+        { reference: 'Galatians 5:14', text: 'For all the law is fulfilled in one word, even in this; Thou shalt love thy neighbour as thyself.' },
+        { reference: 'Galatians 5:16', text: 'This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.' },
+        { reference: 'Galatians 6:2', text: 'Bear ye one another\'s burdens, and so fulfil the law of Christ.' },
+        { reference: 'Galatians 6:7', text: 'Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.' },
+        { reference: 'Galatians 6:15', text: 'For in Christ Jesus neither circumcision availeth any thing, nor uncircumcision, but a new creature.' },
+      ],
+      fillIns: [
+        {
+          reference: 'Galatians 4:6',
+          before: 'And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, ',
+          answer: 'Abba',
+          after: ', Father.',
+          choices: ['Abba', 'Moses', 'Caesar'],
+        },
+        {
+          reference: 'Galatians 5:1',
+          before: 'Stand fast therefore in the ',
+          answer: 'liberty',
+          after: ' wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.',
+          choices: ['liberty', 'bondage', 'circumcision'],
+        },
+        {
+          reference: 'Galatians 5:16',
+          before: 'This I say then, Walk in the ',
+          answer: 'Spirit',
+          after: ', and ye shall not fulfil the lust of the flesh.',
+          choices: ['Spirit', 'flesh', 'law'],
+        },
+        {
+          reference: 'Galatians 5:22–23',
+          before: 'But the ',
+          answer: 'fruit',
+          after: ' of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.',
+          choices: ['fruit', 'works', 'gifts'],
+        },
+        {
+          reference: 'Galatians 6:2',
+          before: 'Bear ye one another\'s ',
+          answer: 'burdens',
+          after: ', and so fulfil the law of Christ.',
+          choices: ['burdens', 'crowns', 'wages'],
+        },
+        {
+          reference: 'Galatians 6:9',
+          before: 'And let us not be ',
+          answer: 'weary',
+          after: ' in well doing: for in due season we shall reap, if we faint not.',
+          choices: ['weary', 'proud', 'silent'],
+        },
+      ],
+    },
     quiz: [
       ['What does Paul say God sent into believers\' hearts in Galatians 4:6?', ['A list of new rules', 'The Spirit of his Son, crying, “Abba, Father”', 'A reminder of their former bondage'], 1, 'Galatians 4:6 says that because believers are sons, God sent the Spirit of his Son into their hearts, crying, “Abba, Father.”'],
       ['What does Galatians 4:7 say a believer is?', ['Still a servant under guardians', 'No more a servant, but a son, and an heir of God through Christ', 'A stranger who must earn adoption'], 1, 'Galatians 4:7 says, “Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ.”'],
