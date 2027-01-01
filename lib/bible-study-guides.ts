@@ -1,5 +1,5 @@
 export type StudyGuide = {
-  slug: "becoming-a-neighbor" | "listening-that-leads-to-action";
+  slug: "pressing-forward" | "becoming-a-neighbor" | "listening-that-leads-to-action";
   title: string;
   pathway: string;
   passage: string;
@@ -12,6 +12,47 @@ export type StudyGuide = {
   steps: readonly { title: string; text: string }[];
   prayer: string;
   nextStudy: { title: string; href: string };
+};
+
+export const newYearGuide: StudyGuide = {
+  slug: "pressing-forward",
+  title: "Pressing Forward: A New Year’s Day Study",
+  pathway: "New Year’s Day",
+  passage: "Philippians 3:12–16",
+  scriptureUrl: "https://www.biblegateway.com/passage/?search=Philippians%203%3A12-16&version=WEB",
+  summary: "Begin the year with Paul’s words about letting go of what is behind, reaching for what is ahead, and trusting the One who already holds us.",
+  readingPrompt: "Read Philippians 3:12–16 aloud, then read it again slowly. Mark what Paul admits about himself, and mark each word that shows him moving forward.",
+  context: "Paul writes to the church in Philippi while he is imprisoned (Philippians 1:12–14). Just before this passage he lists the achievements he once relied on, then says that knowing Christ is worth more than all of them (Philippians 3:4–8). In verses 12–16 he pictures a runner who has not finished yet and keeps going.",
+  sections: [
+    {
+      title: "Start with honesty",
+      reading: "Philippians 3:12",
+      text: "Paul says plainly that he has not arrived. He keeps going because Christ Jesus has already taken hold of him. Grace comes first, and his effort answers it. We can begin a new year the same way: honest about what is unfinished, and secure in the One who holds us.",
+    },
+    {
+      title: "Let go and reach ahead",
+      reading: "Philippians 3:13–14",
+      text: "Paul forgets what is behind and stretches toward what is ahead. He has just described his own past, so forgetting does not mean pretending it never happened. It means that old successes and old failures no longer set his direction. If last year left harm to repair or grief to carry, this verse does not ask you to hide it. It invites you to bring it with you to Christ and take the next step.",
+    },
+    {
+      title: "Keep walking, together",
+      reading: "Philippians 3:15–16",
+      text: "Paul now says “us.” He expects believers to see some things differently, trusts God to make things clear, and asks them to live up to what they have already learned. A new year does not need a brand new faith. It can begin with the next faithful step in the light we already have.",
+    },
+  ],
+  questions: [
+    "What does Paul admit about himself in verse 12? Why might that be good news on the first day of a year?",
+    "What comes first in verse 12: Paul taking hold, or Christ taking hold of Paul? How does that order change the way you make a resolution?",
+    "Which is harder for you to leave behind, a past success or a past failure? Share only what you are comfortable sharing.",
+    "What have you already learned from God that you want to keep living out this year? Who could walk alongside you?",
+  ],
+  steps: [
+    { title: "Look back with God", text: "Write down one thing from last year to thank God for and one thing to place in his hands. If you need to apologize or ask for help, choose a day to do it." },
+    { title: "Choose one thing", text: "Paul says, “one thing I do.” Pick one simple practice for January, such as reading a short passage each morning or praying for one person each day." },
+    { title: "Walk with someone", text: "Tell a friend or your study group what you chose. Agree to check in with each other before the end of the month." },
+  ],
+  prayer: "Lord Jesus, thank you for holding us through the year behind us. We give you what we finished, what we left undone, and what still hurts. Teach us to press on toward you, one faithful step at a time, and to help each other keep going. Amen.",
+  nextStudy: { title: "Becoming a Neighbor", href: "/bible-study/becoming-a-neighbor" },
 };
 
 export const neighborGuide: StudyGuide = {
@@ -96,4 +137,4 @@ export const listeningGuide: StudyGuide = {
   nextStudy: { title: "Responsibility: Faithfulness in Action", href: "/bible-study/responsibility" },
 };
 
-export const originalStudyGuides = [neighborGuide, listeningGuide] as const;
+export const originalStudyGuides = [newYearGuide, neighborGuide, listeningGuide] as const;

@@ -3,6 +3,14 @@ import { certificateVerse } from "./galatians-rewards.ts";
 import type { StudyBonusConfig, StudyCertificateConfig } from "./study-certificate.ts";
 
 export const studyCertificates: Partial<Record<StudyGameId, StudyCertificateConfig>> = {
+  "pressing-forward": {
+    lessonTitle: "Pressing Forward: A New Year's Day Study",
+    fileStem: "pressing-forward-certificate",
+    verse: {
+      reference: "Philippians 3:14",
+      text: "I press toward the mark for the prize of the high calling of God in Christ Jesus.",
+    },
+  },
   "becoming-a-neighbor": {
     lessonTitle: "Becoming a Neighbor",
     fileStem: "becoming-a-neighbor-certificate",

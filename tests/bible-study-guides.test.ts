@@ -16,7 +16,7 @@ const source = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 test("the original study guides include sourced readings, group discussion, practice and published routes", () => {
   const sitemap = source("app/sitemap.ts");
-  assert.deepEqual(originalStudyGuides.map((guide) => guide.passage), ["Luke 10:25–37", "James 1:19–27"]);
+  assert.deepEqual(originalStudyGuides.map((guide) => guide.passage), ["Philippians 3:12–16", "Luke 10:25–37", "James 1:19–27"]);
   assert.equal(new Set(originalStudyGuides.map((guide) => guide.slug)).size, originalStudyGuides.length);
   for (const guide of originalStudyGuides) {
     assert.equal(new URL(guide.scriptureUrl).protocol, "https:");
