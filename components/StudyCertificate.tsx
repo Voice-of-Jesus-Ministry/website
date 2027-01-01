@@ -1,11 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
+  certificateDateLabel,
   certificateDisplayName,
   certificateScoreLabel,
-  certificateVerse,
-} from "../lib/galatians-rewards";
+  readStoredCertificateName,
+  readStoredPaperSize,
+  storeCertificateName,
+  storePaperSize,
+  verseAttribution,
+  type CertificatePaperSize,
+  type CertificateVerse,
+} from "../lib/study-certificate";
 import styles from "./StudyCertificate.module.css";
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -17,7 +24,19 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-async function drawCertificate(name: string, scoreLabel: string, dateLabel: string) {
+async function drawCertificate({
+  name,
+  lessonTitle,
+  scoreLabel,
+  dateLabel,
+  verse,
+}: {
+  name: string;
+  lessonTitle: string;
+  scoreLabel: string;
+  dateLabel: string;
+  verse?: CertificateVerse;
+}) {
   const canvas = document.createElement("canvas");
   canvas.width = 1400;
   canvas.height = 1000;
@@ -46,14 +65,16 @@ async function drawCertificate(name: string, scoreLabel: string, dateLabel: stri
   context.font = "600 42px Georgia, serif";
   context.fillText(name, 700, 470);
   context.font = "28px Georgia, serif";
-  context.fillText("Galatians 4-6: Free to Love, Led by the Spirit", 700, 530);
-  context.fillText(`Score: ${scoreLabel}`, 700, 585);
-  context.fillText(dateLabel, 700, 635);
-  context.fillStyle = "#d8b85d";
-  context.font = "italic 26px Georgia, serif";
-  wrapText(context, `“${certificateVerse.text}”`, 700, 730, 1100, 36);
-  context.font = "22px Arial, sans-serif";
-  context.fillText(`${certificateVerse.reference} (KJV)`, 700, 860);
+  wrapText(context, lessonTitle, 700, 530, 1100, 36);
+  context.fillText(`Score: ${scoreLabel}`, 700, 600);
+  context.fillText(dateLabel, 700, 650);
+  if (verse) {
+    context.fillStyle = "#d8b85d";
+    context.font = "italic 26px Georgia, serif";
+    wrapText(context, `“${verse.text}”`, 700, 730, 1100, 36);
+    context.font = "22px Arial, sans-serif";
+    context.fillText(verseAttribution(verse), 700, 860);
+  }
   return canvas;
 }
 
@@ -114,60 +135,132 @@ function canvasToPdf(canvas: HTMLCanvasElement) {
   return new Blob([pdf], { type: "application/pdf" });
 }
 
-export default function StudyCertificate({ score, total }: { score: number; total: number }) {
+export default function StudyCertificate({
+  lessonTitle,
+  fileStem,
+  score,
+  total,
+  verse,
+  completedOn,
+}: {
+  lessonTitle: string;
+  fileStem: string;
+  score: number;
+  total: number;
+  verse?: CertificateVerse;
+  completedOn?: Date;
+}) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
+  const [paper, setPaper] = useState<CertificatePaperSize>("letter");
+  const [ready, setReady] = useState(false);
   const certificate = useRef<HTMLElement>(null);
+  const headingId = useId();
+  const nameId = useId();
+  const paperId = useId();
   const displayName = certificateDisplayName(name);
   const scoreLabel = certificateScoreLabel(score, total);
-  const dateLabel = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const dateLabel = certificateDateLabel(completedOn);
+
+  useEffect(() => {
+    setName(readStoredCertificateName(window.localStorage));
+    setPaper(readStoredPaperSize(window.localStorage));
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    storeCertificateName(window.localStorage, name);
+  }, [name, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    storePaperSize(window.localStorage, paper);
+  }, [paper, ready]);
 
   async function download(kind: "png" | "pdf") {
-    const canvas = await drawCertificate(displayName, scoreLabel, dateLabel);
+    const canvas = await drawCertificate({
+      name: displayName,
+      lessonTitle,
+      scoreLabel,
+      dateLabel,
+      verse,
+    });
     if (kind === "png") {
       canvas.toBlob((blob) => {
-        if (blob) downloadBlob(blob, "galatians-4-6-certificate.png");
+        if (blob) downloadBlob(blob, `${fileStem}.png`);
       }, "image/png");
       return;
     }
-    downloadBlob(canvasToPdf(canvas), "galatians-4-6-certificate.pdf");
+    downloadBlob(canvasToPdf(canvas), `${fileStem}.pdf`);
   }
 
   function printCertificate() {
     document.body.classList.add("printing-certificate");
+    document.body.dataset.certificatePaper = paper;
     window.print();
     document.body.classList.remove("printing-certificate");
+    delete document.body.dataset.certificatePaper;
   }
 
   return (
-    <section className={styles.wrap} aria-labelledby="certificate-title">
-      <h3 id="certificate-title">Certificate</h3>
+    <section className={styles.wrap} aria-labelledby={headingId}>
+      <h3 id={headingId}>Certificate</h3>
+      <p className={styles.privacy}>Your name stays on this device and is never sent to a server.</p>
       {!open ? (
         <button type="button" className="button" onClick={() => setOpen(true)}>Get your certificate</button>
       ) : (
         <>
-          <label className={styles.nameField}>
+          <label className={styles.nameField} htmlFor={nameId}>
             Name on the certificate
             <input
+              id={nameId}
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Faithful Student"
               autoComplete="name"
             />
           </label>
-          <article ref={certificate} className={styles.certificate} aria-label="Certificate of completion">
-            <img src="/ministry-media/ministry-mark-144.png" width={72} height={72} alt="" />
+          <fieldset className={styles.paperField}>
+            <legend>Print paper size</legend>
+            <label>
+              <input
+                type="radio"
+                name={paperId}
+                checked={paper === "letter"}
+                onChange={() => setPaper("letter")}
+              />
+              Letter
+            </label>
+            <label>
+              <input
+                type="radio"
+                name={paperId}
+                checked={paper === "a4"}
+                onChange={() => setPaper("a4")}
+              />
+              A4
+            </label>
+          </fieldset>
+          <article
+            ref={certificate}
+            className={`${styles.certificate} ${paper === "a4" ? styles.a4 : styles.letter}`}
+            aria-label="Certificate of completion"
+          >
+            <img src="/ministry-media/ministry-mark-144.png" width={72} height={72} alt="Voice of Jesus Ministry mark" />
             <p className={styles.ministry}>Voice of Jesus Ministry</p>
             <h4>Certificate of Completion</h4>
             <p>Personal study certificate</p>
             <p className={styles.learner}>{displayName}</p>
-            <p>Galatians 4-6: Free to Love, Led by the Spirit</p>
+            <p>{lessonTitle}</p>
             <p>Score: {scoreLabel}</p>
             <p>{dateLabel}</p>
-            <blockquote>
-              “{certificateVerse.text}”
-              <footer>{certificateVerse.reference} (KJV)</footer>
-            </blockquote>
+            {verse ? (
+              <blockquote>
+                “{verse.text}”
+                <footer>{verseAttribution(verse)}</footer>
+              </blockquote>
+            ) : null}
           </article>
           <div className={styles.actions}>
             <button type="button" className="button" onClick={printCertificate}>Print</button>

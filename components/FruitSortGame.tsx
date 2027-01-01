@@ -80,18 +80,10 @@ export default function FruitSortGame({ unlocked }: { unlocked: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [unlocked]);
 
-  if (!unlocked) {
-    return (
-      <section className={styles.bonus} aria-labelledby="bonus-game-title">
-        <h3 id="bonus-game-title">Bonus game: Fruit of the Spirit</h3>
-        <p>Pass the quiz to unlock.</p>
-      </section>
-    );
-  }
+  if (!unlocked) return null;
 
   return (
-    <section className={`${styles.bonus} ${reduceMotion ? styles.still : ""}`} aria-labelledby="bonus-game-title">
-      <h3 id="bonus-game-title">Bonus game: Fruit of the Spirit</h3>
+    <div className={reduceMotion ? styles.still : undefined}>
       <p>Sort each word from Galatians 5:19–23. Use the buttons, tap, or press 1 for Fruit of the Spirit and 2 for Works of the flesh.</p>
       {!started ? (
         <button type="button" className="button" onClick={start}>Start bonus game</button>
@@ -114,6 +106,6 @@ export default function FruitSortGame({ unlocked }: { unlocked: boolean }) {
           <p role="status" aria-live="polite">{message}</p>
         </div>
       )}
-    </section>
+    </div>
   );
 }

@@ -128,8 +128,8 @@ test("Galatians 4–6 certificate unlocks at 70 percent and the bonus game uses 
   assert.deepEqual(nextSortResult(21, 2, false), { score: 21, streak: 0 });
   assert.match(source("components/StudyGamePlayer.tsx"), /StudyCertificate/);
   assert.match(source("components/StudyGamePlayer.tsx"), /FruitSortGame/);
-  assert.match(source("components/FruitSortGame.tsx"), /Pass the quiz to unlock/);
-  assert.doesNotMatch(source("app/bible-study/galatians-3/page.tsx"), /Get your certificate/);
+  assert.match(source("lib/study-rewards.ts"), /Pass the quiz to unlock/);
+  assert.match(source("components/BonusActivity.tsx"), /lockedMessage/);
 });
 
 
