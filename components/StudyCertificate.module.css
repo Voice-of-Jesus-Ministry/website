@@ -1,0 +1,79 @@
+.wrap {
+  margin-top: 2rem;
+}
+
+.nameField {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 1rem;
+  max-width: 28rem;
+}
+
+.nameField input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line, #2e2b26);
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: inherit;
+}
+
+.certificate {
+  margin: 1rem 0;
+  padding: 1.5rem;
+  border: 3px solid #d8b85d;
+  border-radius: 12px;
+  background: #111111;
+  text-align: center;
+}
+
+.certificate h4,
+.learner {
+  margin: 0.4rem 0;
+  font-family: Georgia, serif;
+}
+
+.ministry,
+.learner {
+  color: #d8b85d;
+}
+
+.learner {
+  font-size: 1.6rem;
+}
+
+.certificate blockquote {
+  margin: 1rem auto 0;
+  max-width: 36rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media print {
+  :global(body.printing-certificate *) {
+    visibility: hidden;
+  }
+
+  :global(body.printing-certificate) .certificate,
+  :global(body.printing-certificate) .certificate * {
+    visibility: visible;
+  }
+
+  :global(body.printing-certificate) .certificate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-color: #8a6d2f;
+    background: white;
+    color: #1a1408;
+  }
+
+  @page {
+    size: landscape;
+    margin: 0.5in;
+  }
+}

@@ -3,6 +3,13 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { originalStudyGuides } from "../lib/bible-study-guides.ts";
 import { missedQuizQuestions, quizMeetsPassThreshold, quizResultMessage, studyGames } from "../lib/bible-study-games.ts";
+import {
+  certificateUnlocked,
+  fruitOfTheSpirit,
+  fruitVerse,
+  nextSortResult,
+  worksOfTheFlesh,
+} from "../lib/galatians-rewards.ts";
 
 const root = new URL("../", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -106,6 +113,23 @@ test("Galatians 4–6 study modes include verse text, fill-in answers, and misse
   assert.match(source("components/StudyPractice.tsx"), /Flashcards/);
   assert.match(source("components/StudyPractice.tsx"), /Fill in the blank/);
   assert.equal("studyPractice" in studyGames["galatians-3"], false);
+});
+
+test("Galatians 4–6 certificate unlocks at 70 percent and the bonus game uses KJV word lists", () => {
+  assert.equal(certificateUnlocked(false, 10, 10), false);
+  assert.equal(certificateUnlocked(true, 6, 10), false);
+  assert.equal(certificateUnlocked(true, 7, 10), true);
+  assert.deepEqual([...fruitOfTheSpirit], ["love", "joy", "peace", "longsuffering", "gentleness", "goodness", "faith", "meekness", "temperance"]);
+  assert.deepEqual([...worksOfTheFlesh], ["hatred", "variance", "emulations", "wrath", "strife", "envyings"]);
+  for (const word of fruitOfTheSpirit) assert.match(fruitVerse.text.toLowerCase(), new RegExp(`\\b${word}\\b`));
+  assert.equal(fruitVerse.text, "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.");
+  assert.deepEqual(nextSortResult(0, 0, true), { score: 10, streak: 1 });
+  assert.deepEqual(nextSortResult(10, 1, true), { score: 21, streak: 2 });
+  assert.deepEqual(nextSortResult(21, 2, false), { score: 21, streak: 0 });
+  assert.match(source("components/StudyGamePlayer.tsx"), /StudyCertificate/);
+  assert.match(source("components/StudyGamePlayer.tsx"), /FruitSortGame/);
+  assert.match(source("components/FruitSortGame.tsx"), /Pass the quiz to unlock/);
+  assert.doesNotMatch(source("app/bible-study/galatians-3/page.tsx"), /Get your certificate/);
 });
 
 

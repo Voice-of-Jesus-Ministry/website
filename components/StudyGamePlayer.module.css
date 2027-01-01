@@ -91,3 +91,18 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+.bonus {
+  margin-top: 2rem;
+}
+
+.sortWord {
+  margin: 1rem 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  text-transform: capitalize;
+}
+
+.still .sortWord {
+  transition: none;
+}
