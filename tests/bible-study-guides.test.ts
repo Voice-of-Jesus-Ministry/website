@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { originalStudyGuides } from "../lib/bible-study-guides.ts";
-import { quizMeetsPassThreshold, quizResultMessage, studyGames } from "../lib/bible-study-games.ts";
+import { missedQuizQuestions, quizMeetsPassThreshold, quizResultMessage, studyGames } from "../lib/bible-study-games.ts";
 
 const root = new URL("../", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -53,7 +53,7 @@ test("Galatians 4–6 is published with a matching game, quiz, sitemap route, an
   assert.doesNotMatch(page, /Private draft|Notes for review|implementation notes/i);
   assert.match(partTwo, /href="\/bible-study\/galatians-4-6"/);
   assert.ok(sitemap.includes("/bible-study/galatians-4-6"));
-  assert.equal(matches.length, 3);
+  assert.equal(matches.length, 10);
   assert.equal(quiz.length, 10);
   assert.equal(studyGames["galatians-4-6"].passPercent, 70);
   assert.ok(matches.every(([reference]) => reference.startsWith("Galatians")));
@@ -77,6 +77,35 @@ test("a lesson pass threshold fails below 70 percent and passes at 70 percent", 
   assert.equal("passPercent" in studyGames["galatians-3"], false);
   assert.match(source("components/StudyGamePlayer.tsx"), /quizResultMessage/);
   assert.match(source("components/StudyGamePlayer.tsx"), /aria-live="polite"/);
+});
+
+test("Galatians 4–6 study modes include verse text, fill-in answers, and missed-question review", () => {
+  const game = studyGames["galatians-4-6"];
+  const practice = game.studyPractice;
+  assert.ok(practice);
+  assert.equal(practice.verses.length, 10);
+  assert.equal(game.matches.length, practice.verses.length);
+  assert.deepEqual(
+    practice.verses.map((verse) => verse.reference),
+    game.matches.map(([reference]) => reference),
+  );
+  assert.ok(practice.verses.every((verse) => verse.text.length > 20 && game.matches.some(([reference, text]) => reference === verse.reference && text === verse.text)));
+  assert.ok(practice.fillIns.length >= 5);
+  assert.ok(practice.fillIns.some((item) => item.reference === "Galatians 5:22–23"));
+  for (const item of practice.fillIns) {
+    assert.ok(item.choices.includes(item.answer), item.reference);
+    assert.equal(new Set(item.choices).size, 3);
+    assert.ok(`${item.before}${item.answer}${item.after}`.includes(item.answer));
+  }
+  const missed = missedQuizQuestions(game.quiz, { 0: 1, 1: 0, 2: 1 });
+  assert.deepEqual(missed.map((item) => item.index), [1, 3, 4, 5, 6, 7, 8, 9]);
+  assert.equal(missed[0].correct, game.quiz[1][1][game.quiz[1][2]]);
+  assert.equal(missedQuizQuestions(game.quiz, Object.fromEntries(game.quiz.map((question, index) => [index, question[2]]))).length, 0);
+  assert.match(source("components/StudyGamePlayer.tsx"), /Try again/);
+  assert.match(source("components/StudyPractice.tsx"), /Review what you missed/);
+  assert.match(source("components/StudyPractice.tsx"), /Flashcards/);
+  assert.match(source("components/StudyPractice.tsx"), /Fill in the blank/);
+  assert.equal("studyPractice" in studyGames["galatians-3"], false);
 });
 
 
