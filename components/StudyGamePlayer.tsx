@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { quizMeetsPassThreshold, quizResultMessage, type StudyGame } from "../lib/bible-study-games";
 import StudyPractice, { type StudyMode } from "./StudyPractice";
+import StudyCertificate from "./StudyCertificate";
+import FruitSortGame from "./FruitSortGame";
 import styles from "./StudyGamePlayer.module.css";
 
 export default function StudyGamePlayer({ game }: { game: StudyGame }) {
@@ -163,6 +165,8 @@ export default function StudyGamePlayer({ game }: { game: StudyGame }) {
           }}
         />
       )}
+      {studyPractice && finished && passed && <StudyCertificate score={score} total={quiz.length} />}
+      {studyPractice && <FruitSortGame unlocked={finished && passed} />}
     </section>
   );
 }
