@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { originalStudyGuides } from "../lib/bible-study-guides.ts";
-import { studyGames } from "../lib/bible-study-games.ts";
+import { quizMeetsPassThreshold, quizResultMessage, studyGames } from "../lib/bible-study-games.ts";
 
 const root = new URL("../", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -54,9 +54,29 @@ test("Galatians 4–6 is published with a matching game, quiz, sitemap route, an
   assert.match(partTwo, /href="\/bible-study\/galatians-4-6"/);
   assert.ok(sitemap.includes("/bible-study/galatians-4-6"));
   assert.equal(matches.length, 3);
-  assert.equal(quiz.length, 3);
+  assert.equal(quiz.length, 10);
+  assert.equal(studyGames["galatians-4-6"].passPercent, 70);
   assert.ok(matches.every(([reference]) => reference.startsWith("Galatians")));
   assert.ok(quiz.every(([, choices, answer, explanation]) => Boolean(choices[answer]) && explanation.includes("Galatians")));
+  assert.ok(quiz.some(([prompt]) => prompt.includes("Galatians 4:")));
+  assert.ok(quiz.some(([prompt]) => prompt.includes("Galatians 5:")));
+  assert.ok(quiz.some(([prompt]) => prompt.includes("Galatians 6:")));
+});
+
+test("a lesson pass threshold fails below 70 percent and passes at 70 percent", () => {
+  assert.equal(quizMeetsPassThreshold(69, 100, 70), false);
+  assert.equal(quizMeetsPassThreshold(70, 100, 70), true);
+  assert.equal(quizMeetsPassThreshold(6, 10, 70), false);
+  assert.equal(quizMeetsPassThreshold(7, 10, 70), true);
+  assert.equal(quizResultMessage(8, 10, 70), "You passed! 8 of 10 correct (80%).");
+  assert.equal(
+    quizResultMessage(6, 10, 70),
+    "6 of 10 correct (60%). You need 70% to pass. Review the references and try again.",
+  );
+  assert.equal(quizResultMessage(2, 3), "Quiz complete: 2 of 3 correct.");
+  assert.equal("passPercent" in studyGames["galatians-3"], false);
+  assert.match(source("components/StudyGamePlayer.tsx"), /quizResultMessage/);
+  assert.match(source("components/StudyGamePlayer.tsx"), /aria-live="polite"/);
 });
 
 
